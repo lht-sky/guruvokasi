@@ -32,6 +32,7 @@ Simulasi dapat dibuka langsung di browser (laptop maupun HP) tanpa instalasi.
 | 21 | PLTS Off-Grid: Listrik dari Matahari — panel surya, SCC, baterai, inverter; hitung energi, rangkai 13 langkah, uji 24 jam cerah & mendung, lisensi teknisi (dengan tes awal & tes akhir) | Energi Terbarukan | [Buka](https://lht-sky.github.io/guruvokasi/simulasi-3d-plts-offgrid/) |
 | 22 | Jobsheet Virtual Ujian Praktik SKEH (JS-ASAS-SKEH-XII) — tahap virtual perorangan di HP murid (kode hasil) atau berkelompok di Interaktif Flat Panel: K3, rangkai pneumatik, kontrol relai K1/K2 + interlock, uji fungsi, pengamatan, lisan, rekap nilai CSV | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-skeh/) |
 | 23 | Jobsheet Virtual Ujian Praktik PLTS Off-Grid (JS-ASAS-ET-XII) — perorangan di HP (kode hasil) atau berkelompok di IFP: K3, ukur Voc/Isc, sambung SCC dengan urutan aki → panel → beban, uji siang/malam & LVD, hitung energi | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-plts/) |
+| 24 | Jobsheet Virtual Ujian Praktik Gambar Teknik CAD (JS-ASAS-GTM-XI) — kelas XI TMI: baca gambar kerja Base Pad Foot Adjuster M8, pandangan & potongan, urutan fitur SolidWorks, hitung volume & massa | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-cad/) |
 
 Segera hadir: Forward–Reverse Berbasis PLC (JS-PLC-01), Elektropneumatik 1 Silinder.
 
