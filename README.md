@@ -35,6 +35,8 @@ Simulasi dapat dibuka langsung di browser (laptop maupun HP) tanpa instalasi.
 | 24 | Jobsheet Virtual Ujian Praktik Gambar Teknik CAD (JS-ASAS-GTM-XI) — kelas XI TMI: baca gambar kerja Base Pad Foot Adjuster M8, pandangan & potongan, urutan fitur SolidWorks, hitung volume & massa | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-cad/) |
 | 25 | Jobsheet Virtual Ujian Praktik Digital Printing 3D (JS-ASAS-DP3D-XI) — kelas XI TMI Astra: K3 printer 3D, slicer, alur CAD → STL → G-code, cacat cetak, hitung filament & biaya | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-dp3d/) |
 | 26 | Pasar Kreatif TOI — Jobsheet Virtual PKWU XI (JS-ASAS-PKWU-XI): dari prakarya elektronik ke produk laku — peluang, SWOT, nilai tambah, HPP-harga-BEP, AIDA, Kartu Rencana Usaha | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-pkwu-xi/) |
+| 27 | Jobsheet Virtual PPKWU XII (JS-ASAS-PKWU-XII) — rencana usaha, kemasan & label, HPP–harga–BEP dari data sampel sendiri, AIDA, alur pitching, Kartu Pitching | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-pkwu-xii/) |
+| 28 | Jobsheet Virtual Material Handling (JS-ASAS-MH-XII) — conveyor sortir logam/non-logam PLC CP1E: I/O, sensor, ladder, simulasi sortir, pengamatan | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-mh/) |
 
 Segera hadir: Forward–Reverse Berbasis PLC (JS-PLC-01), Elektropneumatik 1 Silinder.
 
