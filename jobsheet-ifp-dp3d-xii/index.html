@@ -380,7 +380,7 @@ R.qc=()=>kategori('qc','F2. Pemeriksaan kualitas (QC) hasil cetak',QC,QC_C,{r:2,
 R.hit=()=>quiz('hit','F3. Hitung kebutuhan filament & biaya',HIT,{left:gambarKerja(),lw:560,r:2});
 
 /* ====================== tahap G: Produk Saya (upload ke Drive guru) ====================== */
-const UPLOAD_URL='';
+const UPLOAD_URL='https://script.google.com/macros/s/AKfycbxMdONfyxz0OOYpu4QbVCWwm3cA_TlOJDvuqMdo7mLwK4oDf3IIP2lXFg6pCTSl6z2b/exec';
 const PR_CEK=['Alas rata, tidak terangkat (warping)','Ukuran sesuai desain','Tidak ada stringing (benang tipis)','Tidak ada lapisan bolong (under-extrusion)','Bekas support dibersihkan rapi'];
 function baruProd(){return {produk:'',fungsi:'',layer:'',infill:'',waktu:'',massa:'',cek:[],kendala:'',perbaikan:'',sent:false,sentAt:'',err:0,msg:null};}
 let FOTO=null;
