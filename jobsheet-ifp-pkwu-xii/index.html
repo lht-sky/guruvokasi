@@ -145,8 +145,8 @@ const KEY='jsifp-pkwu-asas-xii';
 const LS={get(k,d){try{const v=localStorage.getItem(KEY+':'+k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v));}catch(e){}}};
 function fnv(t){let h=0x811c9dc5;for(const c of String(t)){h^=c.charCodeAt(0);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
 const hp=v=>fnv('guruvokasi-skeh'+v).toString(36);
-const DEF_SET={pinH:'iidn50',mode:'ujian',bobot:{ide:15,label:15,hpp:30,aida:10,pitch:15,lis:15}};
-let SET=Object.assign({},DEF_SET,LS.get('set',{}));SET.bobot=Object.assign({},DEF_SET.bobot,SET.bobot||{});
+const DEF_SET={pinH:'an1kfb',mode:'ujian',bobot:{ide:15,label:15,hpp:30,aida:10,pitch:15,lis:15}};
+let SET=Object.assign({},DEF_SET,LS.get('set',{}));SET.bobot=Object.assign({},DEF_SET.bobot,SET.bobot||{});if(SET.pinH==='iidn50')SET.pinH=DEF_SET.pinH;
 if(SET.pin){if(SET.pin!=='2026')SET.pinH=hp(SET.pin);delete SET.pin;try{localStorage.setItem(KEY+':set',JSON.stringify(SET));}catch(e){}}
 const saveSet=()=>LS.set('set',SET);
 const ROLE=['Juru Bicara (pitching)','Desainer Kemasan','Bendahara'];
@@ -239,10 +239,10 @@ function hppItems(){return [{t:'num',q:'Total biaya bahan untuk sampel',u:'Rp',k
   {t:'num',q:'BEP = biaya tetap ÷ (harga jual − HPP), dibulatkan ke atas',u:'unit',k:BEP(),tol:0.01},
   {t:'num',q:'Laba bersih bila terjual 50 unit = 50 × (harga jual − HPP) − biaya tetap',u:'Rp',k:50*(JUAL()-HPPu())-nm(D().fix),tol:50}];}
 /* ---------- penilaian pilihan kategori (SWOT / AIDA) ---------- */
-function kategori(id,judul,items,cats,o){const q=S[id];o=o||{};
+function kategori(id,judul,items,cats,o){const q=S[id];o=o||{};if(!q.ord||q.ord.length!==items.length){q.ord=shuffle(items.map((_,i)=>i));save();}
   MAIN.innerHTML=`<div class="row" style="height:calc(100% - 86px)">
    <div class="panel col" style="flex:1;overflow:auto;gap:10px"><div><span class="pel">${esc(pelaksana(o.r||0))}</span></div><h2>${judul}</h2>${o.intro||''}
-    ${items.map((x,i)=>`<div class="qcard row keep" style="margin:0;align-items:center;gap:10px;flex-wrap:wrap;${q.bad.includes(i)?'outline:4px solid #e04848;':''}${q.done?'outline:3px solid #22b866;':''}"><p style="margin:0;flex:1;min-width:220px;font-size:18px;font-weight:600">${x.t}</p>
+    ${q.ord.map(i=>[items[i],i]).map(([x,i],n)=>`<div class="qcard row keep" style="margin:0;align-items:center;gap:10px;flex-wrap:wrap;${q.bad.includes(i)?'outline:4px solid #e04848;':''}${q.done?'outline:3px solid #22b866;':''}"><p style="margin:0;flex:1;min-width:220px;font-size:18px;font-weight:600">${x.t}</p>
      <div class="row keep" style="gap:6px">${cats.map(([k,n])=>`<button class="btn sm ${q.v[i]===k?'y':'gh'}" data-c="${i}-${k}" ${q.done?'disabled':''} title="${n}" style="min-width:56px">${o.short?o.short(k):k}</button>`).join('')}</div></div>`).join('')}
     <p class="small muted">${cats.map(([k,n])=>`<b>${o.short?o.short(k):k}</b> = ${n}`).join(' · ')}</p>
     <div class="row keep" style="align-items:center">${q.done?'':'<button class="btn" id="bCek">Periksa</button>'}<span class="muted small">Percobaan: ${q.tries}</span></div></div>
