@@ -34,6 +34,7 @@ Simulasi dapat dibuka langsung di browser (laptop maupun HP) tanpa instalasi.
 | 23 | Jobsheet Virtual Ujian Praktik PLTS Off-Grid (JS-ASAS-ET-XII) — perorangan di HP (kode hasil) atau berkelompok di IFP: K3, ukur Voc/Isc, sambung SCC dengan urutan aki → panel → beban, uji siang/malam & LVD, hitung energi | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-plts/) |
 | 24 | Jobsheet Virtual Ujian Praktik Gambar Teknik CAD (JS-ASAS-GTM-XI) — kelas XI TMI: baca gambar kerja Base Pad Foot Adjuster M8, pandangan & potongan, urutan fitur SolidWorks, hitung volume & massa | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-cad/) |
 | 25 | Jobsheet Virtual Ujian Praktik Digital Printing 3D (JS-ASAS-DP3D-XI) — kelas XI TMI Astra: K3 printer 3D, slicer, alur CAD → STL → G-code, cacat cetak, hitung filament & biaya | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-dp3d/) |
+| 26 | Pasar Kreatif TOI — Jobsheet Virtual PKWU XI (JS-ASAS-PKWU-XI): dari prakarya elektronik ke produk laku — peluang, SWOT, nilai tambah, HPP-harga-BEP, AIDA, Kartu Rencana Usaha | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-pkwu-xi/) |
 
 Segera hadir: Forward–Reverse Berbasis PLC (JS-PLC-01), Elektropneumatik 1 Silinder.
 
