@@ -88,7 +88,7 @@ table.ob td.k{text-align:left;font-size:17px;width:330px}
 .chk{font-size:19px;margin:4px 0}.chk b.i{display:inline-block;width:30px}
 .kode{font:900 38px ui-monospace,Consolas,monospace;background:#fff;color:#12325e;padding:12px 20px;border-radius:14px;letter-spacing:.05em;-webkit-user-select:all;user-select:all}
 /* ---------- tampilan HP (otomatis: layar tegak / sempit) ---------- */
-body.ph{overflow:auto;height:auto}
+html.ph{overflow:auto;height:auto}body.ph{overflow:visible;height:auto;overscroll-behavior:auto}
 body.ph #stage{position:relative;width:100%;height:auto;min-height:100vh;transform:none!important;left:0!important;top:0!important;overflow:visible}
 body.ph #top{height:auto;flex-wrap:wrap;padding:8px 10px;gap:8px}
 body.ph #steps{order:5;flex-basis:100%;overflow-x:auto;justify-content:flex-start;padding-bottom:2px}
@@ -180,7 +180,7 @@ function peranMurid(i){if(PER())return 'Perorangan';const p=peranIdx();return RO
 
 /* ====================== skala layar & tombol atas ====================== */
 function isPh(){return innerHeight>innerWidth||innerHeight<500||innerWidth<900;}
-function layout(){const ph=isPh();document.body.classList.toggle('ph',ph);const st=$('#stage');if(ph){st.style.transform='';st.style.left='';st.style.top='';return;}const s=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`scale(${s})`;st.style.left=(innerWidth-1600*s)/2+'px';st.style.top=(innerHeight-900*s)/2+'px';}
+function layout(){const ph=isPh();document.body.classList.toggle('ph',ph);document.documentElement.classList.toggle('ph',ph);const st=$('#stage');if(ph){st.style.transform='';st.style.left='';st.style.top='';return;}const s=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`scale(${s})`;st.style.left=(innerWidth-1600*s)/2+'px';st.style.top=(innerHeight-900*s)/2+'px';}
 addEventListener('resize',layout);layout();
 $('#bFull').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen&&d.exitFullscreen();else{const e=d.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen||(()=>{})).call(e);}};
 let wake=null;async function jagaLayar(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null);}}catch(e){}}
