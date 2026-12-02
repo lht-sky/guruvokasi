@@ -37,6 +37,8 @@ Simulasi dapat dibuka langsung di browser (laptop maupun HP) tanpa instalasi.
 | 26 | Pasar Kreatif TOI — Jobsheet Virtual PKWU XI (JS-ASAS-PKWU-XI): dari prakarya elektronik ke produk laku — peluang, SWOT, nilai tambah, HPP-harga-BEP, AIDA, Kartu Rencana Usaha | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-pkwu-xi/) |
 | 27 | Jobsheet Virtual PPKWU XII (JS-ASAS-PKWU-XII) — rencana usaha, kemasan & label, HPP–harga–BEP dari data sampel sendiri, AIDA, alur pitching, Kartu Pitching | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-pkwu-xii/) |
 | 28 | Jobsheet Virtual Material Handling (JS-ASAS-MH-XII) — conveyor sortir logam/non-logam PLC CP1E: I/O, sensor, ladder, simulasi sortir, pengamatan | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-mh/) |
+| 29 | Jobsheet Virtual Sistem Robot Industri (JS-ASAS-SRI-XII) — robot lengan 4 servo Arduino: K3, kenali servo, jog & teach point pallet 2×2, pick-and-place, waktu siklus & offset | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-sri/) |
+| 30 | Jobsheet Virtual Digital Printing 3D (JS-ASAS-DP3D-XII) — XII TMI Astra: K3, slicer, alur cetak, QC OK/NG, hitung, upload foto produk | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-dp3d-xii/) |
 
 Segera hadir: Forward–Reverse Berbasis PLC (JS-PLC-01), Elektropneumatik 1 Silinder.
 
