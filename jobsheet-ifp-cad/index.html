@@ -152,7 +152,7 @@ const saveSet=()=>LS.set('set',SET);
 const ROLE=['Pembaca Gambar','Operator CAD','Pencatat & Penghitung'];
 const STG=[{id:'mulai',t:'Identitas'},{id:'k3',t:'K3',m:3},{id:'baca',t:'Baca Gambar',m:5},{id:'proy',t:'Pandangan',m:4},{id:'fitur',t:'Fitur CAD',m:4},{id:'hit',t:'Hitung',m:6},{id:'lis',t:'Lisan'},{id:'rekap',t:'Rekap'}];
 const ASPEK=[['k3','K3 & sikap kerja lab CAD','K'],['baca','Membaca gambar kerja','K'],['proy','Pandangan, potongan & fungsi ukuran','K'],['fitur','Urutan fitur SolidWorks','K'],['hit','Perhitungan volume & massa','K']];
-function baru(){const qz=()=>({v:[],tries:0,done:false,bad:[]});return {stage:0,jenis:isPh()?'perorangan':'kelompok',ind:{nama:'',absen:'',kelas:'XI TMI'},grp:{nama:'',murid:['','',''],rot:0},t0:null,ts:{},res:{},
+function baru(){const qz=()=>({v:[],tries:0,done:false,bad:[]});return {stage:0,jenis:isPh()?'perorangan':'kelompok',ind:{nama:'',absen:'',kelas:'XI TMI Astra'},grp:{nama:'',murid:['','',''],rot:0},t0:null,ts:{},res:{},
   k3:{apd:[],urut:[],triesA:0,triesB:0,doneA:false,doneB:false,badA:[],badB:[]},baca:qz(),proy:qz(),fitur:{urut:[],tries:0,done:false},hit:qz(),lis:{q:null,sk:{}},hid:null};}
 let S=LS.get('cur',null);if(!S||!S.baca)S=baru();
 const save=()=>LS.set('cur',S);
@@ -282,7 +282,7 @@ R.mulai=()=>{const per=PER(),m=S.grp.murid,I=S.ind;
   MAIN.innerHTML=`<div class="row" style="height:100%">
   <div class="panel col" style="flex:1.15">
    <h1>Ujian Praktik Gambar Teknik Mesin (CAD) — Tahap Virtual</h1>
-   <table class="t"><tr><th style="width:190px">Kode</th><td>JS-ASAS-GTM-XI</td></tr><tr><th>Mata pelajaran</th><td>Gambar Teknik Mesin (CAD)</td></tr><tr><th>Kelas</th><td>XI Teknik Mesin Industri</td></tr><tr><th>Jadwal</th><td>Rabu, 2 Desember 2026</td></tr><tr><th>Guru</th><td>Lukman Hakim Tejosaputro, S.T., Gr.</td></tr></table>
+   <table class="t"><tr><th style="width:190px">Kode</th><td>JS-ASAS-GTM-XI</td></tr><tr><th>Mata pelajaran</th><td>Gambar Teknik Mesin (CAD SolidWorks)</td></tr><tr><th>Kelas</th><td>XI TMI Astra</td></tr><tr><th>Jadwal</th><td>Rabu, 2 Desember 2026 · 09.30–11.20</td></tr><tr><th>Guru</th><td>Lukman Hakim Tejosaputro, S.T., Gr.</td></tr></table>
    <div><h3>A. Tugas</h3><p>Baca gambar kerja <b>Base Pad Foot Adjuster M8</b> (Ø32 × 10, kantong segi enam s13,3 dalam 6,5, lubang Ø8,5 tembus, C1), tentukan <b>pandangan dan potongan</b>, susun <b>urutan fitur SolidWorks</b>, lalu hitung <b>volume dan massa</b> benda.</p>
    <p class="small muted">Tahap virtual ini dikerjakan sebelum memodelkan di SolidWorks. Hasil perhitungan dicocokkan dengan Mass Properties.</p></div>
    <div><h3>C. Alat & bahan</h3><p class="small">Komputer dengan SolidWorks · Gambar kerja Base Pad Foot Adjuster M8 · Kalkulator · Material PLA (ρ = 1,24 g/cm³).</p></div>
