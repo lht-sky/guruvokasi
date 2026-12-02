@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jobsheet Virtual Digital Printing 3D — Ujian Praktik XII TMI Astra</title>
+<meta name="description" content="Jobsheet virtual ujian praktik Digital Printing 3D kelas XII TMI Astra: K3 printer 3D, slicer, alur CAD ke G-code, pemeriksaan kualitas (QC) hasil cetak terhadap toleransi, hitung filament, listrik & yield.">
+<meta name="theme-color" content="#0b5cad">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#07111c;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+input{-webkit-user-select:text;user-select:text}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:#0E1C2E;color:#eef3f8;overflow:hidden}
+#top{height:76px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#0b2440;border-bottom:3px solid #f3b52f}
+.brand{line-height:1.15;white-space:nowrap}.brand b{font-size:20px;display:block}.brand span{font-size:14px;color:#9fb2c6}
+#steps{display:flex;gap:6px;flex:1;justify-content:center}
+.st{padding:8px 12px;border-radius:999px;background:#16304e;color:#8ea4ba;font-size:16px;font-weight:700;white-space:nowrap}
+.st.cur{background:#f3b52f;color:#1a1300}.st.done{background:#1d6f47;color:#dff7ea}
+#clock{text-align:right;line-height:1.2;white-space:nowrap}#clock b{font:700 22px ui-monospace,Consolas,monospace;display:block}#clock span{font:600 15px ui-monospace,Consolas,monospace;color:#9fb2c6}#clock span.late{color:#ff8a65}
+.mode{white-space:nowrap;font-size:13px;font-weight:800;padding:5px 9px;border-radius:8px;background:#c62828;color:#fff;letter-spacing:.04em}.mode.lat{background:#1565c0}
+.ib{width:56px;height:56px;border-radius:14px;border:0;background:#16304e;color:#fff;font-size:26px}.ib.on{background:#f3b52f;color:#1a1300}
+#main{position:absolute;top:76px;left:0;right:0;bottom:0;padding:16px 20px}
+.row{display:flex;gap:16px}.col{display:flex;flex-direction:column;gap:14px}
+.panel{background:#13263d;border-radius:18px;padding:18px 20px}
+.paper{background:#fff;border-radius:16px;color:#12325e}
+h1{font-size:34px;margin:0 0 6px}h2{font-size:26px;margin:0 0 10px}h3{font-size:21px;margin:0 0 8px;color:#f3b52f}
+p,li{font-size:20px;line-height:1.45}p{margin:6px 0}ul,ol{margin:6px 0;padding-left:26px}
+.muted{color:#9fb2c6}.small{font-size:16px}
+.btn{border:0;border-radius:14px;padding:14px 26px;font-size:22px;font-weight:800;background:#0b5cad;color:#fff;min-height:62px;font-family:inherit}
+.btn.y{background:#f3b52f;color:#1a1300}.btn.g{background:#22b866;color:#04220f}.btn.gh{background:#20395a;color:#eef3f8}.btn.r{background:#c62828}
+.btn:disabled{opacity:.35}.btn.sm{font-size:17px;min-height:46px;padding:8px 16px;border-radius:11px}
+.foot{position:absolute;left:20px;right:20px;bottom:16px;display:flex;align-items:center;gap:16px;min-height:66px}
+.msg{flex:1;font-size:21px;font-weight:600;padding:12px 18px;border-radius:14px;background:#16304e}
+.msg.ok{background:#14532d;color:#d9fbe6}.msg.bad{background:#5c1717;color:#ffe1e1}.msg.info{background:#16304e}
+.pel{display:inline-block;background:#f3b52f;color:#1a1300;font-weight:800;font-size:17px;padding:5px 12px;border-radius:9px}
+table.t{border-collapse:collapse;width:100%}table.t td,table.t th{border:2px solid #2c4766;padding:8px 10px;font-size:19px;text-align:left}table.t th{background:#16304e;color:#f3b52f}
+input.tx{width:100%;font-size:24px;padding:12px 14px;border-radius:12px;border:3px solid #2c4766;background:#0a1828;color:#fff;font-family:inherit}input.tx:focus{border-color:#f3b52f;outline:none}
+label.lb2{display:block;font-size:17px;color:#9fb2c6;margin:8px 0 4px}
+/* kartu */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:#0f2238;border:4px solid #2c4766;border-radius:16px;padding:12px 8px;text-align:center;color:#eef3f8;font-family:inherit}
+.card .e{font-size:50px;display:block;line-height:1.1}.card .n{font-size:17px;font-weight:700}
+.card.sel{border-color:#f3b52f;background:#2a2a12}.card.ok{border-color:#22b866}.card.bad{border-color:#e04848;background:#3a1313}
+.seq{display:flex;flex-direction:column;gap:8px}
+.seq button{text-align:left;font-size:18px;font-weight:600;padding:10px 14px;border-radius:12px;border:3px solid #2c4766;background:#0f2238;color:#eef3f8;min-height:56px;font-family:inherit}
+.seq button.used{opacity:.25}.seq .slot{display:flex;gap:10px;align-items:center}
+.seq .slot b{width:40px;height:40px;border-radius:50%;background:#f3b52f;color:#1a1300;display:grid;place-items:center;font-size:20px;flex:none}
+.seq .slot button{flex:1}.seq .slot button.empty{border-style:dashed;color:#56708c}.seq .slot button.bad{border-color:#e04848}.seq .slot button.ok{border-color:#22b866}
+/* diagram */
+svg.dg{display:block;width:100%;height:100%;color:#12325e}
+svg.dg text{stroke:none;fill:#12325e;font-family:Arial,sans-serif}
+svg.dg .lb{font-size:20px;font-weight:700}svg.dg .nm{font-size:12px;fill:#5d6878}svg.dg .pn{font-size:16px;font-weight:700;fill:#5d6878}
+svg.dg .plus{font-size:32px;font-weight:700;fill:#7d93ab}svg.dg .lbs{font-size:15px;font-weight:700}svg.dg .red{fill:#c62828}
+.port{fill:#f3b52f;stroke:#12325e;stroke-width:2.5}.port.sel{fill:#22b866;stroke-width:4}.port.used{fill:#12325e}
+.hose{fill:none;stroke:#1f6fd0;stroke-width:5}.hose.bad{stroke:#e04848}.hose.p{stroke:#1f6fd0;stroke-width:6.5}.hose.np{stroke:#9bbbe0;stroke-dasharray:9 7;stroke-width:4}
+.sol{fill:#fff}.sol.on{fill:#ffb020}.reed{fill:#dfe6ee}.reed.on{fill:#2ecc71}
+.slot.cl line,.slot.cl path{stroke:#139a4c}.pth.on .w{stroke:#139a4c;stroke-width:5}.coil{fill:#fff}.coil.on{fill:#ffcf4a}
+#vb{transition:transform .16s}
+/* kontrol uji */
+.ctrl{display:flex;align-items:center;gap:18px}
+.tg{border:0;border-radius:16px;padding:10px 18px;min-width:180px;min-height:84px;background:#2b3a4d;color:#fff;font:800 20px/1.2 system-ui,Arial,sans-serif;font-family:inherit}
+.tg small{display:block;font-size:15px;font-weight:600;opacity:.85}.tg.on{background:#1f8f55}
+.s1{width:140px;height:140px;border-radius:50%;border:9px solid #cfd8dc;background:radial-gradient(circle at 40% 35%,#5bf09c,#14843f);color:#fff;font:900 28px/1.05 system-ui,Arial,sans-serif;font-family:inherit;touch-action:none;box-shadow:0 6px 0 #0b4d26}
+.s1.down{transform:translateY(5px);box-shadow:0 1px 0 #0b4d26;filter:brightness(1.25)}
+.leds{display:flex;gap:12px}.leds div{text-align:center;font:800 17px system-ui,Arial,sans-serif}.leds i{display:block;width:40px;height:40px;margin:0 auto 4px;border-radius:50%;background:#3a1a1a;border:3px solid #556}
+.leds i.on{background:#ff4136;box-shadow:0 0 16px #ff4136}.leds i.g.on{background:#2ecc71;box-shadow:0 0 16px #2ecc71}
+/* pengamatan */
+table.ob{border-collapse:collapse;width:100%}table.ob td,table.ob th{border:2px solid #2c4766;padding:6px;font-size:18px;text-align:center}table.ob th{background:#16304e;color:#f3b52f;font-size:21px}
+table.ob td.k{text-align:left;font-size:17px;width:330px}
+.cell{width:74px;height:60px;border-radius:12px;border:3px solid #2c4766;background:#0f2238;color:#eef3f8;font:900 28px system-ui,Arial,sans-serif;font-family:inherit}
+.cell.v1{background:#ffcf4a;color:#1a1300}.cell.bad{border-color:#e04848;border-width:5px}
+/* modal */
+#modal{position:absolute;inset:0;background:rgba(4,10,18,.72);display:none;align-items:center;justify-content:center;z-index:20}
+#modal.show{display:flex}#mbox{background:#13263d;border:3px solid #f3b52f;border-radius:22px;padding:24px 28px;max-width:1240px;max-height:840px;overflow:auto;color:#eef3f8}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:12px 0}
+.pal button{background:#fff;border:4px solid #2c4766;border-radius:14px;padding:6px;color:#12325e;font:700 15px system-ui,Arial,sans-serif;font-family:inherit;min-height:150px}
+.pal button svg{width:118px;height:104px;display:block;margin:0 auto}.pal button.cur{border-color:#f3b52f}
+.pad{display:grid;grid-template-columns:repeat(3,96px);gap:12px;justify-content:center;margin-top:14px}
+.pad button{height:84px;border-radius:16px;border:0;background:#20395a;color:#fff;font:800 32px system-ui,Arial,sans-serif;font-family:inherit}
+.pins{font:800 44px ui-monospace,monospace;letter-spacing:.4em;text-align:center;min-height:56px;color:#f3b52f}
+#toast{position:absolute;left:50%;top:92px;transform:translateX(-50%);background:#f3b52f;color:#1a1300;font-weight:800;font-size:22px;padding:14px 24px;border-radius:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30;max-width:1100px;text-align:center}
+#toast.show{opacity:1}
+.sc{display:flex;gap:8px}.sc button{width:62px;height:56px;border-radius:12px;border:3px solid #2c4766;background:#0f2238;color:#fff;font:900 24px system-ui,Arial,sans-serif;font-family:inherit}.sc button.on{background:#f3b52f;color:#1a1300;border-color:#f3b52f}
+.qcard{background:#0f2238;border-radius:16px;padding:14px 16px;margin-top:10px}
+.kunci{background:#fff8e1;color:#4a3b00;border-radius:10px;padding:8px 12px;font-size:17px;margin-top:6px}
+.chk{font-size:19px;margin:4px 0}.chk b.i{display:inline-block;width:30px}
+.sh{display:none}
+.opt{text-align:left;font:600 17px system-ui,Arial,sans-serif;padding:10px 14px;border-radius:12px;border:3px solid #2c4766;background:#0f2238;color:#eef3f8;min-height:50px}.opt.on{border-color:#f3b52f;background:#2a2a12}
+.oimg{display:flex;flex-wrap:wrap;gap:10px}.optimg{background:#fff;border:4px solid #2c4766;border-radius:14px;padding:4px;width:210px;color:#12325e;font:800 18px system-ui,Arial,sans-serif}.optimg.on{border-color:#f3b52f;box-shadow:0 0 0 4px #f3b52f}.optimg svg{width:100%;height:150px;display:block}
+body.ph .optimg{width:30%;min-width:96px}body.ph .optimg svg{height:90px}body.ph .opt{font-size:15px}
+.kode{font:900 38px ui-monospace,Consolas,monospace;background:#fff;color:#12325e;padding:12px 20px;border-radius:14px;letter-spacing:.05em;-webkit-user-select:all;user-select:all}
+/* ---------- tampilan HP (otomatis: layar tegak / sempit) ---------- */
+html.ph{overflow:auto;height:auto}body.ph{overflow:visible;height:auto;overscroll-behavior:auto}
+body.ph #stage{position:relative;width:100%;height:auto;min-height:100vh;transform:none!important;left:0!important;top:0!important;overflow:visible}
+body.ph #top{height:auto;flex-wrap:wrap;padding:8px 10px;gap:8px}
+body.ph #steps{order:5;flex-basis:100%;overflow-x:auto;justify-content:flex-start;padding-bottom:2px}
+body.ph .st{font-size:13px;padding:5px 9px}body.ph .brand{flex:1}body.ph .brand b{font-size:16px}body.ph .brand span{font-size:12px}
+body.ph #clock b{font-size:16px}body.ph #clock span{font-size:12px}body.ph .ib{width:44px;height:44px;font-size:20px;border-radius:11px}body.ph .mode{font-size:11px}
+body.ph #main{position:static;padding:10px}
+body.ph .row{flex-direction:column;height:auto!important}body.ph .row.keep{flex-direction:row}
+body.ph .dgbox{width:100%!important;height:auto!important;flex:none!important}body.ph svg.dg{height:auto}
+body.ph .panel{padding:12px 14px;border-radius:14px}
+body.ph h1{font-size:23px}body.ph h2{font-size:19px}body.ph h3{font-size:17px}body.ph p,body.ph li{font-size:16px}body.ph .small{font-size:14px}
+body.ph .btn{font-size:17px;min-height:50px;padding:10px 16px}body.ph .btn.sm{font-size:15px;min-height:44px}
+body.ph .foot{position:sticky;bottom:0;left:auto;right:auto;margin-top:10px;background:#0E1C2E;padding:8px 0;gap:10px;z-index:5}
+body.ph .msg{font-size:15px;padding:10px 12px}
+body.ph .cards{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}body.ph .card .e{font-size:36px}body.ph .card .n{font-size:14px}
+body.ph .seq button{font-size:15px;min-height:48px;padding:8px 10px}body.ph .seq .slot b{width:32px;height:32px;font-size:16px}
+body.ph table.t td,body.ph table.t th{font-size:15px;padding:6px 8px}
+body.ph table.ob th{font-size:14px;padding:4px}body.ph table.ob td{padding:3px}body.ph table.ob td.k{width:auto;font-size:13px}body.ph .cell{width:40px;height:44px;font-size:20px;border-radius:9px}
+body.ph .uctl{height:auto!important;position:sticky;bottom:0;z-index:5;padding:8px 10px;gap:10px;flex-wrap:wrap;margin-top:8px!important}
+body.ph .tg{min-width:118px;min-height:54px;font-size:15px;padding:6px 10px}body.ph .tg small{font-size:12px}
+body.ph .s1{width:92px;height:92px;font-size:20px;border-width:6px}body.ph .leds{gap:6px}body.ph .leds div{font-size:13px}body.ph .leds i{width:26px;height:26px}
+body.ph .pal{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}body.ph .pal button{min-height:120px;font-size:13px}body.ph .pal button svg{width:96px;height:84px}
+body.ph #modal{position:fixed}body.ph #mbox{width:94vw!important;max-height:88vh;padding:14px}
+body.ph .pad{grid-template-columns:repeat(3,76px)}body.ph .pad button{height:64px;font-size:26px}
+body.ph #toast{position:fixed;top:12px;font-size:16px;max-width:92vw}
+body.ph .sc button{width:48px;height:46px;font-size:20px}body.ph .kode{font-size:26px}
+body.ph #bFull{display:none}body.ph .nt{display:none}body.ph .uctl .pel{display:none}body.ph #ins{font-size:13px}body.ph .uctl p{font-size:15px}
+body.ph .lg{display:none}body.ph .sh{display:inline}body.ph .obw{overflow-x:auto}body.ph table.ob td.k{font-size:12px}
+body.ph input.tx{font-size:18px;padding:10px 12px}
+@media print{#top,.foot,.noprint{display:none!important}#stage{position:static;transform:none!important;width:auto;height:auto;background:#fff;color:#000}#main{position:static}.panel{background:#fff;color:#000}table.t td,table.t th{border-color:#555;color:#000}table.t th{background:#eee}}
+.foto{flex:1 1 0;min-width:0;aspect-ratio:1;border-radius:12px;overflow:hidden;position:relative;background:#0a1828;border:3px dashed #2c4766;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;font-weight:700;color:#9fb2c6;cursor:pointer}.foto img{width:100%;height:100%;object-fit:cover}.foto .btn.sm{position:absolute;top:6px;right:6px;min-height:0;padding:4px 12px;z-index:2}.ck{display:flex;gap:12px;align-items:center;font-size:18px;cursor:pointer}.ck input{width:26px;height:26px;flex:none}textarea.tx{resize:vertical;width:100%;box-sizing:border-box;font-size:18px;padding:10px 12px;border-radius:12px;border:3px solid #2c4766;background:#0a1828;color:#fff;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;-webkit-user-select:text;user-select:text}</style>
+</head>
+<body>
+<div id="stage">
+  <div id="top">
+    <div class="brand"><b>JS-ASAS-DP3D-XII</b><span>Jobsheet virtual · TMI</span></div>
+    <div id="steps"></div>
+    <span id="modeBadge" class="mode"></span>
+    <div id="clock"></div>
+    <button class="ib" id="bGuru" title="Mode guru" aria-label="Mode guru">⚙</button>
+    <button class="ib" id="bFull" title="Layar penuh" aria-label="Layar penuh">⛶</button>
+  </div>
+  <div id="main"></div>
+  <div id="modal"><div id="mbox"></div></div>
+  <div id="toast"></div>
+</div>
+<script>
+'use strict';
+/* ====================== data & penyimpanan ====================== */
+const KEY='jsifp-dp3d-asas-xii';
+const LS={get(k,d){try{const v=localStorage.getItem(KEY+':'+k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v));}catch(e){}}};
+function fnv(t){let h=0x811c9dc5;for(const c of String(t)){h^=c.charCodeAt(0);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+const hp=v=>fnv('guruvokasi-skeh'+v).toString(36);
+const DEF_SET={pinH:'an1kfb',mode:'ujian',bobot:{k3:10,slic:15,alur:15,qc:25,hit:20,lis:15}};
+let SET=Object.assign({},DEF_SET,LS.get('set',{}));SET.bobot=Object.assign({},DEF_SET.bobot,SET.bobot||{});if(SET.pinH==='iidn50')SET.pinH=DEF_SET.pinH;
+if(SET.pin){if(SET.pin!=='2026')SET.pinH=hp(SET.pin);delete SET.pin;try{localStorage.setItem(KEY+':set',JSON.stringify(SET));}catch(e){}}
+const saveSet=()=>LS.set('set',SET);
+const ROLE=['Operator Slicer','Operator Printer','Inspektor QC'];
+const STG=[{id:'mulai',t:'Identitas'},{id:'k3',t:'K3',m:3},{id:'slic',t:'Slicer',m:5},{id:'alur',t:'Alur Cetak',m:4},{id:'qc',t:'QC Hasil',m:6},{id:'hit',t:'Hitung',m:6},{id:'prod',t:'Produk Saya',m:10},{id:'lis',t:'Lisan'},{id:'rekap',t:'Rekap'}];
+const ASPEK=[['k3','K3 printer 3D','K'],['slic','Persiapan & pengaturan slicer','K'],['alur','Alur CAD sampai G-code','K'],['qc','Pemeriksaan kualitas (QC) hasil cetak','K'],['hit','Perhitungan filament & biaya','K']];
+function baru(){const qz=()=>({v:[],tries:0,done:false,bad:[]});return {stage:0,jenis:isPh()?'perorangan':'kelompok',ind:{nama:'',absen:'',kelas:'XII TMI Astra'},grp:{nama:'',murid:['','',''],rot:0},t0:null,ts:{},res:{},
+  k3:{apd:[],urut:[],triesA:0,triesB:0,doneA:false,doneB:false,badA:[],badB:[]},slic:qz(),alur:{urut:[],tries:0,done:false},qc:qz(),hit:qz(),prod:baruProd(),lis:{q:null,sk:{}},hid:null};}
+let S=LS.get('cur',null);if(!S||!S.qc||!S.slic)S=baru();if(!S.prod)S.prod=baruProd();
+const save=()=>LS.set('cur',S);
+let GURU=false;
+
+/* ====================== utilitas ====================== */
+const $=s=>document.querySelector(s);
+const MAIN=$('#main');
+function toast(t,ms){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),ms||2600);}
+function modal(html,wide){const b=$('#mbox');b.innerHTML=html;b.style.width=wide?wide+'px':'';$('#modal').classList.add('show');return b;}
+function closeModal(){$('#modal').classList.remove('show');$('#mbox').innerHTML='';}
+function konfirmasi(judul,teks,ya,cb){const b=modal(`<h2>${judul}</h2><p>${teks}</p><div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn gh" id="mN">Batal</button><button class="btn y" id="mY">${ya}</button></div>`,720);
+  b.querySelector('#mN').onclick=closeModal;b.querySelector('#mY').onclick=()=>{closeModal();cb();};}
+const mmss=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+const now=()=>Date.now();
+const skorTries=n=>Math.max(1,5-Math.max(1,n));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const latihan=()=>SET.mode==='latihan';
+const PER=()=>S.jenis==='perorangan';
+function murid(){if(PER()){const n=S.ind.nama.trim();return n?[n]:[];}return S.grp.murid.map(n=>n.trim()).filter(Boolean);}
+function peranIdx(){const m=murid(),n=m.length;if(!n)return[];const r=S.grp.rot||0;return ROLE.map((_,i)=>(i+r)%n);}
+function pelaksana(r){const m=murid();const p=peranIdx();return m.length?m[p[r]]:'-';}
+function peranMurid(i){if(PER())return 'Perorangan';const p=peranIdx();return ROLE.filter((_,r)=>p[r]===i).join(' + ')||'-';}
+
+/* ====================== skala layar & tombol atas ====================== */
+function isPh(){return innerHeight>innerWidth||innerHeight<500||innerWidth<900;}
+function layout(){const ph=isPh();document.body.classList.toggle('ph',ph);document.documentElement.classList.toggle('ph',ph);const st=$('#stage');if(ph){st.style.transform='';st.style.left='';st.style.top='';return;}const s=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`scale(${s})`;st.style.left=(innerWidth-1600*s)/2+'px';st.style.top=(innerHeight-900*s)/2+'px';}
+addEventListener('resize',layout);layout();
+$('#bFull').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen&&d.exitFullscreen();else{const e=d.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen||(()=>{})).call(e);}};
+let wake=null;async function jagaLayar(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null);}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.t0)jagaLayar();});
+addEventListener('beforeunload',e=>{if(S.t0&&S.stage<STG.length-1){e.preventDefault();e.returnValue='';}});
+
+function topBar(){const st=$('#steps');st.innerHTML=STG.map((g,i)=>!aktif(i)?'':`<span class="st ${i===S.stage?'cur':i<S.stage?'done':''}">${i<S.stage?'✓ ':''}${g.t}</span>`).join('');
+  const mb=$('#modeBadge');mb.textContent=latihan()?'MODE LATIHAN':'MODE UJIAN';mb.className='mode'+(latihan()?' lat':'');
+  $('#bGuru').className='ib'+(GURU?' on':'');$('#bGuru').textContent=GURU?'🔓':'⚙';tick();}
+function tick(){const c=$('#clock');if(!S.t0){c.innerHTML='<b>--:--</b><span>belum mulai</span>';return;}
+  const g=STG[S.stage],ts=S.ts[g.id];const tot=((S.ts.rekap&&S.ts.rekap.a)||now())-S.t0;
+  let sub='';if(g.m&&ts){const d=((ts.b||now())-ts.a)/1000;sub=`<span class="${d>g.m*60?'late':''}">tahap ${mmss(d)} / ${String(g.m).padStart(2,'0')}:00</span>`;}
+  c.innerHTML=`<b>⏱ ${mmss(tot/1000)}</b>${sub||'<span>waktu total</span>'}`;}
+setInterval(tick,1000);
+
+function go(i){const cur=STG[S.stage].id;if(S.ts[cur]&&!S.ts[cur].b)S.ts[cur].b=now();S.stage=i;const nx=STG[i].id;if(!S.ts[nx])S.ts[nx]={a:now()};else if(S.ts[nx].b&&i<STG.length-1)delete S.ts[nx].b;save();render();}
+const aktif=i=>!(PER()&&STG[i].id==='lis');
+function next(){let i=S.stage+1;while(i<STG.length-1&&!aktif(i))i++;go(Math.min(STG.length-1,i));}
+function setRes(id,skor,note){S.res[id]={skor,note:note||''};save();}
+function foot(msg,cls,canNext,label){return `<div class="foot"><div class="msg ${cls||'info'}" id="fmsg">${msg}</div>${canNext?`<button class="btn y" id="bNext">${label||'Lanjut ▶'}</button>`:''}</div>`;}
+function bindNext(){const b=$('#bNext');if(b)b.onclick=next;}
+
+const G0='fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+/* ====================== gambar kerja & soal CAD ====================== */
+const fmt=(v,d)=>Number(v).toFixed(d).replace('.',',');
+let SIM=null;function startLoop(){}function stopLoop(){}
+const K=7,CX=300;
+const hexPts=(cx,cy,ap,rot)=>{const R=ap/Math.cos(Math.PI/6);return [0,1,2,3,4,5].map(i=>{const a=(rot||30+i*60)*Math.PI/180+(rot?i*Math.PI/3:0);return (cx+R*Math.cos(a)).toFixed(1)+','+(cy+R*Math.sin(a)).toFixed(1);}).join(' ');};
+function arrowH(x1,x2,y){return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke-width="1.5"/><path d="M${x1},${y}l9,-4v8z M${x2},${y}l-9,-4v8z" fill="currentColor" stroke="none"/>`;}
+function arrowV(y1,y2,x){return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke-width="1.5"/><path d="M${x},${y1}l-4,9h8z M${x},${y2}l-4,-9h8z" fill="currentColor" stroke="none"/>`;}
+const T=(x,y,t,a,sz)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" style="font:700 ${sz||17}px Arial;fill:#12325e;stroke:none">${t}</text>`;
+const HATCH=`<defs><pattern id="ht" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#12325e" stroke-width="1.4"/></pattern></defs>`;
+/* potongan A-A: jenis 'ok' | 'tembus' (kantong tembus) | 'buntu' (lubang tidak tembus) */
+function potongan(cx,top,k,jenis){const w=32*k,h=10*k,x0=cx-w/2,x1=cx+w/2,b=top+h,hx=13.3*k/2,dp=top+(jenis==='tembus'?h:6.5*k),hr=8.5*k/2,c=1*k;const hb=jenis==='buntu'?b-1.6*k:b;
+  const L=jenis==='tembus'?`M${x0},${b} V${top+c} L${x0+c},${top} H${cx-hx} V${b} Z`:`M${x0},${b} V${top+c} L${x0+c},${top} H${cx-hx} V${dp} H${cx-hr} V${hb} ${jenis==='buntu'?`H${cx+hr} V${b} Z`:`V${b} Z`}`;
+  const Rr=jenis==='tembus'?`M${x1},${b} V${top+c} L${x1-c},${top} H${cx+hx} V${b} Z`:`M${x1},${b} V${top+c} L${x1-c},${top} H${cx+hx} V${dp} H${cx+hr} V${b} Z`;
+  let s=`<path d="${L}" fill="url(#ht)" stroke-width="2.5"/><path d="${Rr}" fill="url(#ht)" stroke-width="2.5"/>`;
+  if(jenis==='buntu')s=`<path d="M${x0},${b} V${top+c} L${x0+c},${top} H${cx-hx} V${dp} H${cx-hr} V${hb} H${cx+hr} V${dp} H${cx+hx} V${top} H${x1-c} L${x1},${top+c} V${b} Z" fill="url(#ht)" stroke-width="2.5"/>`;
+  return s+`<line x1="${cx}" y1="${top-14}" x2="${cx}" y2="${b+14}" stroke-width="1" stroke-dasharray="14 4 3 4"/>`;}
+function atas(cx,cy,k,jenis){const R=16*k;let s=`<circle cx="${cx}" cy="${cy}" r="${R}" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="${R-k}" stroke-width="1.5"/>`;
+  if(jenis!=='kotak')s+=`<polygon points="${hexPts(cx,cy,13.3*k/2)}" stroke-width="2.5"/>`;else s+=`<rect x="${cx-13.3*k/2}" y="${cy-13.3*k/2}" width="${13.3*k}" height="${13.3*k}" stroke-width="2.5"/>`;
+  if(jenis!=='tanpa')s+=`<circle cx="${cx}" cy="${cy}" r="${8.5*k/2}" stroke-width="2.5"/>`;
+  return s+`<line x1="${cx-R-14}" y1="${cy}" x2="${cx+R+14}" y2="${cy}" stroke-width="1" stroke-dasharray="14 4 3 4"/><line x1="${cx}" y1="${cy-R-14}" x2="${cx}" y2="${cy+R+14}" stroke-width="1" stroke-dasharray="14 4 3 4"/>`;}
+function gambarKerja(){const top=90,k=K,w=32*k,h=10*k,cy=390;let s=`<svg class="dg" viewBox="0 0 640 640" ${G0} preserveAspectRatio="xMidYMid meet">${HATCH}`;
+  s+=T(CX,40,'POTONGAN A–A',0,16)+potongan(CX,top,k,'ok');
+  s+=`<line x1="${CX-w/2}" y1="${top}" x2="${CX-w/2-40}" y2="${top}" stroke-width="1"/><line x1="${CX-w/2}" y1="${top+h}" x2="${CX-w/2-40}" y2="${top+h}" stroke-width="1"/>`+arrowV(top,top+h,CX-w/2-30)+T(CX-w/2-40,top+h/2+6,'10','end');
+  s+=`<line x1="${CX+w/2+8}" y1="${top+6.5*k}" x2="${CX+w/2+52}" y2="${top+6.5*k}" stroke-width="1"/><line x1="${CX+w/2+8}" y1="${top}" x2="${CX+w/2+52}" y2="${top}" stroke-width="1"/>`+arrowV(top,top+6.5*k,CX+w/2+44)+T(CX+w/2+54,top+6.5*k/2+6,'6,5','start');
+  s+=`<line x1="${CX-w/2+k*0.5}" y1="${top+k*0.5}" x2="${CX-w/2-30}" y2="${top-36}" stroke-width="1.2"/><line x1="${CX-w/2-30}" y1="${top-36}" x2="${CX-w/2-70}" y2="${top-36}" stroke-width="1.2"/>`+T(CX-w/2-50,top-42,'C1');
+  s+=`<line x1="${CX-8.5*k/2}" y1="${top+h}" x2="${CX-8.5*k/2}" y2="${top+h+34}" stroke-width="1"/><line x1="${CX+8.5*k/2}" y1="${top+h}" x2="${CX+8.5*k/2}" y2="${top+h+34}" stroke-width="1"/>`+arrowH(CX-8.5*k/2,CX+8.5*k/2,top+h+26)+T(CX+8.5*k/2+10,top+h+31,'Ø8,5 tembus','start',15);
+  s+=T(CX,cy-16*k-26,'PANDANGAN ATAS',0,16)+atas(CX,cy,k,'ok');
+  s+=`<path d="M${CX-16*k-30},${cy} h14 M${CX+16*k+16},${cy} h14" stroke-width="4"/>`+T(CX-16*k-34,cy-8,'A','end')+T(CX+16*k+34,cy-8,'A','start');
+  s+=arrowH(CX-13.3*k/2,CX+13.3*k/2,cy+64)+`<line x1="${CX-13.3*k/2}" y1="${cy}" x2="${CX-13.3*k/2}" y2="${cy+70}" stroke-width="1"/><line x1="${CX+13.3*k/2}" y1="${cy}" x2="${CX+13.3*k/2}" y2="${cy+70}" stroke-width="1"/>`+T(CX,cy+60,'s 13,3',0,15);
+  s+=`<line x1="${CX-16*k}" y1="${cy}" x2="${CX-16*k}" y2="${cy+16*k+34}" stroke-width="1"/><line x1="${CX+16*k}" y1="${cy}" x2="${CX+16*k}" y2="${cy+16*k+34}" stroke-width="1"/>`+arrowH(CX-16*k,CX+16*k,cy+16*k+26)+T(CX,cy+16*k+20,'Ø32');
+  s+=`<rect x="470" y="560" width="160" height="70" stroke-width="2"/>`+T(550,582,'BASE PAD FOOT',0,13)+T(550,598,'ADJUSTER M8',0,13)+T(550,616,'satuan mm · PLA',0,12);
+  return s+'</svg>';}
+const optSVG=inner=>`<svg class="dg" viewBox="0 0 260 200" ${G0}>${HATCH}${inner}</svg>`;
+function quiz(id,judul,items,o){const q=S[id];o=o||{};
+  MAIN.innerHTML=`<div class="row" style="height:calc(100% - 86px)">
+   ${o.left?`<div class="paper dgbox" style="flex:none;width:${o.lw||700}px;padding:6px">${o.left}</div>`:''}
+   <div class="panel col" style="flex:1;overflow:auto;gap:10px"><div><span class="pel">${esc(pelaksana(o.r||0))}</span></div><h2>${judul}</h2>
+    ${items.map((x,i)=>`<div class="qcard" style="margin:0;${q.bad.includes(i)?'outline:4px solid #e04848;':''}${q.done?'outline:3px solid #22b866;':''}"><p style="margin:0 0 8px;font-size:19px;font-weight:700">${i+1}. ${x.q}</p>
+     ${x.t==='num'?`<div class="row keep" style="align-items:center;gap:10px"><input class="tx" data-n="${i}" inputmode="decimal" style="width:150px" value="${esc(q.v[i]==null?'':q.v[i])}" ${q.done?'disabled':''}><b>${x.u}</b></div>`
+     :`<div class="${x.img?'oimg':'col'}" style="gap:8px">${x.o.map((t,j)=>`<button class="${x.img?'optimg':'opt'} ${q.v[i]===j?'on':''}" data-o="${i}-${j}" ${q.done?'disabled':''}>${x.img?t+`<b>${'ABC'[j]}</b>`:`<b>${'ABCD'[j]}.</b> ${t}`}</button>`).join('')}</div>`}</div>`).join('')}
+    <div class="row keep" style="align-items:center">${q.done?'':'<button class="btn" id="bCek">Periksa jawaban</button>'}<span class="muted small">Percobaan: ${q.tries}${items.some(x=>x.t==='num')?' · desimal boleh pakai koma':''}</span></div></div>
+  </div>${foot(q.done?'✅ Semua jawaban benar. Lanjut.':(q.msg||'Jawab semua soal, lalu tekan Periksa.'),q.done?'ok':q.msgc,q.done)}`;
+  MAIN.querySelectorAll('[data-n]').forEach(e=>e.addEventListener('input',()=>{q.v[+e.dataset.n]=e.value;save();}));
+  MAIN.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.o.split('-').map(Number);q.v[i]=j;q.bad=[];q.msg=null;save();R[id]();});
+  const bc=$('#bCek');if(bc)bc.onclick=()=>{if(items.some((x,i)=>q.v[i]==null||q.v[i]===''))return toast('Jawab semua soal dulu.');if(document.activeElement)document.activeElement.blur();
+    q.tries++;const bad=items.map((x,i)=>{if(x.t==='num'){const v=parseFloat(String(q.v[i]).replace(',','.'));return Math.abs(v-x.k)<=x.tol?-1:i;}return q.v[i]===x.k?-1:i;}).filter(i=>i>=0);
+    if(!bad.length){q.done=true;q.bad=[];setRes(id,skorTries(q.tries),`percobaan ${q.tries}`);toast('✅ Semua benar');}
+    else{q.bad=latihan()?bad:[];q.msgc='bad';q.msg=latihan()?`${bad.length} jawaban belum tepat (bertanda merah).`:`Belum benar (${items.length-bad.length} dari ${items.length} tepat). Periksa lagi.`;}
+    save();R[id]();};
+  bindNext();}
+
+/* ====================== tahap 0: identitas ====================== */
+const R={};
+R.mulai=()=>{const per=PER(),m=S.grp.murid,I=S.ind;
+  MAIN.innerHTML=`<div class="row" style="height:100%">
+  <div class="panel col" style="flex:1.15">
+   <h1>Ujian Praktik Digital Printing 3D — Tahap Virtual</h1>
+   <table class="t"><tr><th style="width:190px">Kode</th><td>JS-ASAS-DP3D-XII</td></tr><tr><th>Mata pelajaran</th><td>Digital Printing 3D</td></tr><tr><th>Kelas</th><td>XII TMI Astra</td></tr><tr><th>Jadwal</th><td>Jumat, 4 Desember 2026 · 09.00–11.20</td></tr><tr><th>Guru</th><td>Lukman Hakim Tejosaputro, S.T., Gr.</td></tr></table>
+   <div><h3>A. Tugas</h3><p>Siapkan pencetakan 3D <b>Base Pad Foot Adjuster M8</b> dari PLA: terapkan K3 printer, atur <b>slicer</b> (suhu, layer, orientasi, support), susun <b>alur CAD → STL → G-code</b>, periksa <b>kualitas hasil cetak (QC)</b> terhadap toleransi gambar, dan hitung <b>filament, biaya listrik, serta yield</b>.</p>
+   <p class="small muted">Tahap virtual ini dikerjakan sebelum mencetak di printer 3D.</p></div>
+   <div><h3>C. Alat & bahan</h3><p class="small">Komputer dengan SolidWorks & slicer · Printer 3D FDM nozzle 0,4 mm · Filament PLA Ø1,75 mm (ρ = 1,24 g/cm³) · Scraper · Jangka sorong 0,02 mm · Timbangan digital · Mur M8 · Gambar kerja Base Pad Foot Adjuster M8.</p></div>
+  </div>
+  <div class="panel col" style="flex:1">
+   <div class="row keep" style="gap:10px"><button class="btn ${per?'y':'gh'} sm" data-jn="perorangan" style="flex:1">👤 Perorangan (HP)</button><button class="btn ${per?'gh':'y'} sm" data-jn="kelompok" style="flex:1">👥 Kelompok (IFP)</button></div>
+   ${per?`<h2>B. Identitas murid</h2>
+    <div><label class="lb2">Nama lengkap</label><input class="tx" id="iN" maxlength="40" value="${esc(I.nama)}" placeholder="Nama lengkap"></div>
+    <div class="row keep" style="gap:12px"><div style="flex:1"><label class="lb2">No. absen</label><input class="tx" id="iA" inputmode="numeric" maxlength="2" value="${esc(I.absen)}" placeholder="mis. 7"></div><div style="flex:2"><label class="lb2">Kelas</label><input class="tx" id="iC" maxlength="20" value="${esc(I.kelas)}"></div></div>
+    <p class="small muted">Kerjakan sendiri. Di akhir muncul <b>kode hasil</b> yang diperiksa guru. Jangan menutup atau memuat ulang halaman selama ujian.</p>`
+   :`<h2>B. Kelompok & pembagian peran</h2>
+    <div><label class="lb2">Nama / nomor kelompok</label><input class="tx" id="iK" maxlength="30" value="${esc(S.grp.nama)}" placeholder="mis. Kelompok 3"></div>
+    ${[0,1,2].map(i=>`<div><label class="lb2">Murid ${i+1}${i===2?' (opsional)':''}</label><input class="tx" id="iM${i}" maxlength="40" value="${esc(m[i])}" placeholder="Nama lengkap"></div>`).join('')}
+    <div id="peran" class="small"></div>`}
+   <div class="row keep" style="margin-top:auto">${per?'':'<button class="btn gh" id="bRot">🔄 Tukar peran</button>'}<button class="btn y" id="bGo" style="flex:1">Mulai ujian ▶</button></div>
+  </div></div>`;
+  MAIN.querySelectorAll('[data-jn]').forEach(b=>b.onclick=()=>{S.jenis=b.dataset.jn;save();R.mulai();topBar();});
+  const upd=()=>{if(per){I.nama=$('#iN').value;I.absen=$('#iA').value.replace(/\D/g,'').slice(0,2);I.kelas=$('#iC').value;save();return;}
+    S.grp.nama=$('#iK').value;for(let i=0;i<3;i++)S.grp.murid[i]=$('#iM'+i).value;save();const ms=murid();
+    $('#peran').innerHTML=ms.length?ms.map((n,i)=>`<div class="chk">👤 <b>${esc(n)}</b> — <span class="pel">${peranMurid(i)}</span></div>`).join(''):'<p class="muted small">Isi nama murid untuk melihat pembagian peran.</p>';};
+  MAIN.querySelectorAll('input').forEach(e=>e.addEventListener('input',upd));upd();
+  const br=$('#bRot');if(br)br.onclick=()=>{S.grp.rot=((S.grp.rot||0)+1)%3;upd();};
+  $('#bGo').onclick=()=>{upd();
+    if(per){if(I.nama.trim().length<3)return toast('Isi nama lengkap dulu.');if(!(+I.absen>0))return toast('Isi nomor absen.');}
+    else{if(!S.grp.nama.trim())return toast('Isi nama kelompok dulu.');if(murid().length<2)return toast('Isi minimal 2 nama murid (kelompok 2–3 orang).');}
+    if(document.activeElement)document.activeElement.blur();if(!S.t0)S.t0=now();jagaLayar();next();};};
+
+/* ====================== tahap 1: K3 ====================== */
+const APD=[{id:'dng',e:'🌡️',n:'Tunggu nozzle & bed dingin sebelum disentuh',w:1},{id:'vnt',e:'🌬️',n:'Ruangan berventilasi baik',w:1},{id:'rmb',e:'🎗️',n:'Rambut panjang diikat, lengan baju tidak menjuntai',w:1},{id:'aws',e:'👀',n:'Awasi printer, terutama lapisan pertama',w:1},
+  {id:'sth',e:'🔥',n:'Menyentuh nozzle saat sedang dipanaskan',w:-1},{id:'tgl',e:'🚪',n:'Meninggalkan printer lama tanpa pengawasan',w:-1},{id:'ctr',e:'🔪',n:'Mencongkel benda dengan cutter ke arah tangan',w:-1},{id:'mkn',e:'🥤',n:'Makan/minum di dekat printer',w:-1}];
+const URUT=['Periksa kabel dan pastikan printer di permukaan yang stabil','Nyalakan printer, panaskan nozzle dan bed sesuai PLA','Bersihkan bed dan lakukan leveling','Pasang filament, extrude sedikit sampai lancar','Mulai cetak dan awasi lapisan pertama','Tunggu bed dingin, lepas benda dengan scraper menjauhi tangan'];
+let URUT_ACAK=null;
+R.k3=()=>{const k=S.k3;if(!URUT_ACAK)URUT_ACAK=shuffle(URUT.map((_,i)=>i));
+  MAIN.innerHTML=`<div class="row" style="height:calc(100% - 86px)">
+  <div class="panel col" style="flex:1">${PER()?'':'<div><span class="pel">Semua anggota</span></div>'}<h2>D1. Pilih sikap kerja yang BENAR saat mencetak 3D</h2>
+   <div class="cards">${APD.map(a=>`<button class="card ${k.apd.includes(a.id)?'sel':''} ${k.badA.includes(a.id)?'bad':''} ${k.doneA&&a.w===1?'ok':''}" data-a="${a.id}" ${k.doneA?'disabled':''}><span class="e">${a.e}</span><span class="n">${a.n}</span></button>`).join('')}</div>
+   <div class="row" style="align-items:center;margin-top:auto">${k.doneA?'<p style="color:#7ef0ac;font-weight:800">✅ APD tepat</p>':'<button class="btn" id="cA">Periksa APD</button>'}<span class="muted small">Percobaan: ${k.triesA}</span></div></div>
+  <div class="panel col" style="flex:1"><h2>D2. Urutkan langkah kerja aman (sentuh berurutan)</h2>
+   <div class="row" style="flex:1"><div class="seq" style="flex:1">${URUT_ACAK.map(i=>`<button data-u="${i}" class="${k.urut.includes(i)?'used':''}" ${k.doneB||k.urut.includes(i)?'disabled':''}>${URUT[i]}</button>`).join('')}</div>
+   <div class="seq" style="flex:1">${URUT.map((_,n)=>{const i=k.urut[n];const bad=k.badB.includes(n);return `<div class="slot"><b>${n+1}</b><button data-s="${n}" class="${i==null?'empty':''} ${bad?'bad':''} ${k.doneB?'ok':''}" ${k.doneB?'disabled':''}>${i==null?'…':URUT[i]}</button></div>`;}).join('')}</div></div>
+   <div class="row" style="align-items:center">${k.doneB?'<p style="color:#7ef0ac;font-weight:800">✅ Urutan tepat</p>':'<button class="btn" id="cB">Periksa urutan</button>'}<span class="muted small">Percobaan: ${k.triesB} · sentuh kotak kanan untuk mengembalikan</span></div></div>
+  </div>${foot(k.doneA&&k.doneB?'K3 selesai. Lanjut ke pengaturan slicer.':'Kerjakan D1 dan D2, lalu tekan tombol periksa masing-masing.',k.doneA&&k.doneB?'ok':'info',k.doneA&&k.doneB)}`;
+  MAIN.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const id=b.dataset.a;k.badA=[];k.apd=k.apd.includes(id)?k.apd.filter(x=>x!==id):[...k.apd,id];save();R.k3();});
+  MAIN.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{if(k.urut.length<URUT.length){k.urut.push(+b.dataset.u);k.badB=[];save();R.k3();}});
+  MAIN.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const n=+b.dataset.s;if(k.urut[n]!=null){k.urut.splice(n,1);k.badB=[];save();R.k3();}});
+  const selesai=()=>{if(k.doneA&&k.doneB&&!S.res.k3){const e=(k.triesA-1)+(k.triesB-1);setRes('k3',Math.max(1,4-e),`percobaan APD ${k.triesA}, urutan ${k.triesB}`);}};
+  const cA=$('#cA');if(cA)cA.onclick=()=>{k.triesA++;const wajib=APD.filter(a=>a.w===1).map(a=>a.id),salah=APD.filter(a=>a.w===-1).map(a=>a.id);
+    const ok=wajib.every(i=>k.apd.includes(i))&&!k.apd.some(i=>salah.includes(i));
+    if(ok){k.doneA=true;k.badA=[];toast('✅ APD tepat');}else{k.badA=latihan()?[...k.apd.filter(i=>salah.includes(i)),...wajib.filter(i=>!k.apd.includes(i))]:[];toast(latihan()?'Belum tepat. Kartu merah: salah pilih atau belum dipilih.':'Belum tepat. Periksa lagi pilihan APD.');}
+    selesai();save();R.k3();};
+  const cB=$('#cB');if(cB)cB.onclick=()=>{if(k.urut.length<URUT.length)return toast('Isi semua 6 langkah dulu.');k.triesB++;const ok=k.urut.every((v,n)=>v===n);
+    if(ok){k.doneB=true;k.badB=[];toast('✅ Urutan tepat');}else{k.badB=latihan()?k.urut.map((v,n)=>v===n?-1:n).filter(n=>n>=0):[];toast(latihan()?'Belum tepat. Langkah bertanda merah posisinya salah.':'Urutan belum tepat. Pikirkan lagi mana yang harus lebih dulu.');}
+    selesai();save();R.k3();};
+  bindNext();};
+
+/* ====================== tahap 2–5 (Digital Printing 3D) ====================== */
+const SLIC=[{t:'mc',q:'Format file yang diekspor dari SolidWorks untuk dibuka di slicer adalah…',o:['.STL','.SLDDRW','.DWG','.PDF'],k:0},
+  {t:'mc',q:'Suhu nozzle yang tepat untuk filament PLA adalah…',o:['150–160 °C','200–210 °C','240–250 °C','280–300 °C'],k:1},
+  {t:'mc',q:'Suhu bed (alas) untuk PLA adalah…',o:['Tidak dipanaskan sama sekali','50–60 °C','100–110 °C','150 °C'],k:1},
+  {t:'mc',q:'Layer height yang umum untuk nozzle 0,4 mm adalah…',o:['0,05 mm','0,2 mm','0,4 mm','0,6 mm'],k:1},
+  {t:'mc',q:'Orientasi cetak terbaik untuk Base Pad Foot Adjuster M8 adalah…',o:['Alas rata Ø32 menempel bed, kantong segi enam menghadap ke atas','Kantong segi enam menghadap bed','Berdiri miring 45°','Terbalik di atas raft tebal'],k:0},
+  {t:'mc',q:'Apakah benda ini perlu support?',o:['Perlu, karena ada lubang','Tidak perlu: kantong terbuka ke atas dan lubang tegak lurus, tidak ada overhang','Perlu di seluruh benda','Perlu hanya di sisi chamfer'],k:1},
+  {t:'mc',q:'Saat dicoba, mur M8 (s13) terlalu sesak masuk ke kantong hasil cetak. Tindakan yang tepat…',o:['Perbesar kelonggaran kantong di CAD atau kurangi horizontal expansion di slicer','Naikkan suhu nozzle 30 °C','Ganti layer height menjadi 0,05 mm','Pukul mur dengan palu'],k:0}];
+const ALUR=['Simpan part di SolidWorks (.SLDPRT)','Save As STL (satuan mm, resolusi Fine)','Import STL ke slicer, cek ukuran 32 × 32 × 10 mm','Atur orientasi: alas Ø32 menempel bed','Pilih profil PLA, layer 0,2 mm, infill & jumlah dinding','Slice, cek preview lapisan, estimasi waktu & berat','Simpan G-code ke SD card/USB, lalu mulai cetak'];
+function cekAlur(u){const p=i=>u.indexOf(i);if(u.length!==7)return false;return p(0)===0&&p(1)===1&&p(2)===2&&p(3)>2&&p(4)>2&&p(5)===5&&p(6)===6;}
+const QC=[{t:'Diameter luar terukur 31,88 mm (gambar Ø32 ±0,2)',k:'OK'},
+  {t:'Tebal terukur 10,34 mm (gambar 10 ±0,2)',k:'NG'},
+  {t:'Lebar kunci segi enam terukur 13,08 mm (gambar 13,3 ±0,2)',k:'NG'},
+  {t:'Kedalaman kantong segi enam terukur 6,44 mm (gambar 6,5 ±0,2)',k:'OK'},
+  {t:'Diameter lubang terukur 8,62 mm (gambar Ø8,5 ±0,2)',k:'OK'},
+  {t:'Massa ditimbang 5,2 g (estimasi slicer 5,1 g ±0,3)',k:'OK'},
+  {t:'Mur M8 tidak bisa masuk ke kantong segi enam',k:'NG'},
+  {t:'Alas rata, tidak terangkat (warping) saat diletakkan di meja',k:'OK'},
+  {t:'Permukaan atas berlubang-lubang kecil (under-extrusion)',k:'NG'}];
+const QC_C=[['OK','Diterima'],['NG','Ditolak (not good)']];
+const VOL=6.80,AF=Math.PI/4*1.75*1.75;
+const HIT=[{t:'num',q:`Massa benda bila infill 100% (volume ${fmt(VOL,2)} cm³, ρ PLA = 1,24 g/cm³)`,u:'gram',k:VOL*1.24,tol:0.1},
+  {t:'num',q:`Panjang filament Ø1,75 mm yang dibutuhkan untuk infill 100% (luas penampang = π/4 × 1,75²)`,u:'meter',k:VOL*1000/AF/1000,tol:0.05},
+  {t:'num',q:'Slicer memperkirakan 5,4 gram (infill 30%). Biaya filament bila harga PLA Rp 250.000 per kg',u:'rupiah',k:5.4*250,tol:10},
+  {t:'num',q:'Printer 120 W mencetak 4 kaki selama 3,5 jam. Biaya listrik bila tarif Rp 1.500 per kWh',u:'rupiah',k:0.12*3.5*1500,tol:10},
+  {t:'num',q:'Dari 20 benda hasil cetak, 3 benda NG. Yield (persentase benda OK)',u:'%',k:85,tol:0.1}];
+R.slic=()=>quiz('slic','E. Persiapan & pengaturan slicer',SLIC,{left:gambarKerja(),lw:560,r:0});
+let FIT_ACAK=null;
+R.alur=()=>{const f=S.alur;if(!FIT_ACAK)FIT_ACAK=shuffle(ALUR.map((_,i)=>i));
+  MAIN.innerHTML=`<div class="row" style="height:calc(100% - 86px)">
+   <div class="panel col" style="flex:1;overflow:auto"><div><span class="pel">${esc(pelaksana(1))}</span></div><h2>F1. Urutkan alur dari model CAD sampai siap cetak (sentuh berurutan)</h2>
+    <div class="row" style="flex:1"><div class="seq" style="flex:1">${FIT_ACAK.map(i=>`<button data-u="${i}" class="${f.urut.includes(i)?'used':''}" ${f.done||f.urut.includes(i)?'disabled':''}>${ALUR[i]}</button>`).join('')}</div>
+    <div class="seq" style="flex:1">${ALUR.map((_,n)=>{const i=f.urut[n];return `<div class="slot"><b>${n+1}</b><button data-s="${n}" class="${i==null?'empty':''} ${f.done?'ok':''}" ${f.done?'disabled':''}>${i==null?'…':ALUR[i]}</button></div>`;}).join('')}</div></div>
+    <div class="row keep" style="align-items:center">${f.done?'':'<button class="btn" id="bCek">Periksa urutan</button>'}<span class="muted small">Percobaan: ${f.tries} · sentuh kotak kanan untuk mengembalikan</span></div></div>
+  </div>${foot(f.done?'✅ Alur benar. Lanjut ke pemeriksaan QC.':(f.msg||'Susun alur dari menyimpan part sampai mulai mencetak.'),f.done?'ok':f.msgc,f.done)}`;
+  MAIN.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{if(f.urut.length<ALUR.length){f.urut.push(+b.dataset.u);f.msg=null;save();R.alur();}});
+  MAIN.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const n=+b.dataset.s;if(f.urut[n]!=null){f.urut.splice(n,1);save();R.alur();}});
+  const bc=$('#bCek');if(bc)bc.onclick=()=>{if(f.urut.length<ALUR.length)return toast('Isi semua langkah dulu.');f.tries++;
+    if(cekAlur(f.urut)){f.done=true;setRes('alur',skorTries(f.tries),`percobaan ${f.tries}`);toast('✅ Urutan benar');}
+    else{f.msgc='bad';f.msg=latihan()?'Belum tepat. Ingat: STL dulu, baru slicer; orientasi & parameter sebelum slice; G-code paling akhir.':'Urutan belum tepat. Periksa lagi.';}
+    save();R.alur();};
+  bindNext();};
+/* ---------- penilaian pilihan kategori (SWOT / AIDA) ---------- */
+function kategori(id,judul,items,cats,o){const q=S[id];o=o||{};
+  MAIN.innerHTML=`<div class="row" style="height:calc(100% - 86px)">
+   <div class="panel col" style="flex:1;overflow:auto;gap:10px"><div><span class="pel">${esc(pelaksana(o.r||0))}</span></div><h2>${judul}</h2>${o.intro||''}
+    ${items.map((x,i)=>`<div class="qcard row keep" style="margin:0;align-items:center;gap:10px;flex-wrap:wrap;${q.bad.includes(i)?'outline:4px solid #e04848;':''}${q.done?'outline:3px solid #22b866;':''}"><p style="margin:0;flex:1;min-width:220px;font-size:18px;font-weight:600">${x.t}</p>
+     <div class="row keep" style="gap:6px">${cats.map(([k,n])=>`<button class="btn sm ${q.v[i]===k?'y':'gh'}" data-c="${i}-${k}" ${q.done?'disabled':''} title="${n}" style="min-width:56px">${o.short?o.short(k):k}</button>`).join('')}</div></div>`).join('')}
+    <p class="small muted">${cats.map(([k,n])=>`<b>${o.short?o.short(k):k}</b> = ${n}`).join(' · ')}</p>
+    <div class="row keep" style="align-items:center">${q.done?'':'<button class="btn" id="bCek">Periksa</button>'}<span class="muted small">Percobaan: ${q.tries}</span></div></div>
+   ${o.right?`<div class="panel col dgbox" style="flex:none;width:520px">${o.right()}</div>`:''}
+  </div>${foot(q.done?'✅ Benar semua. Lanjut.':(q.msg||'Pilih kategori untuk setiap pernyataan, lalu tekan Periksa.'),q.done?'ok':q.msgc,q.done)}`;
+  MAIN.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const [i,k]=b.dataset.c.split('-');q.v[+i]=k;q.bad=[];q.msg=null;save();R[id]();});
+  const bc=$('#bCek');if(bc)bc.onclick=()=>{if(items.some((_,i)=>!q.v[i]))return toast('Pilih kategori untuk semua pernyataan.');q.tries++;const bad=items.map((x,i)=>q.v[i]===x.k?-1:i).filter(i=>i>=0);
+    if(!bad.length){q.done=true;q.bad=[];setRes(id,skorTries(q.tries),`percobaan ${q.tries}`);toast('✅ Semua tepat');}
+    else{q.bad=latihan()?bad:[];q.msgc='bad';q.msg=latihan()?`${bad.length} pernyataan belum tepat (bertanda merah).`:`Belum tepat (${items.length-bad.length} dari ${items.length} benar). Pikirkan lagi.`;}
+    save();R[id]();};
+  bindNext();}
+
+R.qc=()=>kategori('qc','F2. Pemeriksaan kualitas (QC) hasil cetak',QC,QC_C,{r:2,right:()=>`<div class="paper" style="flex:1;padding:6px;display:flex;align-items:center">${gambarKerja()}</div>`,intro:'<p class="small muted" style="margin:0">Bandingkan hasil ukur dengan gambar kerja. Ukuran di luar toleransi atau fungsi gagal = NG.</p>'});
+R.hit=()=>quiz('hit','F3. Hitung kebutuhan filament & biaya',HIT,{left:gambarKerja(),lw:560,r:2});
+
+/* ====================== tahap G: Produk Saya (upload ke Drive guru) ====================== */
+const UPLOAD_URL='https://script.google.com/macros/s/AKfycbxMdONfyxz0OOYpu4QbVCWwm3cA_TlOJDvuqMdo7mLwK4oDf3IIP2lXFg6pCTSl6z2b/exec';
+const PR_CEK=['Alas rata, tidak terangkat (warping)','Ukuran sesuai desain','Tidak ada stringing (benang tipis)','Tidak ada lapisan bolong (under-extrusion)','Bekas support dibersihkan rapi'];
+function baruProd(){return {produk:'',fungsi:'',layer:'',infill:'',waktu:'',massa:'',cek:[],kendala:'',perbaikan:'',sent:false,sentAt:'',err:0,msg:null};}
+let FOTO=null;
+function kecilkan(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();
+  im.onload=()=>{const M=1024,k=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.72));};
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'));};im.src=u;});}
+R.prod=()=>{const p=S.prod;if(!FOTO)FOTO=LS.get('foto',[]);
+  if(!PER()){MAIN.innerHTML=`<div class="panel" style="max-width:900px;margin:90px auto;text-align:center"><h1>G. Produk Saya</h1><p>Foto dan data produk 3D print diunggah oleh <b>masing-masing murid</b> lewat jobsheet ini di HP (mode perorangan).</p></div>${foot('Lanjut ke pertanyaan lisan.','info',true)}`;bindNext();return;}
+  const inp=(f,l,o)=>`<div style="flex:1"><label class="lb2">${l}</label><input class="tx" data-f="${f}" ${o||''} value="${esc(p[f])}"></div>`;
+  const bisa=p.sent||p.err>0;
+  MAIN.innerHTML=`<div class="row" style="height:calc(100% - 86px)">
+   <div class="panel col" style="flex:1.25;overflow:auto;gap:0"><h2>G. Produk Saya — tugas 3D print</h2><p class="small muted" style="margin:0 0 4px">Isi data produk 3D print yang sudah kamu buat pada tugas sebelumnya.</p>
+    ${inp('produk','Nama produk','maxlength="40"')}${inp('fungsi','Fungsi / kegunaan','maxlength="80"')}
+    <div class="row keep" style="gap:10px">${inp('layer','Tinggi lapisan (mm)','inputmode="decimal" maxlength="5"')}${inp('infill','Infill (%)','inputmode="numeric" maxlength="3"')}</div>
+    <div class="row keep" style="gap:10px">${inp('waktu','Waktu cetak (menit)','inputmode="numeric" maxlength="4"')}${inp('massa','Massa (gram)','inputmode="decimal" maxlength="6"')}</div>
+    <label class="lb2">Cek mandiri hasil cetak (centang yang sesuai)</label><div class="col" style="gap:6px">${PR_CEK.map((c,i)=>`<label class="ck"><input type="checkbox" data-pc="${i}" ${p.cek.includes(i)?'checked':''}>${c}</label>`).join('')}</div>
+    <label class="lb2">Kendala saat mencetak</label><textarea class="tx" data-f="kendala" rows="2" maxlength="300">${esc(p.kendala)}</textarea>
+    <label class="lb2">Perbaikan yang dilakukan</label><textarea class="tx" data-f="perbaikan" rows="2" maxlength="300">${esc(p.perbaikan)}</textarea></div>
+   <div class="panel col" style="flex:1;gap:10px"><h2>Foto produk (1–3)</h2>
+    <div class="row keep" style="gap:10px">${[0,1,2].map(i=>FOTO[i]?`<div class="foto"><img src="${FOTO[i]}" alt="Foto ${i+1}"><button class="btn r sm" data-hap="${i}">✕</button></div>`:(i===FOTO.length?`<label class="foto kos">📷<br>Tambah foto<input type="file" accept="image/*" data-ft="1" hidden></label>`:`<div class="foto kos" style="opacity:.35"></div>`)).join('')}</div>
+    <p class="small muted" style="margin:0">Foto dari depan dan samping, cahaya terang, tidak buram. Boleh dari kamera atau galeri.</p>
+    ${p.sent?`<p style="color:#7ef0ac;font-weight:800;margin:0">✅ Terkirim ke Drive guru pukul ${esc(p.sentAt)}</p>`:''}
+    <div class="row keep" style="margin-top:auto"><button class="btn ${p.sent?'gh':'g'}" id="bKirim" style="flex:1">${p.sent?'🔁 Kirim ulang':'📤 Kirim ke guru'}</button></div></div>
+  </div>${foot(p.sent?'✅ Produk terkirim. Lanjut ke pertanyaan lisan.':(p.msg||'Isi data, tambahkan foto, lalu tekan Kirim ke guru.'),p.sent?'ok':(p.err?'bad':'info'),bisa,p.sent?'Lanjut ▶':'Lewati (belum terkirim) ▶')}`;
+  MAIN.querySelectorAll('[data-f]').forEach(e=>e.addEventListener('input',()=>{p[e.dataset.f]=e.value;save();}));
+  MAIN.querySelectorAll('[data-pc]').forEach(e=>e.onchange=()=>{const i=+e.dataset.pc;p.cek=e.checked?[...new Set([...p.cek,i])].sort():p.cek.filter(x=>x!==i);save();});
+  MAIN.querySelectorAll('[data-ft]').forEach(e=>e.onchange=async()=>{const f=e.files&&e.files[0];if(!f)return;
+    try{FOTO.push(await kecilkan(f));FOTO=FOTO.slice(0,3);LS.set('foto',FOTO);p.sent=false;save();R.prod();}catch(er){toast('Foto tidak bisa dibaca. Coba foto lain.');}});
+  MAIN.querySelectorAll('[data-hap]').forEach(b=>b.onclick=()=>{FOTO.splice(+b.dataset.hap,1);LS.set('foto',FOTO);p.sent=false;save();R.prod();});
+  $('#bKirim').onclick=async()=>{
+    if(!p.produk.trim())return toast('Isi nama produk dulu.');if(!FOTO.length)return toast('Tambahkan minimal 1 foto produk.');if(!String(p.waktu).trim()||!String(p.massa).trim())return toast('Isi waktu cetak dan massa.');
+    if(!UPLOAD_URL){p.err++;p.msg='Alamat upload belum diatur guru. Panggil guru.';save();return R.prod();}
+    const b=$('#bKirim');b.disabled=true;b.textContent='⏳ Mengirim…';
+    try{const r=await fetch(UPLOAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({app:'JS-ASAS-DP3D-XII',kelas:S.ind.kelas,nama:S.ind.nama,absen:S.ind.absen,
+        produk:p.produk,fungsi:p.fungsi,layer:p.layer,infill:p.infill,waktu:p.waktu,massa:p.massa,cek:p.cek.map(i=>PR_CEK[i]),kendala:p.kendala,perbaikan:p.perbaikan,foto:FOTO})});
+      const j=await r.json();if(!j||!j.ok)throw new Error((j&&j.err)||'gagal');
+      p.sent=true;p.err=0;p.msg=null;p.sentAt=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});toast('✅ Terkirim ke Drive guru');
+    }catch(er){p.err++;p.msg='Gagal mengirim. Periksa sinyal atau kuota, lalu tekan Kirim lagi.';}
+    save();R.prod();};
+  bindNext();};
+
+/* ====================== tahap 6: lisan ====================== */
+const QB=[['Mengapa file diekspor ke STL sebelum dicetak?','Slicer membaca bentuk permukaan segitiga (mesh) dari STL, lalu mengirisnya menjadi lapisan dan G-code.'],
+ ['Apa fungsi slicer?','Mengiris model 3D menjadi lapisan dan menyusun jalur nozzle (G-code) beserta suhu, kecepatan, infill.'],
+ ['Mengapa alas Ø32 diletakkan menempel bed?','Permukaan rata terbesar memberi daya rekat terbaik dan tidak perlu support.'],
+ ['Apa itu infill dan mengapa tidak selalu 100%?','Pola isian bagian dalam; infill rendah menghemat filament dan waktu, cukup kuat untuk kebanyakan benda.'],
+ ['Apa beda layer height 0,1 dan 0,3 mm?','0,1 lebih halus tetapi lama; 0,3 lebih cepat tetapi garis lapisan lebih kasar.'],
+ ['Mengapa bed dipanaskan saat mencetak PLA?','Agar lapisan pertama menempel kuat dan benda tidak warping.'],
+ ['Apa yang harus diperhatikan pada lapisan pertama?','Garis menempel rata, tidak terlalu tipis/tebal; bila tidak, hentikan dan perbaiki leveling.'],
+ ['Mengapa kantong segi enam dibuat 13,3 mm, bukan 13 mm?','Kelonggaran agar mur s13 bisa masuk; hasil cetak FDM biasanya sedikit lebih sempit di bagian dalam.'],
+ ['Bahaya apa saja pada printer 3D FDM?','Nozzle ±200 °C dan bed panas (luka bakar), bagian bergerak, asap/uap filament (perlu ventilasi).'],
+ ['Bagaimana melepas benda dari bed dengan aman?','Tunggu bed dingin, pakai scraper dengan arah menjauhi tangan.'],
+ ['Hitung massa benda 6,80 cm³ dari PLA (ρ 1,24 g/cm³) bila infill 100%.','6,80 × 1,24 ≈ 8,43 gram.'],
+ ['Apa penyebab stringing dan cara mengatasinya?','Retraksi kurang atau suhu terlalu tinggi; tambah retraksi atau turunkan suhu nozzle.'],
+ ['Apa arti toleransi ±0,2 pada ukuran Ø32?','Ukuran diterima bila berada antara 31,8 dan 32,2 mm.'],
+ ['Mengapa kantong segi enam dibuat 13,3 mm padahal mur M8 berukuran 13 mm?','Diberi kelonggaran untuk penyusutan dan ketelitian printer agar mur bisa masuk.'],
+ ['Bagaimana memperbaiki benda yang tebalnya lebih besar dari toleransi?','Periksa layer pertama (Z-offset/elephant foot), kalibrasi langkah sumbu Z, lalu cetak ulang.']];
+R.lis=()=>{if(!GURU){MAIN.innerHTML=`<div class="panel" style="max-width:900px;margin:90px auto;text-align:center"><h1>H. Pertanyaan lisan</h1><p>Tahap ini dinilai langsung oleh guru. Panggil guru, lalu guru membuka dengan PIN.</p><button class="btn y" id="bOpen" style="margin-top:20px">🔑 Buka (PIN guru)</button></div>`;$('#bOpen').onclick=()=>pinPad(()=>{GURU=true;topBar();R.lis();});return;}
+  const ms=murid(),L=S.lis;if(!L.q||L.q.length!==ms.length){const a=shuffle(QB.map((_,i)=>i));L.q=ms.map((_,i)=>[a[i*2],a[i*2+1]]);L.sk={};save();}
+  const ok=ms.every((_,i)=>[0,1].every(j=>L.sk[i+'-'+j]));
+  MAIN.innerHTML=`<div class="row" style="height:calc(100% - 86px)">${ms.map((n,i)=>`<div class="panel col" style="flex:1;gap:4px;overflow:auto"><h2>👤 ${esc(n)}</h2><span class="pel" style="align-self:flex-start">${peranMurid(i)}</span>
+   ${[0,1].map(j=>{const q=QB[L.q[i][j]];const s=L.sk[i+'-'+j];return `<div class="qcard"><p style="font-size:20px;font-weight:700;margin:0 0 6px">${j+1}. ${q[0]}</p>
+    <div class="row" style="align-items:center;justify-content:space-between"><div class="sc">${[1,2,3,4].map(v=>`<button data-k="${i}-${j}-${v}" class="${s===v?'on':''}">${v}</button>`).join('')}</div>
+    <div class="row" style="gap:8px"><button class="btn gh sm" data-kc="${i}-${j}">Kunci</button><button class="btn gh sm" data-g="${i}-${j}">Ganti</button></div></div>
+    <div class="kunci" id="kc${i}${j}" style="display:none">${q[1]}</div></div>`;}).join('')}</div>`).join('')}</div>
+   ${foot(ok?'Semua jawaban sudah dinilai. Lanjut ke rekap nilai.':'Guru memilih 2 pertanyaan per murid dan memberi skor 1–4 (4 = tepat & lengkap).',ok?'ok':'info',ok,'Rekap nilai ▶')}`;
+  MAIN.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const [i,j,v]=b.dataset.k.split('-');L.sk[i+'-'+j]=+v;save();R.lis();});
+  MAIN.querySelectorAll('[data-kc]').forEach(b=>b.onclick=()=>{const e=document.getElementById('kc'+b.dataset.kc.replace('-',''));e.style.display=e.style.display==='none'?'block':'none';});
+  MAIN.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.g.split('-').map(Number);const dipakai=L.q.flat();const sisa=QB.map((_,x)=>x).filter(x=>!dipakai.includes(x));if(!sisa.length)return;L.q[i][j]=sisa[Math.floor(Math.random()*sisa.length)];delete L.sk[i+'-'+j];save();R.lis();});
+  bindNext();};
+
+/* ====================== tahap 7: rekap ====================== */
+const predikat=n=>n>=90?'SB':n>=70?'B':n>=50?'C':'PB';
+function nilaiVirtual(sk){const B=SET.bobot,sb=ASPEK.reduce((a,[k])=>a+B[k],0)||1;return Math.round(ASPEK.reduce((a,[k])=>a+(sk[k]||1)*B[k],0)/(4*sb)*1000)/10;}
+const skorNow=()=>Object.fromEntries(ASPEK.map(([k])=>[k,(S.res[k]&&S.res[k].skor)||1]));
+function hitung(){const B=SET.bobot,ms=murid();const sk=k=>(S.res[k]&&S.res[k].skor)||1;
+  if(PER()){const nilai=nilaiVirtual(skorNow());return ms.map(n=>({nama:n,absen:S.ind.absen,peran:'Perorangan',lis:null,nilai,pred:predikat(nilai),tuntas:nilai>=70}));}
+  const kel=ASPEK.reduce((a,[k])=>a+sk(k)*B[k],0);
+  return ms.map((n,i)=>{const l=[S.lis.sk[i+'-0'],S.lis.sk[i+'-1']].filter(Boolean);const lis=l.length?l.reduce((a,b)=>a+b,0)/l.length:1;
+    const nilai=Math.round((kel+lis*B.lis)/4*10)/10;return {nama:n,peran:peranMurid(i),lis,nilai,pred:predikat(nilai),tuntas:nilai>=70};});}
+const durasiMenit=()=>Math.round((((S.ts.rekap&&S.ts.rekap.a)||now())-(S.t0||now()))/6000)/10;
+/* kode hasil: absen(2) + skor 5 aspek + menit(2) + tanda(1) + cek(4) */
+const B32='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function cekKode(p){let h=fnv('TMI-DP3D-ASAS-XII|'+p),c='';for(let i=0;i<4;i++){c+=B32[h%32];h=Math.floor(h/32);}return c;}
+function tandaHasil(){let f=0;ASPEK.forEach(([k])=>{const n=(S.res[k]&&S.res[k].note)||'';if(n.includes('kunci'))f|=1;if(n.includes('diubah guru'))f|=2;});return f;}
+function kodeHasil(){const p=String(Math.min(99,+S.ind.absen||0)).padStart(2,'0')+ASPEK.map(([k])=>(S.res[k]&&S.res[k].skor)||1).join('')+String(Math.min(99,Math.round(durasiMenit()))).padStart(2,'0')+tandaHasil();return p+cekKode(p);}
+const fmtKode=k=>`${k.slice(0,2)}-${k.slice(2,7)}-${k.slice(7,10)}-${k.slice(10)}`;
+function bacaKode(t){const k=String(t).toUpperCase().replace(/[^0-9A-Z]/g,'');if(k.length!==14||!/^\d{10}$/.test(k.slice(0,10)))return null;const p=k.slice(0,10);if(cekKode(p)!==k.slice(10))return null;
+  const sk={};ASPEK.forEach(([a],i)=>sk[a]=+p[2+i]);if(Object.values(sk).some(v=>v<1||v>4))return null;return {kode:k,absen:+p.slice(0,2),sk,menit:+p.slice(7,9),tanda:+p[9]};}
+function simpanRiwayat(){const H=LS.get('hist',[]);const ms=hitung();
+  const e={id:S.hid||('h'+now()),tgl:new Date(S.t0||now()).toLocaleString('id-ID'),kelompok:PER()?'Perorangan · '+S.ind.kelas:S.grp.nama,mode:SET.mode,skor:skorNow(),menit:durasiMenit(),murid:ms,kode:PER()?kodeHasil():''};
+  S.hid=e.id;const i=H.findIndex(x=>x.id===e.id);if(i>=0)H[i]=e;else H.push(e);LS.set('hist',H);save();}
+function barisAspek(){const B=SET.bobot;return ASPEK.map(([k,n,j])=>{const r=S.res[k]||{skor:1,note:'belum dikerjakan'};return `<tr><td>${n}</td><td>[${j}]</td><td><button class="btn gh sm" data-sk="${k}" ${GURU?'':'disabled style="opacity:1"'}>${r.skor}</button></td><td>${B[k]}</td><td class="small nt">${esc(r.note)}</td></tr>`;}).join('');}
+function ikatSkorGuru(){if(GURU)MAIN.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const k=b.dataset.sk;const r=S.res[k]||{skor:1,note:''};r.skor=r.skor%4+1;r.note=(r.note.replace(/ ?\(diubah guru\)/,'')+' (diubah guru)').trim();S.res[k]=r;save();R.rekap();});}
+function mulaiBaru(){simpanRiwayat();LS.set('foto',[]);FOTO=null;S=baru();save();GURU=false;URUT_ACAK=null;FIT_ACAK=null;render();}
+R.rekap=()=>{simpanRiwayat();const B=SET.bobot,ms=hitung();const tot=((S.ts.rekap&&S.ts.rekap.a)||now())-S.t0;
+  if(PER()){const m=ms[0]||{nama:'-',nilai:0,pred:'PB',tuntas:false};const kd=kodeHasil();
+    MAIN.innerHTML=`<div class="row" style="height:calc(100% - 86px)">
+     <div class="panel col" style="flex:1.1"><h2>I. Rekap tahap virtual</h2><p><b>${esc(m.nama)}</b> · absen ${esc(S.ind.absen)} · ${esc(S.ind.kelas)}</p>
+      <table class="t"><tr><th>Aspek</th><th>Jenis</th><th>Skor 1–4</th><th>Bobot</th><th class="nt">Catatan</th></tr>${barisAspek()}</table>
+      <p class="small muted">Nilai virtual = Σ(skor × bobot) ÷ (4 × Σbobot) × 100 · KKTP 70 · Pertanyaan lisan dinilai guru saat praktik di trainer · Waktu ${mmss(tot/1000)} ${GURU?'· <b style="color:#f3b52f">Guru: sentuh skor untuk mengubah</b>':''}</p></div>
+     <div class="panel col" style="flex:1;align-items:center;text-align:center"><h2>Nilai tahap virtual</h2>
+      <div style="font-size:76px;font-weight:900;line-height:1;color:${m.tuntas?'#7ef0ac':'#ff9a8a'}">${String(m.nilai).replace('.',',')}</div><p style="font-size:22px">${m.pred} · ${m.tuntas?'Tuntas':'Belum tuntas'}</p>
+      <h3 style="margin-top:10px">Kode hasil</h3><div class="kode">${fmtKode(kd)}</div><p class="small" style="margin:6px 0 0;font-weight:800;color:${S.prod&&S.prod.sent?'#7ef0ac':'#ff9a8a'}">📷 Foto produk ${S.prod&&S.prod.sent?'sudah terkirim':'BELUM terkirim'}</p>
+      <p class="small">Tunjukkan layar ini ke guru atau kirim tangkapan layarnya. Guru mencocokkan kode ini di Mode guru.</p>
+      <div class="row keep noprint" style="margin-top:auto"><button class="btn gh" id="bNew">Mulai ulang (PIN guru)</button></div></div>
+    </div>${foot('Ujian virtual selesai. Jangan tutup halaman ini sebelum guru mencatat kode hasilmu.','ok',false)}`;
+    ikatSkorGuru();$('#bNew').onclick=()=>pinPad(()=>konfirmasi('Mulai ulang?','Hasil ini tetap tersimpan di Riwayat perangkat ini, lalu layar kembali ke halaman identitas.','Mulai ulang',mulaiBaru));return;}
+  MAIN.innerHTML=`<div class="row" style="height:calc(100% - 86px)">
+   <div class="panel col" style="flex:1.1"><h2>I. Rekap tahap virtual — ${esc(S.grp.nama)}</h2>
+    <table class="t"><tr><th>Aspek</th><th>Jenis</th><th>Skor 1–4</th><th>Bobot</th><th class="nt">Catatan</th></tr>${barisAspek()}
+    <tr><td>Pertanyaan lisan</td><td>[I]</td><td>per murid</td><td>${B.lis}</td><td class="small nt">dinilai guru</td></tr></table>
+    <p class="small muted">Nilai = Σ(skor × bobot) ÷ 4 · KKTP 70 · 90–100 SB · 70–89 B · 50–69 C · &lt;50 PB · Waktu total ${mmss(tot/1000)} ${GURU?'· <b style="color:#f3b52f">Guru: sentuh skor untuk mengubah</b>':''}</p></div>
+   <div class="panel col" style="flex:1"><h2>Nilai per murid</h2>
+    <table class="t"><tr><th>Nama</th><th>Lisan</th><th>Nilai</th><th>Predikat</th></tr>${ms.map(m=>`<tr><td><b>${esc(m.nama)}</b><div class="small muted">${m.peran}</div></td><td>${m.lis.toFixed(1).replace('.',',')}</td><td style="font-size:30px;font-weight:900;color:${m.tuntas?'#7ef0ac':'#ff9a8a'}">${String(m.nilai).replace('.',',')}</td><td>${m.pred}<div class="small">${m.tuntas?'Tuntas':'Belum tuntas'}</div></td></tr>`).join('')}</table>
+    <p class="small muted">Nilai ini untuk tahap virtual di layar. Gabungkan dengan nilai praktik di trainer sesuai Lembar Penilaian jobsheet.</p>
+    <div class="row keep noprint" style="margin-top:auto;flex-wrap:wrap"><button class="btn gh" id="bPrint">🖨 Cetak</button><button class="btn gh" id="bCsv">⬇ Unduh CSV</button><button class="btn y" id="bNew" style="flex:1">Kelompok berikutnya ▶</button></div></div>
+  </div>${foot('Hasil sudah tersimpan otomatis di perangkat ini (Mode guru → Riwayat).','ok',false)}`;
+  ikatSkorGuru();$('#bPrint').onclick=()=>window.print();$('#bCsv').onclick=unduhCSV;
+  $('#bNew').onclick=()=>konfirmasi('Mulai kelompok berikutnya?','Hasil kelompok ini sudah tersimpan di Riwayat. Layar akan kembali ke halaman identitas.','Ya, kelompok berikutnya',mulaiBaru);};
+function unduhCSV(){const H=LS.get('hist',[]);if(!H.length)return toast('Riwayat masih kosong.');const B=SET.bobot;
+  const rows=[['Tanggal','Kelompok / kelas','Nama','Absen','Peran','K3','Slicer','Alur cetak','QC hasil','Hitung','Lisan','Nilai','Predikat','Tuntas','Waktu (menit)','Mode','Kode hasil','Bobot K3/Slicer/Alur/QC/Hitung/Lisan']];
+  H.forEach(h=>h.murid.forEach(m=>rows.push([h.tgl,h.kelompok,m.nama,m.absen||'',m.peran,h.skor.k3,h.skor.slic,h.skor.alur,h.skor.qc,h.skor.hit,m.lis==null?'':m.lis.toFixed(1).replace('.',','),String(m.nilai).replace('.',','),m.pred,m.tuntas?'Ya':'Tidak',String(h.menit).replace('.',','),h.mode,h.kode?fmtKode(h.kode):'',[B.k3,B.slic,B.alur,B.qc,B.hit,B.lis].join('/')])));
+  const csv='﻿'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Nilai_JS-ASAS-DP3D-XII_virtual.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);}
+
+/* ====================== mode guru ====================== */
+function pinPad(cb){let v='';const b=modal(`<h2 style="text-align:center">PIN guru</h2><div class="pins" id="pv"></div><div class="pad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k=>`<button data-p="${k}">${k}</button>`).join('')}</div><div style="text-align:center;margin-top:14px"><button class="btn gh sm" id="px">Batal</button></div>`,460);
+  const sh=()=>b.querySelector('#pv').textContent='•'.repeat(v.length)||' ';sh();
+  b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{const k=x.dataset.p;if(k==='⌫')v=v.slice(0,-1);else if(k==='OK'){if(hp(v)===SET.pinH){closeModal();cb();return;}v='';toast('PIN salah');}else if(v.length<8)v+=k;sh();});
+  b.querySelector('#px').onclick=closeModal;}
+$('#bGuru').onclick=()=>GURU?panelGuru():pinPad(()=>{GURU=true;topBar();panelGuru();});
+function isiKunci(id){const sk=(k,n)=>setRes(k,1,n||'diisi kunci oleh guru');const qk=(id,items)=>{Object.assign(S[id],{v:items.map(x=>x.t==='num'?fmt(x.k,x.tol<0.1?2:1):x.k),done:true,bad:[]});sk(id);};
+  if(id==='k3'){Object.assign(S.k3,{apd:APD.filter(a=>a.w===1).map(a=>a.id),urut:URUT.map((_,i)=>i),doneA:true,doneB:true,badA:[],badB:[]});sk('k3');}
+  else if(id==='slic')qk('slic',SLIC);else if(id==='qc'){Object.assign(S.qc,{v:QC.map(x=>x.k),done:true,bad:[]});sk('qc');}else if(id==='hit')qk('hit',HIT);
+  else if(id==='alur'){Object.assign(S.alur,{urut:ALUR.map((_,i)=>i),done:true});sk('alur');}
+  save();}
+function panelGuru(info){const H=LS.get('hist',[]),B=SET.bobot,sum=Object.values(B).reduce((a,b)=>a+(+b||0),0),cur=STG[S.stage].id;
+  const b=modal(`<div class="row" style="justify-content:space-between;align-items:center"><h1>⚙ Mode guru</h1><div class="row"><button class="btn r sm" id="gLock">🔒 Kunci & tutup</button><button class="btn gh sm" id="gX">Tutup</button></div></div>
+  <div class="row" style="align-items:flex-start;margin-top:10px">
+   <div class="col" style="flex:1">
+    <div class="panel"><h3>Mode pengerjaan</h3><div class="row"><button class="btn ${SET.mode==='ujian'?'y':'gh'} sm" data-m="ujian">Ujian — tanpa petunjuk letak salah</button><button class="btn ${SET.mode==='latihan'?'y':'gh'} sm" data-m="latihan">Latihan — salah ditandai</button></div></div>
+    <div class="panel"><h3>Kelompok sekarang: ${esc(S.grp.nama||'-')} · tahap ${STG[S.stage].t}</h3>
+     <p class="small muted">Lompat ke tahap:</p><div class="row" style="flex-wrap:wrap;gap:8px">${STG.map((g,i)=>`<button class="btn gh sm" data-j="${i}">${g.t}</button>`).join('')}</div>
+     ${['k3','slic','alur','qc','hit'].includes(cur)?`<p class="small muted" style="margin-top:12px">Kelompok buntu? Isi kunci tahap ini (skor tahap = 1) agar bisa lanjut ke trainer.</p><button class="btn gh sm" id="gKunci">🗝 Isi kunci tahap ${STG[S.stage].t}</button>`:''}
+     <div style="margin-top:12px"><button class="btn r sm" id="gReset">Ulang kelompok ini dari awal</button></div></div>
+    <div class="panel"><h3>Bobot penilaian (jumlah harus 100 · sekarang <span style="color:${sum===100?'#7ef0ac':'#ff9a8a'}">${sum}</span>)</h3>
+     <div class="row" style="flex-wrap:wrap;gap:10px">${[['k3','K3'],['slic','Slicer'],['alur','Alur cetak'],['qc','QC hasil'],['hit','Hitung'],['lis','Lisan']].map(([k,n])=>`<div style="width:150px"><label class="lb2">${n}</label><div class="row" style="gap:6px;align-items:center"><button class="btn gh sm" data-bm="${k}">−</button><b style="font-size:24px;width:40px;text-align:center">${B[k]}</b><button class="btn gh sm" data-bp="${k}">+</button></div></div>`).join('')}</div></div>
+    <div class="panel"><h3>Ganti PIN guru</h3><div class="row"><input class="tx" id="gPin" inputmode="numeric" maxlength="8" placeholder="PIN baru (4–8 angka)" style="flex:1"><button class="btn gh sm" id="gPinS">Simpan</button></div></div>
+   </div>
+   <div class="col" style="flex:1"><div class="panel"><h3>Cek kode hasil murid (perorangan)</h3>
+     <div class="row" style="gap:8px"><input class="tx" id="cN" maxlength="40" placeholder="Nama murid" style="flex:1.3"><input class="tx" id="cK" maxlength="20" placeholder="Kode hasil" style="flex:1;text-transform:uppercase"></div>
+     <div class="row" style="margin-top:8px;align-items:center"><button class="btn y sm" id="cCek">Cek & simpan</button><span id="cOut" class="small">${info||'Ketik nama + kode dari layar/tangkapan layar murid.'}</span></div></div>
+   <div class="panel col"><h3>Riwayat di perangkat ini (${H.length} entri)</h3>
+    <div style="max-height:470px;overflow:auto"><table class="t">${H.length?`<tr><th>Kelompok</th><th>Murid · nilai</th></tr>`+H.slice().reverse().map(h=>`<tr><td><b>${esc(h.kelompok)}</b><div class="small muted">${esc(h.tgl)} · ${h.mode}</div></td><td class="small">${h.murid.map(m=>`${esc(m.nama)}: <b>${String(m.nilai).replace('.',',')}</b> (${m.pred})`).join('<br>')}</td></tr>`).join(''):'<tr><td class="muted">Belum ada data.</td></tr>'}</table></div>
+    <div class="row" style="margin-top:12px"><button class="btn y sm" id="gCsv">⬇ Unduh CSV</button><button class="btn r sm" id="gDel">Hapus riwayat</button></div></div></div>
+  </div>`,1240);
+  b.querySelector('#gX').onclick=closeModal;b.querySelector('#gLock').onclick=()=>{GURU=false;closeModal();render();};
+  b.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{SET.mode=x.dataset.m;saveSet();topBar();panelGuru();});
+  b.querySelectorAll('[data-j]').forEach(x=>x.onclick=()=>{closeModal();if(!S.t0)S.t0=now();go(+x.dataset.j);});
+  b.querySelectorAll('[data-bm],[data-bp]').forEach(x=>x.onclick=()=>{const k=x.dataset.bm||x.dataset.bp;B[k]=Math.max(0,Math.min(100,B[k]+(x.dataset.bm?-5:5)));saveSet();panelGuru();});
+  const gk=b.querySelector('#gKunci');if(gk)gk.onclick=()=>konfirmasi('Isi kunci?',`Tahap ${STG[S.stage].t} akan diisi jawaban benar dan skornya menjadi 1.`,'Isi kunci',()=>{isiKunci(cur);render();});
+  b.querySelector('#gReset').onclick=()=>konfirmasi('Ulang kelompok ini?','Semua pekerjaan kelompok yang sedang berjalan dihapus (riwayat yang sudah tersimpan tetap ada).','Ulang',()=>{S=baru();save();URUT_ACAK=null;FIT_ACAK=null;render();});
+  b.querySelector('#gPinS').onclick=()=>{const v=b.querySelector('#gPin').value.trim();if(!/^\d{4,8}$/.test(v))return toast('PIN harus 4–8 angka.');SET.pinH=hp(v);saveSet();toast('PIN baru tersimpan di perangkat ini.');};
+  b.querySelector('#gCsv').onclick=unduhCSV;
+  b.querySelector('#cCek').onclick=()=>{const nama=b.querySelector('#cN').value.trim(),d=bacaKode(b.querySelector('#cK').value),out=b.querySelector('#cOut');
+    if(!nama){out.innerHTML='<b style="color:#ff9a8a">Isi nama murid.</b>';return;}
+    if(!d){out.innerHTML='<b style="color:#ff9a8a">❌ Kode tidak valid.</b> Periksa lagi huruf/angkanya.';return;}
+    const H2=LS.get('hist',[]);const nilai=nilaiVirtual(d.sk),pr=predikat(nilai);
+    const tanda=(d.tanda&1?' · ⚠ dibantu kunci guru':'')+(d.tanda&2?' · skor diubah guru':'');
+    if(H2.some(h=>h.kode===d.kode)){out.innerHTML=`<b style="color:#f3b52f">Kode ini sudah tercatat.</b>`;return;}
+    H2.push({id:'k'+now(),tgl:new Date().toLocaleString('id-ID'),kelompok:'Perorangan (kode)',mode:'kode',skor:d.sk,menit:d.menit,kode:d.kode,murid:[{nama,absen:d.absen,peran:'Perorangan',lis:null,nilai,pred:pr,tuntas:nilai>=70}]});LS.set('hist',H2);
+    panelGuru(`<b style="color:#7ef0ac">✅ ${esc(nama)} (absen ${d.absen}) · skor ${ASPEK.map(([k])=>d.sk[k]).join('/')} · ${d.menit} mnt · nilai ${String(nilai).replace('.',',')} (${pr})</b>${tanda} — tersimpan.`);};
+  b.querySelector('#gDel').onclick=()=>konfirmasi('Hapus semua riwayat?','Unduh CSV dulu bila datanya masih diperlukan. Tindakan ini tidak bisa dibatalkan.','Hapus',()=>{LS.set('hist',[]);toast('Riwayat dihapus.');});}
+
+/* ====================== render ====================== */
+function render(){closeModal();topBar();const id=STG[S.stage].id;
+  if(S.stage>0&&!S.t0){S.stage=0;}
+  if(!S.ts[id]&&S.t0)S.ts[id]={a:now()};R[id]();}
+render();
+/* Halaman ujian sengaja TIDAK mendaftarkan service worker: pendaftaran memicu unduhan semua simulasi 3D di latar
+   belakang, yang membuat HP murid lambat bila banyak HP memakai Wi-Fi sekolah bersamaan. Mode offline tetap jalan
+   bila aplikasi Guru Vokasi pernah dibuka dari menu utama. */
+</script>
+</body>
+</html>
