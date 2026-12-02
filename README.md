@@ -33,6 +33,7 @@ Simulasi dapat dibuka langsung di browser (laptop maupun HP) tanpa instalasi.
 | 22 | Jobsheet Virtual Ujian Praktik SKEH (JS-ASAS-SKEH-XII) — tahap virtual perorangan di HP murid (kode hasil) atau berkelompok di Interaktif Flat Panel: K3, rangkai pneumatik, kontrol relai K1/K2 + interlock, uji fungsi, pengamatan, lisan, rekap nilai CSV | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-skeh/) |
 | 23 | Jobsheet Virtual Ujian Praktik PLTS Off-Grid (JS-ASAS-ET-XII) — perorangan di HP (kode hasil) atau berkelompok di IFP: K3, ukur Voc/Isc, sambung SCC dengan urutan aki → panel → beban, uji siang/malam & LVD, hitung energi | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-plts/) |
 | 24 | Jobsheet Virtual Ujian Praktik Gambar Teknik CAD (JS-ASAS-GTM-XI) — kelas XI TMI: baca gambar kerja Base Pad Foot Adjuster M8, pandangan & potongan, urutan fitur SolidWorks, hitung volume & massa | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-cad/) |
+| 25 | Jobsheet Virtual Ujian Praktik Digital Printing 3D (JS-ASAS-DP3D-XI) — kelas XI TMI Astra: K3 printer 3D, slicer, alur CAD → STL → G-code, cacat cetak, hitung filament & biaya | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-dp3d/) |
 
 Segera hadir: Forward–Reverse Berbasis PLC (JS-PLC-01), Elektropneumatik 1 Silinder.
 
