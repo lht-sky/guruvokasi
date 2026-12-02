@@ -122,7 +122,7 @@ body.ph #bFull{display:none}body.ph .nt{display:none}body.ph .uctl .pel{display:
 body.ph .lg{display:none}body.ph .sh{display:inline}body.ph .obw{overflow-x:auto}body.ph table.ob td.k{font-size:12px}
 body.ph input.tx{font-size:18px;padding:10px 12px}
 @media print{#top,.foot,.noprint{display:none!important}#stage{position:static;transform:none!important;width:auto;height:auto;background:#fff;color:#000}#main{position:static}.panel{background:#fff;color:#000}table.t td,table.t th{border-color:#555;color:#000}table.t th{background:#eee}}
-</style>
+.foto{flex:1 1 0;min-width:0;aspect-ratio:1;border-radius:12px;overflow:hidden;position:relative;background:#0a1828;border:3px dashed #2c4766;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;font-weight:700;color:#9fb2c6;cursor:pointer}.foto img{width:100%;height:100%;object-fit:cover}.foto .btn.sm{position:absolute;top:6px;right:6px;min-height:0;padding:4px 12px;z-index:2}.ck{display:flex;gap:12px;align-items:center;font-size:18px;cursor:pointer}.ck input{width:26px;height:26px;flex:none}textarea.tx{resize:vertical;width:100%;box-sizing:border-box;font-size:18px;padding:10px 12px;border-radius:12px;border:3px solid #2c4766;background:#0a1828;color:#fff;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;-webkit-user-select:text;user-select:text}</style>
 </head>
 <body>
 <div id="stage">
@@ -150,11 +150,11 @@ let SET=Object.assign({},DEF_SET,LS.get('set',{}));SET.bobot=Object.assign({},DE
 if(SET.pin){if(SET.pin!=='2026')SET.pinH=hp(SET.pin);delete SET.pin;try{localStorage.setItem(KEY+':set',JSON.stringify(SET));}catch(e){}}
 const saveSet=()=>LS.set('set',SET);
 const ROLE=['Operator Slicer','Operator Printer','Inspektor QC'];
-const STG=[{id:'mulai',t:'Identitas'},{id:'k3',t:'K3',m:3},{id:'slic',t:'Slicer',m:5},{id:'alur',t:'Alur Cetak',m:4},{id:'qc',t:'QC Hasil',m:6},{id:'hit',t:'Hitung',m:6},{id:'lis',t:'Lisan'},{id:'rekap',t:'Rekap'}];
+const STG=[{id:'mulai',t:'Identitas'},{id:'k3',t:'K3',m:3},{id:'slic',t:'Slicer',m:5},{id:'alur',t:'Alur Cetak',m:4},{id:'qc',t:'QC Hasil',m:6},{id:'hit',t:'Hitung',m:6},{id:'prod',t:'Produk Saya',m:10},{id:'lis',t:'Lisan'},{id:'rekap',t:'Rekap'}];
 const ASPEK=[['k3','K3 printer 3D','K'],['slic','Persiapan & pengaturan slicer','K'],['alur','Alur CAD sampai G-code','K'],['qc','Pemeriksaan kualitas (QC) hasil cetak','K'],['hit','Perhitungan filament & biaya','K']];
 function baru(){const qz=()=>({v:[],tries:0,done:false,bad:[]});return {stage:0,jenis:isPh()?'perorangan':'kelompok',ind:{nama:'',absen:'',kelas:'XII TMI Astra'},grp:{nama:'',murid:['','',''],rot:0},t0:null,ts:{},res:{},
-  k3:{apd:[],urut:[],triesA:0,triesB:0,doneA:false,doneB:false,badA:[],badB:[]},slic:qz(),alur:{urut:[],tries:0,done:false},qc:qz(),hit:qz(),lis:{q:null,sk:{}},hid:null};}
-let S=LS.get('cur',null);if(!S||!S.qc||!S.slic)S=baru();
+  k3:{apd:[],urut:[],triesA:0,triesB:0,doneA:false,doneB:false,badA:[],badB:[]},slic:qz(),alur:{urut:[],tries:0,done:false},qc:qz(),hit:qz(),prod:baruProd(),lis:{q:null,sk:{}},hid:null};}
+let S=LS.get('cur',null);if(!S||!S.qc||!S.slic)S=baru();if(!S.prod)S.prod=baruProd();
 const save=()=>LS.set('cur',S);
 let GURU=false;
 
@@ -185,7 +185,7 @@ addEventListener('resize',layout);layout();
 $('#bFull').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen&&d.exitFullscreen();else{const e=d.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen||(()=>{})).call(e);}};
 let wake=null;async function jagaLayar(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null);}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.t0)jagaLayar();});
-addEventListener('beforeunload',e=>{if(S.t0&&S.stage<7){e.preventDefault();e.returnValue='';}});
+addEventListener('beforeunload',e=>{if(S.t0&&S.stage<STG.length-1){e.preventDefault();e.returnValue='';}});
 
 function topBar(){const st=$('#steps');st.innerHTML=STG.map((g,i)=>!aktif(i)?'':`<span class="st ${i===S.stage?'cur':i<S.stage?'done':''}">${i<S.stage?'✓ ':''}${g.t}</span>`).join('');
   const mb=$('#modeBadge');mb.textContent=latihan()?'MODE LATIHAN':'MODE UJIAN';mb.className='mode'+(latihan()?' lat':'');
@@ -196,7 +196,7 @@ function tick(){const c=$('#clock');if(!S.t0){c.innerHTML='<b>--:--</b><span>bel
   c.innerHTML=`<b>⏱ ${mmss(tot/1000)}</b>${sub||'<span>waktu total</span>'}`;}
 setInterval(tick,1000);
 
-function go(i){const cur=STG[S.stage].id;if(S.ts[cur]&&!S.ts[cur].b)S.ts[cur].b=now();S.stage=i;const nx=STG[i].id;if(!S.ts[nx])S.ts[nx]={a:now()};else if(S.ts[nx].b&&i<7)delete S.ts[nx].b;save();render();}
+function go(i){const cur=STG[S.stage].id;if(S.ts[cur]&&!S.ts[cur].b)S.ts[cur].b=now();S.stage=i;const nx=STG[i].id;if(!S.ts[nx])S.ts[nx]={a:now()};else if(S.ts[nx].b&&i<STG.length-1)delete S.ts[nx].b;save();render();}
 const aktif=i=>!(PER()&&STG[i].id==='lis');
 function next(){let i=S.stage+1;while(i<STG.length-1&&!aktif(i))i++;go(Math.min(STG.length-1,i));}
 function setRes(id,skor,note){S.res[id]={skor,note:note||''};save();}
@@ -379,6 +379,50 @@ function kategori(id,judul,items,cats,o){const q=S[id];o=o||{};
 R.qc=()=>kategori('qc','F2. Pemeriksaan kualitas (QC) hasil cetak',QC,QC_C,{r:2,right:()=>`<div class="paper" style="flex:1;padding:6px;display:flex;align-items:center">${gambarKerja()}</div>`,intro:'<p class="small muted" style="margin:0">Bandingkan hasil ukur dengan gambar kerja. Ukuran di luar toleransi atau fungsi gagal = NG.</p>'});
 R.hit=()=>quiz('hit','F3. Hitung kebutuhan filament & biaya',HIT,{left:gambarKerja(),lw:560,r:2});
 
+/* ====================== tahap G: Produk Saya (upload ke Drive guru) ====================== */
+const UPLOAD_URL='';
+const PR_CEK=['Alas rata, tidak terangkat (warping)','Ukuran sesuai desain','Tidak ada stringing (benang tipis)','Tidak ada lapisan bolong (under-extrusion)','Bekas support dibersihkan rapi'];
+function baruProd(){return {produk:'',fungsi:'',layer:'',infill:'',waktu:'',massa:'',cek:[],kendala:'',perbaikan:'',sent:false,sentAt:'',err:0,msg:null};}
+let FOTO=null;
+function kecilkan(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();
+  im.onload=()=>{const M=1024,k=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.72));};
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'));};im.src=u;});}
+R.prod=()=>{const p=S.prod;if(!FOTO)FOTO=LS.get('foto',[]);
+  if(!PER()){MAIN.innerHTML=`<div class="panel" style="max-width:900px;margin:90px auto;text-align:center"><h1>G. Produk Saya</h1><p>Foto dan data produk 3D print diunggah oleh <b>masing-masing murid</b> lewat jobsheet ini di HP (mode perorangan).</p></div>${foot('Lanjut ke pertanyaan lisan.','info',true)}`;bindNext();return;}
+  const inp=(f,l,o)=>`<div style="flex:1"><label class="lb2">${l}</label><input class="tx" data-f="${f}" ${o||''} value="${esc(p[f])}"></div>`;
+  const bisa=p.sent||p.err>0;
+  MAIN.innerHTML=`<div class="row" style="height:calc(100% - 86px)">
+   <div class="panel col" style="flex:1.25;overflow:auto;gap:0"><h2>G. Produk Saya — tugas 3D print</h2><p class="small muted" style="margin:0 0 4px">Isi data produk 3D print yang sudah kamu buat pada tugas sebelumnya.</p>
+    ${inp('produk','Nama produk','maxlength="40"')}${inp('fungsi','Fungsi / kegunaan','maxlength="80"')}
+    <div class="row keep" style="gap:10px">${inp('layer','Tinggi lapisan (mm)','inputmode="decimal" maxlength="5"')}${inp('infill','Infill (%)','inputmode="numeric" maxlength="3"')}</div>
+    <div class="row keep" style="gap:10px">${inp('waktu','Waktu cetak (menit)','inputmode="numeric" maxlength="4"')}${inp('massa','Massa (gram)','inputmode="decimal" maxlength="6"')}</div>
+    <label class="lb2">Cek mandiri hasil cetak (centang yang sesuai)</label><div class="col" style="gap:6px">${PR_CEK.map((c,i)=>`<label class="ck"><input type="checkbox" data-pc="${i}" ${p.cek.includes(i)?'checked':''}>${c}</label>`).join('')}</div>
+    <label class="lb2">Kendala saat mencetak</label><textarea class="tx" data-f="kendala" rows="2" maxlength="300">${esc(p.kendala)}</textarea>
+    <label class="lb2">Perbaikan yang dilakukan</label><textarea class="tx" data-f="perbaikan" rows="2" maxlength="300">${esc(p.perbaikan)}</textarea></div>
+   <div class="panel col" style="flex:1;gap:10px"><h2>Foto produk (1–3)</h2>
+    <div class="row keep" style="gap:10px">${[0,1,2].map(i=>FOTO[i]?`<div class="foto"><img src="${FOTO[i]}" alt="Foto ${i+1}"><button class="btn r sm" data-hap="${i}">✕</button></div>`:(i===FOTO.length?`<label class="foto kos">📷<br>Tambah foto<input type="file" accept="image/*" data-ft="1" hidden></label>`:`<div class="foto kos" style="opacity:.35"></div>`)).join('')}</div>
+    <p class="small muted" style="margin:0">Foto dari depan dan samping, cahaya terang, tidak buram. Boleh dari kamera atau galeri.</p>
+    ${p.sent?`<p style="color:#7ef0ac;font-weight:800;margin:0">✅ Terkirim ke Drive guru pukul ${esc(p.sentAt)}</p>`:''}
+    <div class="row keep" style="margin-top:auto"><button class="btn ${p.sent?'gh':'g'}" id="bKirim" style="flex:1">${p.sent?'🔁 Kirim ulang':'📤 Kirim ke guru'}</button></div></div>
+  </div>${foot(p.sent?'✅ Produk terkirim. Lanjut ke pertanyaan lisan.':(p.msg||'Isi data, tambahkan foto, lalu tekan Kirim ke guru.'),p.sent?'ok':(p.err?'bad':'info'),bisa,p.sent?'Lanjut ▶':'Lewati (belum terkirim) ▶')}`;
+  MAIN.querySelectorAll('[data-f]').forEach(e=>e.addEventListener('input',()=>{p[e.dataset.f]=e.value;save();}));
+  MAIN.querySelectorAll('[data-pc]').forEach(e=>e.onchange=()=>{const i=+e.dataset.pc;p.cek=e.checked?[...new Set([...p.cek,i])].sort():p.cek.filter(x=>x!==i);save();});
+  MAIN.querySelectorAll('[data-ft]').forEach(e=>e.onchange=async()=>{const f=e.files&&e.files[0];if(!f)return;
+    try{FOTO.push(await kecilkan(f));FOTO=FOTO.slice(0,3);LS.set('foto',FOTO);p.sent=false;save();R.prod();}catch(er){toast('Foto tidak bisa dibaca. Coba foto lain.');}});
+  MAIN.querySelectorAll('[data-hap]').forEach(b=>b.onclick=()=>{FOTO.splice(+b.dataset.hap,1);LS.set('foto',FOTO);p.sent=false;save();R.prod();});
+  $('#bKirim').onclick=async()=>{
+    if(!p.produk.trim())return toast('Isi nama produk dulu.');if(!FOTO.length)return toast('Tambahkan minimal 1 foto produk.');if(!String(p.waktu).trim()||!String(p.massa).trim())return toast('Isi waktu cetak dan massa.');
+    if(!UPLOAD_URL){p.err++;p.msg='Alamat upload belum diatur guru. Panggil guru.';save();return R.prod();}
+    const b=$('#bKirim');b.disabled=true;b.textContent='⏳ Mengirim…';
+    try{const r=await fetch(UPLOAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({app:'JS-ASAS-DP3D-XII',kelas:S.ind.kelas,nama:S.ind.nama,absen:S.ind.absen,
+        produk:p.produk,fungsi:p.fungsi,layer:p.layer,infill:p.infill,waktu:p.waktu,massa:p.massa,cek:p.cek.map(i=>PR_CEK[i]),kendala:p.kendala,perbaikan:p.perbaikan,foto:FOTO})});
+      const j=await r.json();if(!j||!j.ok)throw new Error((j&&j.err)||'gagal');
+      p.sent=true;p.err=0;p.msg=null;p.sentAt=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});toast('✅ Terkirim ke Drive guru');
+    }catch(er){p.err++;p.msg='Gagal mengirim. Periksa sinyal atau kuota, lalu tekan Kirim lagi.';}
+    save();R.prod();};
+  bindNext();};
+
 /* ====================== tahap 6: lisan ====================== */
 const QB=[['Mengapa file diekspor ke STL sebelum dicetak?','Slicer membaca bentuk permukaan segitiga (mesh) dari STL, lalu mengirisnya menjadi lapisan dan G-code.'],
  ['Apa fungsi slicer?','Mengiris model 3D menjadi lapisan dan menyusun jalur nozzle (G-code) beserta suhu, kecepatan, infill.'],
@@ -432,7 +476,7 @@ function simpanRiwayat(){const H=LS.get('hist',[]);const ms=hitung();
   S.hid=e.id;const i=H.findIndex(x=>x.id===e.id);if(i>=0)H[i]=e;else H.push(e);LS.set('hist',H);save();}
 function barisAspek(){const B=SET.bobot;return ASPEK.map(([k,n,j])=>{const r=S.res[k]||{skor:1,note:'belum dikerjakan'};return `<tr><td>${n}</td><td>[${j}]</td><td><button class="btn gh sm" data-sk="${k}" ${GURU?'':'disabled style="opacity:1"'}>${r.skor}</button></td><td>${B[k]}</td><td class="small nt">${esc(r.note)}</td></tr>`;}).join('');}
 function ikatSkorGuru(){if(GURU)MAIN.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const k=b.dataset.sk;const r=S.res[k]||{skor:1,note:''};r.skor=r.skor%4+1;r.note=(r.note.replace(/ ?\(diubah guru\)/,'')+' (diubah guru)').trim();S.res[k]=r;save();R.rekap();});}
-function mulaiBaru(){simpanRiwayat();S=baru();save();GURU=false;URUT_ACAK=null;FIT_ACAK=null;render();}
+function mulaiBaru(){simpanRiwayat();LS.set('foto',[]);FOTO=null;S=baru();save();GURU=false;URUT_ACAK=null;FIT_ACAK=null;render();}
 R.rekap=()=>{simpanRiwayat();const B=SET.bobot,ms=hitung();const tot=((S.ts.rekap&&S.ts.rekap.a)||now())-S.t0;
   if(PER()){const m=ms[0]||{nama:'-',nilai:0,pred:'PB',tuntas:false};const kd=kodeHasil();
     MAIN.innerHTML=`<div class="row" style="height:calc(100% - 86px)">
@@ -441,7 +485,7 @@ R.rekap=()=>{simpanRiwayat();const B=SET.bobot,ms=hitung();const tot=((S.ts.reka
       <p class="small muted">Nilai virtual = Σ(skor × bobot) ÷ (4 × Σbobot) × 100 · KKTP 70 · Pertanyaan lisan dinilai guru saat praktik di trainer · Waktu ${mmss(tot/1000)} ${GURU?'· <b style="color:#f3b52f">Guru: sentuh skor untuk mengubah</b>':''}</p></div>
      <div class="panel col" style="flex:1;align-items:center;text-align:center"><h2>Nilai tahap virtual</h2>
       <div style="font-size:76px;font-weight:900;line-height:1;color:${m.tuntas?'#7ef0ac':'#ff9a8a'}">${String(m.nilai).replace('.',',')}</div><p style="font-size:22px">${m.pred} · ${m.tuntas?'Tuntas':'Belum tuntas'}</p>
-      <h3 style="margin-top:10px">Kode hasil</h3><div class="kode">${fmtKode(kd)}</div>
+      <h3 style="margin-top:10px">Kode hasil</h3><div class="kode">${fmtKode(kd)}</div><p class="small" style="margin:6px 0 0;font-weight:800;color:${S.prod&&S.prod.sent?'#7ef0ac':'#ff9a8a'}">📷 Foto produk ${S.prod&&S.prod.sent?'sudah terkirim':'BELUM terkirim'}</p>
       <p class="small">Tunjukkan layar ini ke guru atau kirim tangkapan layarnya. Guru mencocokkan kode ini di Mode guru.</p>
       <div class="row keep noprint" style="margin-top:auto"><button class="btn gh" id="bNew">Mulai ulang (PIN guru)</button></div></div>
     </div>${foot('Ujian virtual selesai. Jangan tutup halaman ini sebelum guru mencatat kode hasilmu.','ok',false)}`;
