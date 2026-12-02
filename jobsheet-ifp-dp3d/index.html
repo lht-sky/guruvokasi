@@ -145,8 +145,8 @@ const KEY='jsifp-dp3d-asas-xi';
 const LS={get(k,d){try{const v=localStorage.getItem(KEY+':'+k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v));}catch(e){}}};
 function fnv(t){let h=0x811c9dc5;for(const c of String(t)){h^=c.charCodeAt(0);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
 const hp=v=>fnv('guruvokasi-skeh'+v).toString(36);
-const DEF_SET={pinH:'iidn50',mode:'ujian',bobot:{k3:10,slic:20,alur:20,cacat:15,hit:20,lis:15}};
-let SET=Object.assign({},DEF_SET,LS.get('set',{}));SET.bobot=Object.assign({},DEF_SET.bobot,SET.bobot||{});
+const DEF_SET={pinH:'an1kfb',mode:'ujian',bobot:{k3:10,slic:20,alur:20,cacat:15,hit:20,lis:15}};
+let SET=Object.assign({},DEF_SET,LS.get('set',{}));SET.bobot=Object.assign({},DEF_SET.bobot,SET.bobot||{});if(SET.pinH==='iidn50')SET.pinH=DEF_SET.pinH;
 if(SET.pin){if(SET.pin!=='2026')SET.pinH=hp(SET.pin);delete SET.pin;try{localStorage.setItem(KEY+':set',JSON.stringify(SET));}catch(e){}}
 const saveSet=()=>LS.set('set',SET);
 const ROLE=['Operator Slicer','Operator Printer','Pencatat & Penghitung'];
