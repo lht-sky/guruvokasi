@@ -629,7 +629,9 @@ function render(){stopLoop();closeModal();topBar();const id=STG[S.stage].id;if(i
   if((id==='uji'||id==='obs')&&!S.el.done){if(cekLadder(S.el.p).every(c=>c.ok)){S.el.done=true;save();}else{S.stage=3;save();toast('Rangkaian kontrol belum lolos pemeriksaan. Perbaiki dulu di tahap Listrik.',4000);topBar();R.el();return;}}
   if(!S.ts[id]&&S.t0)S.ts[id]={a:now()};R[id]();}
 render();
-if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}));}
+/* Halaman ujian sengaja TIDAK mendaftarkan service worker: pendaftaran memicu unduhan semua simulasi 3D di latar
+   belakang, yang membuat HP murid lambat bila banyak HP memakai Wi-Fi sekolah bersamaan. Mode offline tetap jalan
+   bila aplikasi Guru Vokasi pernah dibuka dari menu utama. */
 </script>
 </body>
 </html>
