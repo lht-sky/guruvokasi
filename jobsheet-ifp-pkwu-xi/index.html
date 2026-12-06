@@ -122,7 +122,7 @@ body.ph #bFull{display:none}body.ph .nt{display:none}body.ph .uctl .pel{display:
 body.ph .lg{display:none}body.ph .sh{display:inline}body.ph .obw{overflow-x:auto}body.ph table.ob td.k{font-size:12px}
 body.ph input.tx{font-size:18px;padding:10px 12px}
 @media print{#top,.foot,.noprint{display:none!important}#stage{position:static;transform:none!important;width:auto;height:auto;background:#fff;color:#000}#main{position:static}.panel{background:#fff;color:#000}table.t td,table.t th{border-color:#555;color:#000}table.t th{background:#eee}}
-</style>
+body.ph .kode{font-size:22px;letter-spacing:0;padding:12px 10px;white-space:nowrap}</style>
 </head>
 <body>
 <div id="stage">
@@ -406,17 +406,46 @@ const durasiMenit=()=>Math.round((((S.ts.rekap&&S.ts.rekap.a)||now())-(S.t0||now
 const B32='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function cekKode(p){let h=fnv('TOI-PKWU-ASAS-XI|'+p),c='';for(let i=0;i<4;i++){c+=B32[h%32];h=Math.floor(h/32);}return c;}
 function tandaHasil(){let f=0;ASPEK.forEach(([k])=>{const n=(S.res[k]&&S.res[k].note)||'';if(n.includes('kunci'))f|=1;if(n.includes('diubah guru'))f|=2;});return f;}
-function kodeHasil(){const p=String(Math.min(99,+S.ind.absen||0)).padStart(2,'0')+ASPEK.map(([k])=>(S.res[k]&&S.res[k].skor)||1).join('')+String(Math.min(99,Math.round(durasiMenit()))).padStart(2,'0')+tandaHasil();return p+cekKode(p);}
-const fmtKode=k=>`${k.slice(0,2)}-${k.slice(2,7)}-${k.slice(7,10)}-${k.slice(10)}`;
-function bacaKode(t){const k=String(t).toUpperCase().replace(/[^0-9A-Z]/g,'');if(k.length!==14||!/^\d{10}$/.test(k.slice(0,10)))return null;const p=k.slice(0,10);if(cekKode(p)!==k.slice(10))return null;
-  const sk={};ASPEK.forEach(([a],i)=>sk[a]=+p[2+i]);if(Object.values(sk).some(v=>v<1||v>4))return null;return {kode:k,absen:+p.slice(0,2),sk,menit:+p.slice(7,9),tanda:+p[9]};}
+function kodeHasil(){const p=String(Math.min(99,+S.ind.absen||0)).padStart(2,'0')+ASPEK.map(([k])=>(S.res[k]&&S.res[k].skor)||1).join('')+String(Math.min(99,Math.round(durasiMenit()))).padStart(2,'0')+tandaHasil()+Math.min(9,cobaKe())+indikasi().f;return p+cekKode(p);}
+const fmtKode=k=>k.length===16?`${k.slice(0,2)}-${k.slice(2,7)}-${k.slice(7,10)}-${k.slice(10,12)}-${k.slice(12)}`:`${k.slice(0,2)}-${k.slice(2,7)}-${k.slice(7,10)}-${k.slice(10)}`;
+/* TRK_V1: pencatatan percobaan, waktu per tahap & keluar halaman (latar belakang) */
+const JSID='JS-ASAS-PKWU-XI',LOG_URL='https://script.google.com/macros/s/AKfycbxMdONfyxz0OOYpu4QbVCWwm3cA_TlOJDvuqMdo7mLwK4oDf3IIP2lXFg6pCTSl6z2b/exec';
+function trk(){if(!S.trk)S.trk={st:{},sent:{}};return S.trk;}
+function devId(){let d=LS.get('dev','');if(!d){d=Math.random().toString(36).slice(2,10);LS.set('dev',d);}return d;}
+function cobaKe(){const t=trk();if(!t.n){t.n=LS.get('nCoba',0)+1;LS.set('nCoba',t.n);t.id=devId()+'-'+(S.t0||now());save();kirimLog('mulai');}return t.n;}
+function trkStage(){if(!S.t0)return null;const id=STG[S.stage].id;if(id==='mulai'||id==='rekap')return null;return id;}
+let TRK_T=now(),TRK_H=null,TRK_C=0;
+function trkTick(){const n=now(),dt=Math.min(5,(n-TRK_T)/1000);TRK_T=n;const id=trkStage();if(!id)return;cobaKe();
+  if(document.visibilityState==='hidden')return;const r=trk().st[id]||(trk().st[id]={d:0,k:0,kd:0});r.d=Math.round((r.d+dt)*10)/10;if(++TRK_C%5===0)save();}
+document.addEventListener('visibilitychange',()=>{const id=trkStage();
+  if(document.visibilityState==='hidden'){if(id){const r=trk().st[id]||(trk().st[id]={d:0,k:0,kd:0});r.k++;TRK_H={id,t:now()};save();}}
+  else{if(TRK_H){const r=trk().st[TRK_H.id];if(r){r.kd=Math.round(r.kd+(now()-TRK_H.t)/1000);save();}TRK_H=null;}TRK_T=now();kirimLog();}});
+setInterval(trkTick,1000);setTimeout(()=>kirimLog(),4000);
+function trkMin(g){return Math.max(20,g.m*60*0.25);}
+function indikasi(){const t=trk();let f=0,kel=0,kd=0;const cepat=[];
+  ASPEK.forEach(([k])=>{const g=STG.find(x=>x.id===k),r=t.st[k];if(r){kel+=r.k;kd+=r.kd;}if(g&&g.m&&S.res[k]&&(!r||r.d<trkMin(g)))cepat.push(g.t);});
+  if(cepat.length)f|=1;if(kel>=2||kd>=30)f|=2;return {f,cepat,kel,kd:Math.round(kd)};}
+function indTeks(f){return [f&1?'⚡ terlalu cepat':'',f&2?'↗ keluar halaman':''].filter(Boolean).join(' · ');}
+function ringkasTahap(){const t=trk();return STG.filter(g=>t.st[g.id]).map(g=>{const r=t.st[g.id];const c=g.m&&S.res[g.id]&&r.d<trkMin(g)?'⚡':'';return `${g.t} ${mmss(r.d)}${c}${r.k?` (keluar ${r.k}×, ${r.kd} s)`:''}`;}).join(' · ');}
+function logItem(ev){const t=trk(),ind=indikasi(),ms=hitung();const sel=ev==='selesai';
+  return {id:(t.id||devId())+'-'+ev,ev,js:JSID,waktu:new Date().toISOString(),dev:devId(),coba:t.n||0,jenis:PER()?'perorangan':'kelompok',mode:SET.mode,
+    kelas:(S.ind&&S.ind.kelas)||'',nama:PER()?S.ind.nama:S.grp.nama,absen:PER()?S.ind.absen:'',murid:PER()?'':ms.map(m=>m.nama+(sel?' ('+String(m.nilai).replace('.',',')+')':'')).join(', '),
+    skor:sel?ASPEK.map(([k])=>(S.res[k]&&S.res[k].skor)||1).join('/'):'',nilai:sel?(PER()?(ms[0]?ms[0].nilai:''):ms.map(m=>m.nilai).join(' / ')):'',
+    menit:sel?Math.round(durasiMenit()):'',ind:sel?[ind.f&1?'terlalu cepat: '+ind.cepat.join(', '):'',ind.f&2?'keluar halaman':''].filter(Boolean).join(' · '):'',
+    keluar:ind.kel,luar:ind.kd,tahap:sel?ringkasTahap():'',kode:sel&&PER()?fmtKode(kodeHasil()):''};}
+let LOG_BUSY=false;
+function kirimLog(ev){try{if(ev){const t=trk();if(t.sent[ev])return;t.sent[ev]=1;save();const q=LS.get('logq',[]);q.push(logItem(ev));LS.set('logq',q.slice(-40));}}catch(e){}
+  if(!LOG_URL||LOG_BUSY||!navigator.onLine)return;const q=LS.get('logq',[]);if(!q.length)return;LOG_BUSY=true;
+  fetch(LOG_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({app:'LOG',items:q})}).then(r=>r.json()).then(j=>{if(j&&j.ok){const ids=new Set(q.map(x=>x.id));LS.set('logq',LS.get('logq',[]).filter(x=>!ids.has(x.id)));}}).catch(()=>{}).finally(()=>{LOG_BUSY=false;});}
+function bacaKode(t){const k=String(t).toUpperCase().replace(/[^0-9A-Z]/g,'');const L=k.length===16?12:10;if((k.length!==14&&k.length!==16)||!new RegExp('^\\d{'+L+'}$').test(k.slice(0,L)))return null;const p=k.slice(0,L);if(cekKode(p)!==k.slice(L))return null;
+  const sk={};ASPEK.forEach(([a],i)=>sk[a]=+p[2+i]);if(Object.values(sk).some(v=>v<1||v>4))return null;return {kode:k,absen:+p.slice(0,2),sk,menit:+p.slice(7,9),tanda:+p[9],coba:L===12?+p[10]:0,ind:L===12?+p[11]:0};}
 function simpanRiwayat(){const H=LS.get('hist',[]);const ms=hitung();
-  const e={id:S.hid||('h'+now()),tgl:new Date(S.t0||now()).toLocaleString('id-ID'),kelompok:PER()?'Perorangan · '+S.ind.kelas:S.grp.nama,mode:SET.mode,skor:skorNow(),menit:durasiMenit(),murid:ms,kode:PER()?kodeHasil():''};
+  const e={id:S.hid||('h'+now()),tgl:new Date(S.t0||now()).toLocaleString('id-ID'),kelompok:PER()?'Perorangan · '+S.ind.kelas:S.grp.nama,mode:SET.mode,skor:skorNow(),menit:durasiMenit(),murid:ms,kode:PER()?kodeHasil():'',coba:trk().n||0,ind:indikasi().f,tahap:ringkasTahap()};
   S.hid=e.id;const i=H.findIndex(x=>x.id===e.id);if(i>=0)H[i]=e;else H.push(e);LS.set('hist',H);save();}
 function barisAspek(){const B=SET.bobot;return ASPEK.map(([k,n,j])=>{const r=S.res[k]||{skor:1,note:'belum dikerjakan'};return `<tr><td>${n}</td><td>[${j}]</td><td><button class="btn gh sm" data-sk="${k}" ${GURU?'':'disabled style="opacity:1"'}>${r.skor}</button></td><td>${B[k]}</td><td class="small nt">${esc(r.note)}</td></tr>`;}).join('');}
 function ikatSkorGuru(){if(GURU)MAIN.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const k=b.dataset.sk;const r=S.res[k]||{skor:1,note:''};r.skor=r.skor%4+1;r.note=(r.note.replace(/ ?\(diubah guru\)/,'')+' (diubah guru)').trim();S.res[k]=r;save();R.rekap();});}
 function mulaiBaru(){simpanRiwayat();S=baru();save();GURU=false;URUT_ACAK=null;FIT_ACAK=null;render();}
-R.rekap=()=>{simpanRiwayat();const B=SET.bobot,ms=hitung();const tot=((S.ts.rekap&&S.ts.rekap.a)||now())-S.t0;
+R.rekap=()=>{simpanRiwayat();kirimLog('selesai');const B=SET.bobot,ms=hitung();const tot=((S.ts.rekap&&S.ts.rekap.a)||now())-S.t0;
   if(PER()){const m=ms[0]||{nama:'-',nilai:0,pred:'PB',tuntas:false};const kd=kodeHasil();
     MAIN.innerHTML=`<div class="row" style="height:calc(100% - 86px)">
      <div class="panel col" style="flex:1.1;overflow:auto"><h2>I. Rekap & Kartu Rencana Usaha</h2><p><b>${esc(m.nama)}</b> · absen ${esc(S.ind.absen)} · ${esc(S.ind.kelas)}</p>
@@ -444,6 +473,8 @@ R.rekap=()=>{simpanRiwayat();const B=SET.bobot,ms=hitung();const tot=((S.ts.reka
 function unduhCSV(){const H=LS.get('hist',[]);if(!H.length)return toast('Riwayat masih kosong.');const B=SET.bobot;
   const rows=[['Tanggal','Kelompok / kelas','Nama','Absen','Peran','Peluang','SWOT','Nilai tambah','HPP-BEP','AIDA','Lisan','Nilai','Predikat','Tuntas','Waktu (menit)','Mode','Kode hasil','Bobot Peluang/SWOT/Nilai tambah/HPP/AIDA/Lisan']];
   H.forEach(h=>h.murid.forEach(m=>rows.push([h.tgl,h.kelompok,m.nama,m.absen||'',m.peran,h.skor.prod,h.skor.swot,h.skor.upg,h.skor.hpp,h.skor.aida,m.lis==null?'':m.lis.toFixed(1).replace('.',','),String(m.nilai).replace('.',','),m.pred,m.tuntas?'Ya':'Tidak',String(h.menit).replace('.',','),h.mode,h.kode?fmtKode(h.kode):'',[B.prod,B.swot,B.upg,B.hpp,B.aida,B.lis].join('/')])));
+  {const nk=x=>String(x).toLowerCase().replace(/\s+/g,' ').trim();const cnt={},EX=[];H.forEach(h=>h.murid.forEach(m=>{const key=nk(m.nama)+'|'+(m.absen||'');cnt[key]=(cnt[key]||0)+1;EX.push([cnt[key],h.coba||'',indTeks(h.ind||0),h.tahap||''])}));
+  rows[0].push('Percobaan ke- (urutan di riwayat)','Percobaan ke- (di HP murid)','Indikasi','Rincian waktu tahap');rows.forEach((r,i)=>{if(i)r.push(...EX[i-1]);});}
   const csv='﻿'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Nilai_JS-ASAS-PKWU-XI_virtual.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);}
 
@@ -494,8 +525,10 @@ function panelGuru(info){const H=LS.get('hist',[]),B=SET.bobot,sum=Object.values
     const H2=LS.get('hist',[]);const nilai=nilaiVirtual(d.sk),pr=predikat(nilai);
     const tanda=(d.tanda&1?' · ⚠ dibantu kunci guru':'')+(d.tanda&2?' · skor diubah guru':'');
     if(H2.some(h=>h.kode===d.kode)){out.innerHTML=`<b style="color:#f3b52f">Kode ini sudah tercatat.</b>`;return;}
-    H2.push({id:'k'+now(),tgl:new Date().toLocaleString('id-ID'),kelompok:'Perorangan (kode)',mode:'kode',skor:d.sk,menit:d.menit,kode:d.kode,murid:[{nama,absen:d.absen,peran:'Perorangan',lis:null,nilai,pred:pr,tuntas:nilai>=70}]});LS.set('hist',H2);
-    panelGuru(`<b style="color:#7ef0ac">✅ ${esc(nama)} (absen ${d.absen}) · skor ${ASPEK.map(([k])=>d.sk[k]).join('/')} · ${d.menit} mnt · nilai ${String(nilai).replace('.',',')} (${pr})</b>${tanda} — tersimpan.`);};
+    const nk=x=>String(x).toLowerCase().replace(/\s+/g,' ').trim();const keG=1+H2.filter(h=>h.kode&&h.murid&&h.murid.some(m=>nk(m.nama)===nk(nama)&&+m.absen===d.absen)).length;
+    const tk=` · <b>percobaan ke-${keG}</b>${keG>1?' (remedial)':''}${d.coba?` · di HP ke-${d.coba}`:''}${d.ind?` · <b style="color:#ff9a8a">${indTeks(d.ind)}</b>`:''}`;
+    H2.push({id:'k'+now(),tgl:new Date().toLocaleString('id-ID'),kelompok:'Perorangan (kode)',mode:'kode',skor:d.sk,menit:d.menit,kode:d.kode,coba:d.coba,keG,ind:d.ind,murid:[{nama,absen:d.absen,peran:'Perorangan',lis:null,nilai,pred:pr,tuntas:nilai>=70}]});LS.set('hist',H2);
+    panelGuru(`<b style="color:#7ef0ac">✅ ${esc(nama)} (absen ${d.absen}) · skor ${ASPEK.map(([k])=>d.sk[k]).join('/')} · ${d.menit} mnt · nilai ${String(nilai).replace('.',',')} (${pr})</b>${tanda}${tk} — tersimpan.`);};
   b.querySelector('#gDel').onclick=()=>konfirmasi('Hapus semua riwayat?','Unduh CSV dulu bila datanya masih diperlukan. Tindakan ini tidak bisa dibatalkan.','Hapus',()=>{LS.set('hist',[]);toast('Riwayat dihapus.');});}
 
 /* ====================== render ====================== */
