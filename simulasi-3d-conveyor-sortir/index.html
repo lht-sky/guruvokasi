@@ -188,7 +188,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:6px 16px 22px
 .lbl.bin{background:#8a5a00}
 .ladbox{overflow-x:auto;background:#fbfcfd;border:1px solid var(--line);border-radius:8px;padding:6px;margin-top:8px;-webkit-overflow-scrolling:touch}
 .ladsvg{width:100%;max-width:500px;height:auto;display:block;margin:0 auto}
-.wir{width:100%;min-width:600px;height:auto;display:block}
+.wir{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}
 .sym{width:100%;max-width:360px;height:auto;display:block;margin:6px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px}
 .ioh{font:600 11px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:8px 0 4px}
 .iorow{display:flex;flex-wrap:wrap;gap:4px}
@@ -985,26 +985,40 @@ function symValve(){
   return `<svg viewBox="0 0 260 110" class="sym">${s}</svg>`;
 }
 function wiringSVG(){
+  // Tidak ada garis bersilangan: setiap kabel diberi tube marking (nomor kabel) di kedua ujungnya.
   const PI=['0.04','0.00','0.06','0.02','0.01','0.07','0.05','0.03'],PO=['100.02','100.00','100.01'];
-  const ins=IO.filter(x=>x.k==='I'),outs=IO.filter(x=>x.k==='O'),dx=66,x0=82,dev=a=>IO.find(x=>x.a===a);let s='';
-  s+=ln(20,24,630,24,'#8b5a2b',2.4)+tx(24,17,'+24 V',11,'#8b5a2b','start',700)+ln(20,150,630,150,'#2a6fd1',2.4)+tx(24,166,'0 V',11,'#2a6fd1','start',700);
-  s+=`<rect x="20" y="176" width="610" height="42" rx="6" fill="#dcd8cd" stroke="#14202b" stroke-width="1.6"/>`+tx(325,236,'PLC CP1E — terminal INPUT (COM ke +24 V untuk sensor NPN)',11,'#14202b',null,600);
-  s+=ln(44,24,44,184,'#8b5a2b',1.6)+`<circle cx="44" cy="190" r="6" fill="#fff" stroke="#14202b" stroke-width="1.4"/>`+tx(44,211,'COM',10);
-  ins.forEach((d,i)=>{const x=x0+i*dx;s+=`<circle cx="${x}" cy="190" r="6" fill="#fff" stroke="#14202b" stroke-width="1.4"/>`+tx(x,211,d.a,10.5,'#14202b',null,700);});
-  PI.forEach((a,j)=>{const d=dev(a),x=x0+j*dx,tx2=x0+ins.findIndex(q=>q.a===a)*dx,yl=92+j*6,sen=['B1','B2','B3','B4'].includes(d.tag);
-    s+=`<rect x="${x-25}" y="38" width="50" height="44" rx="6" fill="${sen?'#eef5fc':'#fff'}" stroke="#14202b" stroke-width="1.4"/>`+tx(x,58,d.tag,13,'#0a62a8',null,700)+tx(x,73,sen?'sensor NPN':d.tag[0]==='a'?'reed':'tombol NO',8.5,'#56636e',null,500);
-    if(sen)s+=ln(x-14,38,x-14,24,'#8b5a2b',1.4);
-    s+=ln(x+16,82,x+16,150,'#2a6fd1',1.4);
-    s+=`<polyline points="${x},82 ${x},${yl} ${tx2},${yl} ${tx2},184" fill="none" stroke="#14202b" stroke-width="1.8" stroke-linejoin="round"/>`;});
-  const oy=262;
-  s+=`<rect x="20" y="${oy}" width="330" height="40" rx="6" fill="#dcd8cd" stroke="#14202b" stroke-width="1.6"/>`+tx(400,oy+25,'PLC — OUTPUT relai',11,'#14202b','start',600);
-  s+=`<circle cx="44" cy="${oy+14}" r="6" fill="#fff" stroke="#14202b" stroke-width="1.4"/>`+tx(44,oy+33,'COM',10)+ln(44,oy+8,44,oy-14,'#8b5a2b',1.6)+tx(52,oy-16,'+24 V',10,'#8b5a2b','start',700);
-  outs.forEach((d,i)=>{const x=120+i*80;s+=`<circle cx="${x}" cy="${oy+14}" r="6" fill="#fff" stroke="#14202b" stroke-width="1.4"/>`+tx(x,oy+33,d.a,10.5,'#14202b',null,700);});
-  PO.forEach((a,j)=>{const d=dev(a),x=120+j*80,tx2=120+outs.findIndex(q=>q.a===a)*80,yl=oy+48+j*6;
-    s+=`<polyline points="${tx2},${oy+20} ${tx2},${yl} ${x},${yl} ${x},${oy+72}" fill="none" stroke="#14202b" stroke-width="1.8" stroke-linejoin="round"/>`;
-    s+=`<rect x="${x-28}" y="${oy+72}" width="56" height="40" rx="6" fill="#fff8e1" stroke="#14202b" stroke-width="1.4"/>`+tx(x,oy+90,d.tag,13,'#0a62a8',null,700)+tx(x,oy+104,d.tag==='K1'?'koil relai':'solenoid',8.5,'#56636e',null,500)+ln(x,oy+112,x,oy+128,'#2a6fd1',1.4);});
-  s+=ln(60,oy+128,330,oy+128,'#2a6fd1',2.4)+tx(338,oy+132,'0 V',11,'#2a6fd1','start',700);
-  return `<svg viewBox="0 0 640 ${oy+140}" class="wir">${s}</svg>`;
+  const WN={'0.00':'14','0.01':'11','0.02':'17','0.03':'12','0.04':'18','0.05':'15','0.06':'13','0.07':'16','100.00':'32','100.01':'31','100.02':'33'};
+  const ins=IO.filter(x=>x.k==='I'),outs=IO.filter(x=>x.k==='O'),dev=a=>IO.find(x=>x.a===a),X=j=>78+j*47;
+  const fer=(x,y,n)=>`<rect x="${x-15}" y="${y}" width="30" height="17" rx="4" fill="#fff" stroke="#14202b" stroke-width="1.3"/>`+tx(x,y+13,n,12,'#14202b',null,700);
+  const term=(x,y,a)=>`<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#14202b" stroke-width="1.4"/>`+tx(x,y+21,a,11,'#14202b',null,700);
+  let s='';
+  // --- perangkat input (urutan sesuai letak di mesin) ---
+  s+=tx(8,14,'Perangkat di mesin',10.5,'#56636e','start',600);
+  PI.forEach((a,j)=>{const d=dev(a),x=X(j),sen=['B1','B2','B3','B4'].includes(d.tag);
+    s+=`<rect x="${x-21}" y="22" width="42" height="40" rx="6" fill="${sen?'#eef5fc':'#fff'}" stroke="#14202b" stroke-width="1.4"/>`+tx(x,42,d.tag,14,'#0a62a8',null,700)+tx(x,55,sen?'NPN':d.tag[0]==='a'?'reed':'NO',9.5,'#56636e',null,500);
+    s+=ln(x,62,x,76,'#14202b',2)+fer(x,76,WN[a]);});
+  // --- pemisah ---
+  s+=`<line x1="8" y1="110" x2="432" y2="110" stroke="#9aa8b5" stroke-width="1" stroke-dasharray="4 4"/>`+tx(220,106,'kabel masuk ke duct panel',9.5,'#7d8b96',null,500);
+  // --- terminal input PLC ---
+  s+=tx(8,128,'Terminal input PLC',10.5,'#56636e','start',600);
+  ins.forEach((d,i)=>{const x=X(i);s+=fer(x,134,WN[d.a])+ln(x,151,x,166,'#14202b',2);});
+  s+=`<rect x="8" y="160" width="424" height="40" rx="6" fill="#dcd8cd" stroke="#14202b" stroke-width="1.5"/>`;
+  s+=ln(30,150,30,166,'#8b5a2b',2)+tx(30,146,'+24V',9.5,'#8b5a2b',null,700)+term(30,172,'COM');
+  ins.forEach((d,i)=>{s+=term(X(i),172,d.a);});
+  s+=tx(220,216,'PLC CP1E · INPUT · COM ke +24 V (sensor NPN)',10.5,'#14202b',null,600);
+  // --- output ---
+  const oy=244,XO=[160,250,340];
+  s+=tx(8,oy-6,'Terminal output PLC',10.5,'#56636e','start',600);
+  s+=`<rect x="8" y="${oy}" width="424" height="40" rx="6" fill="#dcd8cd" stroke="#14202b" stroke-width="1.5"/>`;
+  s+=term(30,oy+12,'COM')+ln(30,oy+6,30,oy-2,'#8b5a2b',2);
+  outs.forEach((d,i)=>{const x=XO[i];s+=term(x,oy+12,d.a)+ln(x,oy+40,x,oy+50,'#14202b',2)+fer(x,oy+50,WN[d.a]);});
+  s+=tx(84,oy+27,'COM ke +24 V',9.5,'#8b5a2b',null,600);
+  s+=`<line x1="8" y1="${oy+82}" x2="432" y2="${oy+82}" stroke="#9aa8b5" stroke-width="1" stroke-dasharray="4 4"/>`;
+  s+=tx(8,oy+100,'Beban di mesin/panel',10.5,'#56636e','start',600);
+  PO.forEach((a,j)=>{const d=dev(a),x=XO[j];s+=fer(x,oy+106,WN[a])+ln(x,oy+123,x,oy+132,'#14202b',2);
+    s+=`<rect x="${x-30}" y="${oy+132}" width="60" height="40" rx="6" fill="#fff8e1" stroke="#14202b" stroke-width="1.4"/>`+tx(x,oy+152,d.tag,14,'#0a62a8',null,700)+tx(x,oy+165,d.tag==='K1'?'koil relai':'solenoid',9.5,'#56636e',null,500)+ln(x,oy+172,x,oy+184,'#2a6fd1',2);});
+  s+=ln(XO[0]-40,oy+184,XO[2]+40,oy+184,'#2a6fd1',2.4)+tx(XO[2]+46,oy+188,'0 V',11,'#2a6fd1','start',700);
+  return `<svg viewBox="0 0 440 ${oy+196}" class="wir">${s}</svg>`;
 }
 
 /* ================= UI ================= */
@@ -1179,9 +1193,9 @@ function k3HTML(){
 }
 function ioHTML(){
   const s=S.pr.io;
-  return `<div class="card"><h2>Baca gambar pengawatan → isi tabel I/O</h2><div class="goal">Sebelum memprogram, teknisi harus tahu setiap tombol, sensor, dan solenoid tersambung ke terminal mana. Telusuri kabel dari tiap perangkat ke terminal PLC, lalu isi alamatnya.</div>
+  return `<div class="card"><h2>Baca gambar pengawatan → isi tabel I/O</h2><div class="goal">Sebelum memprogram, teknisi harus tahu setiap tombol, sensor, dan solenoid tersambung ke terminal mana. Cocokkan nomor kabel (tube marking) dari tiap perangkat ke terminal PLC, lalu isi alamatnya.</div>
     <div class="ladbox">${wiringSVG()}</div>
-    <p class="muted">Telusuri kabel <b>hitam</b> (sinyal) dari tiap perangkat ke nomor terminal PLC. Kabel cokelat = +24 V, biru = 0 V.</p>
+    <p class="muted">Setiap kabel sinyal diberi <b>tube marking</b> (nomor kabel) yang sama di kedua ujungnya. Baca nomor kabel di perangkat, cari nomor yang sama di terminal PLC — begitulah teknisi menelusuri kabel di panel. Kabel sensor: BN +24 V, BU 0 V, BK sinyal.</p>
     <table class="tbl iot">${IO.map((d,i)=>`<tr class="${s.bad[i]?'bad':''}"><td><b>${d.tag}</b> — ${d.nm}</td><td><select data-io="${i}" ${s.done?'disabled':''}><option value="">pilih…</option>${ADDR.filter(a=>(a[0]==='1')===(d.k==='O')).map(a=>`<option ${s.sel[i]===a?'selected':''}>${a}</option>`).join('')}</select></td></tr>`).join('')}</table>
     <div class="row"><button class="btn primary" id="ioChk" ${s.done?'disabled':''}>Periksa tabel I/O</button>${s.done?`<button class="btn primary" data-pst="lad">Lanjut: ladder →</button>`:''}</div>
     <div class="fb ${s.done?'ok':s.fb?'bad':''}">${s.done?'<b>Tabel I/O benar.</b> Simpan tabel ini — alamat inilah yang dipakai di program ladder.':s.fb}</div></div>`;
