@@ -25,18 +25,21 @@
   main{padding:24px 20px 48px}
   .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
   .tools input{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
-  .chip{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
-  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
-  h2{font-size:1.05rem;margin:28px 0 12px;color:var(--muted);font-weight:600;letter-spacing:.02em}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-  a.card,div.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
-  a.card:hover,a.card:focus-visible{border-color:var(--brand);transform:translateY(-2px);outline:none}
-  .card .tag{align-self:flex-start;font-size:.75rem;background:var(--brand-soft);color:var(--brand);padding:2px 8px;border-radius:6px}
-  .card h3{margin:2px 0 0;font-size:1rem}
-  .card p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
-  .card .go{font-size:.85rem;font-weight:600;color:var(--brand);margin-top:4px}
-  div.card{opacity:.65}
-  div.card .go{color:var(--soon)}
+  .kelas{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:0 0 18px}
+  .kelas button{min-height:76px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;cursor:pointer;padding:8px;line-height:1.25}
+  .kelas b{display:block;font-size:1.15rem}.kelas span{font-size:.85rem;color:var(--muted)}
+  .kelas button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}.kelas [aria-pressed="true"] span{color:#fff}
+  .kelas button:focus-visible,summary:focus-visible,.isi a:focus-visible{outline:3px solid #f3b52f;outline-offset:2px}
+  @media(max-width:700px){.kelas{grid-template-columns:repeat(3,1fr)}}
+  h2{font-size:1.15rem;margin:0 0 10px}
+  .mulai[hidden]{display:none}.mulai{display:block;background:#ffd60a;color:#17150c;border-radius:12px;padding:16px 18px;text-decoration:none;margin-bottom:20px}.mulai b{display:block;font-size:1.15rem}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+  summary{cursor:pointer;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;gap:12px;list-style:none}summary::-webkit-details-marker{display:none}
+  summary span{color:var(--muted);font-weight:400;white-space:nowrap}summary span::after{content:" ▾"}details[open] summary span::after{content:" ▴"}
+  .isi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 24px;padding:0 16px 10px}
+  .isi>*{display:block;border-top:1px solid var(--line);padding:12px 0;color:inherit;text-decoration:none}
+  .isi b{display:block;color:var(--brand)}.isi a:hover b{text-decoration:underline}.isi p{margin:2px 0 0;font-size:.92rem;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .isi small{color:var(--muted);font-size:.85rem}.isi .nanti b{color:var(--muted)}
   .empty{color:var(--muted);display:none}
   footer{border-top:1px solid var(--line);padding:20px;color:var(--muted);font-size:.85rem}
   footer a{color:var(--brand)}
@@ -66,17 +69,20 @@
 </header>
 
 <main class="wrap">
+  <h2 id="pk">Pilih kelasmu</h2>
+  <div class="kelas" id="kelas" role="group" aria-labelledby="pk"></div>
   <div class="tools" role="search">
-    <input id="q" type="search" placeholder="Cari simulasi… (mis. motor, resistor, PLC)" aria-label="Cari simulasi">
+    <input id="q" type="search" placeholder="Cari materi, misalnya motor atau PLC" aria-label="Cari materi">
   </div>
-  <div class="tools" id="chips" aria-label="Filter kelompok"></div>
+  <a class="mulai" id="mulai" href="siap-toi/"><b>Murid baru? Mulai dari Siap TOI</b>Tes awal 35 menit, lalu pelajari bagian yang masih kurang.</a>
   <div id="list"></div>
-  <p class="empty" id="empty">Tidak ada simulasi yang cocok dengan pencarian.</p>
+  <p class="empty" id="empty">Tidak ada materi yang cocok. Coba kata lain atau pilih "Semua".</p>
 </main>
 
 <footer>
   <div class="wrap">
     Dibuat oleh Lukman Hakim Tejosaputro — Guru Teknik Otomasi Industri, SMK 2 Triple J Citeureup, Kab. Bogor.<br>
+    Untuk guru: <a href="siap-toi/tes-awal/#rekap">rekap tes awal</a> · <a href="siap-toi/tes-akhir/#rekap">rekap tes akhir</a><br>
     Kritik dan saran: <a href="mailto:lukman.hakim5830@guru.smk.belajar.id">lukman.hakim5830@guru.smk.belajar.id</a>
   </div>
 </footer>
@@ -88,95 +94,103 @@
    isi judul, folder, kelompok, dan keterangan.
    - folder : nama folder di repo (huruf besar/kecil harus sama persis)
    - kosongkan folder ("") jika simulasinya belum diunggah → tampil "Segera hadir"
+   - kelas  : siapa yang memakainya, dipisah spasi → PRA (murid baru), X, XI, XII, TM (Teknik Mesin)
    - aksi  : (opsional) teks tombol, default "Buka simulasi →"
    ========================================================= */
 const SIMULASI = [
-  { judul:"Buku Saku Anak TOI", folder:"buku-saku-toi", kelompok:"Buku Saku & Referensi", ket:"Pegangan cepat murid: K3LH, rumus listrik, nomor terminal kontaktor, sensor NPN/PNP, pneumatik, PLC, troubleshooting, siap PKL, dan kalkulator.", aksi:"Buka buku saku →" },
+  { judul:"Siap TOI — Jalur Belajar", folder:"siap-toi", kelas:"PRA X", kelompok:"Siap TOI (Pra-SMK)", ket:"Bekal sebelum materi TOI: nalar, angka, rumus, energi, listrik dasar, dan proyek senter. 8 unit dengan percobaan, latihan, dan kuis.", aksi:"Buka jalur →" },
+  { judul:"Tes Awal Siap TOI", folder:"siap-toi/tes-awal", kelas:"PRA X", kelompok:"Siap TOI (Pra-SMK)", ket:"18 soal, 35 menit. Nilai langsung keluar, lengkap dengan unit yang perlu dipelajari.", aksi:"Kerjakan →" },
+  { judul:"Tes Akhir Siap TOI", folder:"siap-toi/tes-akhir", kelas:"PRA X", kelompok:"Siap TOI (Pra-SMK)", ket:"Dikerjakan setelah jalur selesai, untuk melihat kenaikan nilai dari tes awal.", aksi:"Kerjakan →" },
 
-  { judul:"Listrik Dasar: AC–DC & Baterai", folder:"simulasi-3d-listrik-dasar", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Mulai dari sini: beda AC dan DC, baterai seri vs paralel dengan analogi botol air, sortir AC/DC, plus tes awal & tes akhir untuk menemukan salah paham." },
-  { judul:"Listrik di Rumahku", folder:"simulasi-3d-listrik-rumahku", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Daya, kWh, token, dan MCB di rumah 3D; hitung tagihan bulanan + misi hemat; saklar & lampu tangga; tes awal & tes akhir." },
-  { judul:"Kode Warna Resistor", folder:"simulasi-3D-kode-warna-resistor", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Membaca nilai resistor 4 dan 5 gelang warna." },
-  { judul:"Multimeter Digital", folder:"simulasi-3D-multimeter-digital", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Mengenal fungsi selektor dan cara mengukur tegangan, arus, serta resistansi." },
-  { judul:"Hukum Ohm & Rangkaian Seri–Paralel", folder:"simulasi-3d-hukum-ohm", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Hubungan V, I, R pada rangkaian seri dan paralel." },
-  { judul:"Power Supply 24 VDC", folder:"simulasi-3d-power-supply-24vdc", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Trafo, penyearah, filter kapasitor, regulator 7824 dengan osiloskop — plus latihan mencari gangguan." },
-  { judul:"Gerbang Logika: dari Saklar ke PLC", folder:"simulasi-3d-gerbang-logika", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Saklar seri/paralel/NC sebagai AND/OR/NOT, 7 gerbang dasar di papan trainer 3D (tabel kebenaran, Boolean, diagram waktu, ladder PLC), tebak dulu, 6 misi rangkai bercerita, refleksi; tes awal & tes akhir." },
+  { judul:"Buku Saku Anak TOI", folder:"buku-saku-toi", kelas:"X XI XII", kelompok:"Buku Saku & Referensi", ket:"Pegangan cepat murid: K3LH, rumus listrik, nomor terminal kontaktor, sensor NPN/PNP, pneumatik, PLC, troubleshooting, siap PKL, dan kalkulator.", aksi:"Buka buku saku →" },
 
-  { judul:"Elektromagnet: dari Klakson ke Kontaktor", folder:"simulasi-3d-elektromagnet", kelompok:"Kendali Elektromagnetik", ket:"Mulai dari sini sebelum panel: eksperimen elektromagnet, cara kerja klakson & bel listrik, relay NO/NC, dan penampang kontaktor + tantangan terminal; tes awal & tes akhir." },
-  { judul:"Panel DOL", folder:"Simulasi_3D_Panel_DOL", kelompok:"Kendali Elektromagnetik", ket:"Pengasutan langsung (Direct On Line) motor 3 fasa." },
-  { judul:"Panel Forward–Reverse", folder:"Simulasi_3D_Panel_Forward-Reverse", kelompok:"Kendali Elektromagnetik", ket:"Pembalik arah putaran motor 3 fasa dengan interlock." },
-  { judul:"Panel Star–Delta", folder:"Simulasi_3D_Panel_Star-Delta", kelompok:"Kendali Elektromagnetik", ket:"Pengasutan bintang–segitiga dengan timer." },
+  { judul:"Listrik Dasar: AC–DC & Baterai", folder:"simulasi-3d-listrik-dasar", kelas:"PRA X", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Mulai dari sini: beda AC dan DC, baterai seri vs paralel dengan analogi botol air, sortir AC/DC, plus tes awal & tes akhir untuk menemukan salah paham." },
+  { judul:"Listrik di Rumahku", folder:"simulasi-3d-listrik-rumahku", kelas:"PRA X", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Daya, kWh, token, dan MCB di rumah 3D; hitung tagihan bulanan + misi hemat; saklar & lampu tangga; tes awal & tes akhir." },
+  { judul:"Kode Warna Resistor", folder:"simulasi-3D-kode-warna-resistor", kelas:"X", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Membaca nilai resistor 4 dan 5 gelang warna." },
+  { judul:"Multimeter Digital", folder:"simulasi-3D-multimeter-digital", kelas:"X", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Mengenal fungsi selektor dan cara mengukur tegangan, arus, serta resistansi." },
+  { judul:"Hukum Ohm & Rangkaian Seri–Paralel", folder:"simulasi-3d-hukum-ohm", kelas:"X", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Hubungan V, I, R pada rangkaian seri dan paralel." },
+  { judul:"Power Supply 24 VDC", folder:"simulasi-3d-power-supply-24vdc", kelas:"X", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Trafo, penyearah, filter kapasitor, regulator 7824 dengan osiloskop — plus latihan mencari gangguan." },
+  { judul:"Gerbang Logika: dari Saklar ke PLC", folder:"simulasi-3d-gerbang-logika", kelas:"X", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Saklar seri/paralel/NC sebagai AND/OR/NOT, 7 gerbang dasar di papan trainer 3D (tabel kebenaran, Boolean, diagram waktu, ladder PLC), tebak dulu, 6 misi rangkai bercerita, refleksi; tes awal & tes akhir." },
 
-  { judul:"Power Supply Industri (SMPS) 24 VDC", folder:"simulasi-3d-power-supply-smps", kelompok:"Sensor & Power Supply Industri", ket:"PSU rel DIN di panel: kenali terminal, isi SMPS dibelah 8 tahap + umpan balik, pasang & wiring standar Lab TOI, hitung kapasitas, cari gangguan; tes awal & tes akhir." },
-  { judul:"Sensor: dari Keseharian ke Pabrik", folder:"simulasi-3d-sensor", kelompok:"Sensor & Power Supply Industri", ket:"Sensor di rumah (LDR, pintu otomatis, pelampung, ultrasonik, termostat) sampai konveyor pemilah dengan panel MCB–SMPS–PLC; digital vs analog 4–20 mA, PNP/NPN; tes awal & tes akhir." },
+  { judul:"Elektromagnet: dari Klakson ke Kontaktor", folder:"simulasi-3d-elektromagnet", kelas:"X XI", kelompok:"Kendali Elektromagnetik", ket:"Mulai dari sini sebelum panel: eksperimen elektromagnet, cara kerja klakson & bel listrik, relay NO/NC, dan penampang kontaktor + tantangan terminal; tes awal & tes akhir." },
+  { judul:"Panel DOL", folder:"Simulasi_3D_Panel_DOL", kelas:"XI XII", kelompok:"Kendali Elektromagnetik", ket:"Pengasutan langsung (Direct On Line) motor 3 fasa." },
+  { judul:"Panel Forward–Reverse", folder:"Simulasi_3D_Panel_Forward-Reverse", kelas:"XI XII", kelompok:"Kendali Elektromagnetik", ket:"Pembalik arah putaran motor 3 fasa dengan interlock." },
+  { judul:"Panel Star–Delta", folder:"Simulasi_3D_Panel_Star-Delta", kelas:"XI XII", kelompok:"Kendali Elektromagnetik", ket:"Pengasutan bintang–segitiga dengan timer." },
 
-  { judul:"PLTS Off-Grid: Listrik dari Matahari", folder:"simulasi-3d-plts-offgrid", kelompok:"Energi Terbarukan", ket:"Lanjutan Listrik di Rumahku: panel surya, SCC, baterai, inverter dalam 3D; hitung kebutuhan energi, kenali 10 komponen, rangkai 13 langkah aman, uji 24 jam hari cerah & mendung, lisensi teknisi; tes awal & tes akhir." },
+  { judul:"Power Supply Industri (SMPS) 24 VDC", folder:"simulasi-3d-power-supply-smps", kelas:"X XI", kelompok:"Sensor & Power Supply Industri", ket:"PSU rel DIN di panel: kenali terminal, isi SMPS dibelah 8 tahap + umpan balik, pasang & wiring standar Lab TOI, hitung kapasitas, cari gangguan; tes awal & tes akhir." },
+  { judul:"Sensor: dari Keseharian ke Pabrik", folder:"simulasi-3d-sensor", kelas:"X XI", kelompok:"Sensor & Power Supply Industri", ket:"Sensor di rumah (LDR, pintu otomatis, pelampung, ultrasonik, termostat) sampai konveyor pemilah dengan panel MCB–SMPS–PLC; digital vs analog 4–20 mA, PNP/NPN; tes awal & tes akhir." },
 
-  { judul:"Forward–Reverse Berbasis PLC (JS-PLC-01)", folder:"", kelompok:"PLC", ket:"Pembalik arah motor dengan program ladder PLC." },
+  { judul:"PLTS Off-Grid: Listrik dari Matahari", folder:"simulasi-3d-plts-offgrid", kelas:"XII", kelompok:"Energi Terbarukan", ket:"Lanjutan Listrik di Rumahku: panel surya, SCC, baterai, inverter dalam 3D; hitung kebutuhan energi, kenali 10 komponen, rangkai 13 langkah aman, uji 24 jam hari cerah & mendung, lisensi teknisi; tes awal & tes akhir." },
 
-  { judul:"Elektropneumatik 1 Silinder", folder:"", kelompok:"Elektropneumatik", ket:"Kendali silinder kerja ganda dengan solenoid valve." },
+  { judul:"Forward–Reverse Berbasis PLC (JS-PLC-01)", folder:"", kelas:"XII", kelompok:"PLC", ket:"Pembalik arah motor dengan program ladder PLC." },
 
-  { judul:"Jobsheet Virtual Ujian Praktik SKEH (JS-ASAS-SKEH-XII)", folder:"jobsheet-ifp-skeh", kelompok:"Ujian Praktik — Layar Interaktif (IFP)", ket:"Tahap virtual ujian praktik kelas XII — perorangan di HP murid (dengan kode hasil) atau berkelompok di Interaktif Flat Panel: K3, rangkai selang pneumatik, susun kontrol relai K1/K2 + interlock, uji fungsi 3 siklus, lembar pengamatan, lisan, dan rekap nilai (CSV). Bisa dipakai offline.", aksi:"Buka jobsheet →" },
-  { judul:"Jobsheet Virtual Ujian Praktik PLTS Off-Grid (JS-ASAS-ET-XII)", folder:"jobsheet-ifp-plts", kelompok:"Ujian Praktik — Layar Interaktif (IFP)", ket:"Tahap virtual ujian Energi Terbarukan kelas XII — perorangan di HP murid (kode hasil) atau berkelompok di IFP: K3, ukur Voc/Isc dengan multimeter, sambung SCC PWM dengan urutan aki → panel → beban, uji siang/malam & LVD, hitung energi aki (42 Wh, 8,4 jam). Bisa offline.", aksi:"Buka jobsheet →" },
-  { judul:"Jobsheet Virtual Ujian Praktik Gambar Teknik CAD (JS-ASAS-GTM-XI)", folder:"jobsheet-ifp-cad", kelompok:"Ujian Praktik — Layar Interaktif (IFP)", ket:"Tahap virtual ujian Gambar Teknik Mesin kelas XI TMI — perorangan di HP (kode hasil) atau berkelompok di IFP: sikap kerja lab CAD, baca gambar kerja Base Pad Foot Adjuster M8, pandangan & potongan, urutan fitur SolidWorks, hitung volume & massa.", aksi:"Buka jobsheet →" },
-  { judul:"Jobsheet Virtual Ujian Praktik Digital Printing 3D (JS-ASAS-DP3D-XI)", folder:"jobsheet-ifp-dp3d", kelompok:"Ujian Praktik — Layar Interaktif (IFP)", ket:"Tahap virtual ujian Digital Printing 3D kelas XI TMI Astra — perorangan di HP (kode hasil) atau berkelompok di IFP: K3 printer 3D, pengaturan slicer, alur CAD → STL → G-code, analisis cacat cetak, hitung filament & biaya.", aksi:"Buka jobsheet →" },
-  { judul:"Pasar Kreatif TOI — Jobsheet Virtual PKWU XI (JS-ASAS-PKWU-XI)", folder:"jobsheet-ifp-pkwu-xi", kelompok:"Ujian Praktik — Layar Interaktif (IFP)", ket:"Permainan bisnis untuk PKWU kelas XI TOI: bawa prakarya elektronik ke pasar — pilih pembeli & masalahnya, analisis peluang dan SWOT, yakinkan investor dengan nilai tambah (modal Rp 20.000), hitung HPP-harga-BEP, susun promosi AIDA, dapatkan Kartu Rencana Usaha.", aksi:"Masuk pasar →" },
-  { judul:"Jobsheet Virtual PPKWU XII (JS-ASAS-PKWU-XII)", folder:"jobsheet-ifp-pkwu-xii", kelompok:"Ujian Praktik — Layar Interaktif (IFP)", ket:"Tahap virtual ujian PPKWU kelas XII TOI: ringkasan rencana usaha, kemasan & label, HPP–harga jual–BEP–laba dari biaya sampel murid sendiri, promosi AIDA, alur pitching, dan Kartu Pitching.", aksi:"Buka jobsheet →" },
-  { judul:"Jobsheet Virtual Material Handling (JS-ASAS-MH-XII)", folder:"jobsheet-ifp-mh", kelompok:"Ujian Praktik — Layar Interaktif (IFP)", ket:"Tahap virtual ujian Material Handling kelas XII TOI: conveyor sortir logam/non-logam dengan PLC Omron CP1E — K3, input/output, sensor kapasitif & induktif, lengkapi ladder, simulasi sortir dan lembar pengamatan.", aksi:"Buka jobsheet →" },
-  { judul:"Jobsheet Virtual Sistem Robot Industri (JS-ASAS-SRI-XII)", folder:"jobsheet-ifp-sri", kelompok:"Ujian Praktik — Layar Interaktif (IFP)", ket:"Tahap virtual ujian Sistem Robot Industri kelas XII TOI: robot lengan 4 servo Arduino — K3, kenali servo & HC-05, jog dan teach point titik ambil + pallet 2×2, urutan pick-and-place, waktu siklus & offset.", aksi:"Buka jobsheet →" },
-  { judul:"Jobsheet Virtual Digital Printing 3D (JS-ASAS-DP3D-XII)", folder:"jobsheet-ifp-dp3d-xii", kelompok:"Ujian Praktik — Layar Interaktif (IFP)", ket:"Tahap virtual ujian Digital Printing 3D kelas XII TMI Astra: K3, slicer, alur CAD → STL → G-code, QC OK/NG terhadap toleransi, hitung filament, listrik & yield, serta upload foto produk 3D print.", aksi:"Buka jobsheet →" },
+  { judul:"Elektropneumatik 1 Silinder", folder:"", kelas:"XII", kelompok:"Elektropneumatik", ket:"Kendali silinder kerja ganda dengan solenoid valve." },
 
-  { judul:"Bengkel Aman TOI — K3LH & 5R", folder:"bengkel-aman-toi", kelompok:"K3LH & Budaya Kerja", ket:"Keselamatan kerja dan budaya kerja 5R di bengkel." },
+  { judul:"Jobsheet Virtual Ujian Praktik SKEH (JS-ASAS-SKEH-XII)", folder:"jobsheet-ifp-skeh", kelas:"XII", kelompok:"Ujian Praktik", ket:"Tahap virtual ujian praktik kelas XII — perorangan di HP murid (dengan kode hasil) atau berkelompok di Interaktif Flat Panel: K3, rangkai selang pneumatik, susun kontrol relai K1/K2 + interlock, uji fungsi 3 siklus, lembar pengamatan, lisan, dan rekap nilai (CSV). Bisa dipakai offline.", aksi:"Buka jobsheet →" },
+  { judul:"Jobsheet Virtual Ujian Praktik PLTS Off-Grid (JS-ASAS-ET-XII)", folder:"jobsheet-ifp-plts", kelas:"XII", kelompok:"Ujian Praktik", ket:"Tahap virtual ujian Energi Terbarukan kelas XII — perorangan di HP murid (kode hasil) atau berkelompok di IFP: K3, ukur Voc/Isc dengan multimeter, sambung SCC PWM dengan urutan aki → panel → beban, uji siang/malam & LVD, hitung energi aki (42 Wh, 8,4 jam). Bisa offline.", aksi:"Buka jobsheet →" },
+  { judul:"Jobsheet Virtual Ujian Praktik Gambar Teknik CAD (JS-ASAS-GTM-XI)", folder:"jobsheet-ifp-cad", kelas:"TM", kelompok:"Ujian Praktik", ket:"Tahap virtual ujian Gambar Teknik Mesin kelas XI TMI — perorangan di HP (kode hasil) atau berkelompok di IFP: sikap kerja lab CAD, baca gambar kerja Base Pad Foot Adjuster M8, pandangan & potongan, urutan fitur SolidWorks, hitung volume & massa.", aksi:"Buka jobsheet →" },
+  { judul:"Jobsheet Virtual Ujian Praktik Digital Printing 3D (JS-ASAS-DP3D-XI)", folder:"jobsheet-ifp-dp3d", kelas:"TM", kelompok:"Ujian Praktik", ket:"Tahap virtual ujian Digital Printing 3D kelas XI TMI Astra — perorangan di HP (kode hasil) atau berkelompok di IFP: K3 printer 3D, pengaturan slicer, alur CAD → STL → G-code, analisis cacat cetak, hitung filament & biaya.", aksi:"Buka jobsheet →" },
+  { judul:"Pasar Kreatif TOI — Jobsheet Virtual PKWU XI (JS-ASAS-PKWU-XI)", folder:"jobsheet-ifp-pkwu-xi", kelas:"XI", kelompok:"Ujian Praktik", ket:"Permainan bisnis untuk PKWU kelas XI TOI: bawa prakarya elektronik ke pasar — pilih pembeli & masalahnya, analisis peluang dan SWOT, yakinkan investor dengan nilai tambah (modal Rp 20.000), hitung HPP-harga-BEP, susun promosi AIDA, dapatkan Kartu Rencana Usaha.", aksi:"Masuk pasar →" },
+  { judul:"Jobsheet Virtual PPKWU XII (JS-ASAS-PKWU-XII)", folder:"jobsheet-ifp-pkwu-xii", kelas:"XII", kelompok:"Ujian Praktik", ket:"Tahap virtual ujian PPKWU kelas XII TOI: ringkasan rencana usaha, kemasan & label, HPP–harga jual–BEP–laba dari biaya sampel murid sendiri, promosi AIDA, alur pitching, dan Kartu Pitching.", aksi:"Buka jobsheet →" },
+  { judul:"Jobsheet Virtual Material Handling (JS-ASAS-MH-XII)", folder:"jobsheet-ifp-mh", kelas:"XII", kelompok:"Ujian Praktik", ket:"Tahap virtual ujian Material Handling kelas XII TOI: conveyor sortir logam/non-logam dengan PLC Omron CP1E — K3, input/output, sensor kapasitif & induktif, lengkapi ladder, simulasi sortir dan lembar pengamatan.", aksi:"Buka jobsheet →" },
+  { judul:"Jobsheet Virtual Sistem Robot Industri (JS-ASAS-SRI-XII)", folder:"jobsheet-ifp-sri", kelas:"XII", kelompok:"Ujian Praktik", ket:"Tahap virtual ujian Sistem Robot Industri kelas XII TOI: robot lengan 4 servo Arduino — K3, kenali servo & HC-05, jog dan teach point titik ambil + pallet 2×2, urutan pick-and-place, waktu siklus & offset.", aksi:"Buka jobsheet →" },
+  { judul:"Jobsheet Virtual Digital Printing 3D (JS-ASAS-DP3D-XII)", folder:"jobsheet-ifp-dp3d-xii", kelas:"TM", kelompok:"Ujian Praktik", ket:"Tahap virtual ujian Digital Printing 3D kelas XII TMI Astra: K3, slicer, alur CAD → STL → G-code, QC OK/NG terhadap toleransi, hitung filament, listrik & yield, serta upload foto produk 3D print.", aksi:"Buka jobsheet →" },
 
-  { judul:"Pabrik Elektronik Tycoon — DK1 Fase E", folder:"pabrik-tycoon", kelompok:"Game Tycoon", ket:"Kelola pabrik elektronik 3D: 11 misi dari proses produksi sampai K3LH dan 5R, dengan catatan buku tulis." },
-  { judul:"Pneumatik Tycoon — SKEH Fase F", folder:"pneumatik-tycoon", kelompok:"Game Tycoon", ket:"Bangun sistem udara tekan: kompresor, jalur udara, dan gambar rangkaian pneumatik." },
-  { judul:"PKL Bengkel Las Maju Jaya — Teknik Mesin Tahap 1", folder:"pkl-bengkel-maju-jaya", kelompok:"Game Tycoon", ket:"Jadi siswa PKL di bengkel fabrikasi: sambut pelanggan, baca gambar kerja, ukur, gergaji, kikir, bor, dan tap sampai meraih sertifikat keahlian." },
+  { judul:"Bengkel Aman TOI — K3LH & 5R", folder:"bengkel-aman-toi", kelas:"PRA X", kelompok:"K3LH & Budaya Kerja", ket:"Keselamatan kerja dan budaya kerja 5R di bengkel." },
 
-  { judul:"Alat Ukur Presisi: Jangka Sorong & Mikrometer", folder:"simulasi-3d-alat-ukur-presisi", kelompok:"Dasar-Dasar Teknik Mesin", ket:"Jangka sorong 0,05/0,02 mm dan mikrometer 0,01 mm dalam 3D: geser rahang & putar thimble, lup skala, ukur benda kerja (poros, blok, ring, pin, plat), dan kuis baca skala." },
+  { judul:"Pabrik Elektronik Tycoon — DK1 Fase E", folder:"pabrik-tycoon", kelas:"X", kelompok:"Game Tycoon", ket:"Kelola pabrik elektronik 3D: 11 misi dari proses produksi sampai K3LH dan 5R, dengan catatan buku tulis." },
+  { judul:"Pneumatik Tycoon — SKEH Fase F", folder:"pneumatik-tycoon", kelas:"XI XII", kelompok:"Game Tycoon", ket:"Bangun sistem udara tekan: kompresor, jalur udara, dan gambar rangkaian pneumatik." },
+  { judul:"PKL Bengkel Las Maju Jaya — Teknik Mesin Tahap 1", folder:"pkl-bengkel-maju-jaya", kelas:"TM", kelompok:"Game Tycoon", ket:"Jadi siswa PKL di bengkel fabrikasi: sambut pelanggan, baca gambar kerja, ukur, gergaji, kikir, bor, dan tap sampai meraih sertifikat keahlian." },
 
-      { judul:"Studio Gamtek 3D — Gambar Teknik & CAD SolidWorks", folder:"studio-gamtek-tm", kelompok:"Gambar Teknik Mesin", ket:"Pre-test, 6 misi gambar teknik (proyeksi Amerika), dan 7 level CAD: part, tantangan massa format CSWA, dan gambar detail." },
+  { judul:"Alat Ukur Presisi: Jangka Sorong & Mikrometer", folder:"simulasi-3d-alat-ukur-presisi", kelas:"TM", kelompok:"Dasar-Dasar Teknik Mesin", ket:"Jangka sorong 0,05/0,02 mm dan mikrometer 0,01 mm dalam 3D: geser rahang & putar thimble, lup skala, ukur benda kerja (poros, blok, ring, pin, plat), dan kuis baca skala." },
+
+      { judul:"Studio Gamtek 3D — Gambar Teknik & CAD SolidWorks", folder:"studio-gamtek-tm", kelas:"TM", kelompok:"Gambar Teknik Mesin", ket:"Pre-test, 6 misi gambar teknik (proyeksi Amerika), dan 7 level CAD: part, tantangan massa format CSWA, dan gambar detail." },
 ];
 
 const list = document.getElementById('list');
-const chips = document.getElementById('chips');
 const q = document.getElementById('q');
 const empty = document.getElementById('empty');
+const kotakKelas = document.getElementById('kelas');
 const kelompokList = [...new Set(SIMULASI.map(s => s.kelompok))];
-let aktif = 'Semua';
+const KELAS = [['PRA','Baru masuk','Pra-SMK'],['X','Kelas X','TOI'],['XI','Kelas XI','TOI'],['XII','Kelas XII','TOI'],['TM','Mesin','TMI'],['','Semua','materi']];
+let aktif = '';
+try { aktif = localStorage.getItem('gv-kelas') || ''; } catch (e) {}
+if (!KELAS.some(k => k[0] === aktif)) aktif = '';
 
-function esc(t){ const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+function esc(t){ const d=document.createElement('div'); d.textContent=t; return d.innerHTML.replace(/"/g,'&quot;'); }
 
-function buatChip(nama){
-  const b=document.createElement('button');
-  b.className='chip'; b.type='button'; b.textContent=nama;
-  b.setAttribute('aria-pressed', nama===aktif);
-  b.onclick=()=>{ aktif=nama; [...chips.children].forEach(c=>c.setAttribute('aria-pressed', c.textContent===aktif)); render(); };
-  chips.appendChild(b);
+function gambarKelas(){
+  kotakKelas.innerHTML = KELAS.map(k => `<button type="button" data-k="${k[0]}" aria-pressed="${k[0]===aktif}"><b>${k[1]}</b><span>${k[2]}</span></button>`).join('');
 }
-['Semua', ...kelompokList].forEach(buatChip);
+kotakKelas.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  aktif = b.dataset.k;
+  try { localStorage.setItem('gv-kelas', aktif); } catch (err) {}
+  gambarKelas(); render();
+  kotakKelas.querySelector(`[data-k="${aktif}"]`).focus();
+});
 
+/* Kelas dipilih atau sedang mencari → kelompok terbuka. "Semua" → kelompok tertutup supaya ringkas. */
 function render(){
-  const kata = q.value.trim().toLowerCase();
+  const kata = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   let html='', jumlah=0;
   kelompokList.forEach(k=>{
-    if(aktif!=='Semua' && aktif!==k) return;
-    const isi = SIMULASI.filter(s=>s.kelompok===k && (s.judul+' '+s.ket).toLowerCase().includes(kata));
+    const isi = SIMULASI.filter(s=>{
+      const teks=(s.judul+' '+s.ket+' '+s.kelompok).toLowerCase();
+      return s.kelompok===k && (!aktif || s.kelas.split(' ').includes(aktif)) && kata.every(w=>teks.includes(w));
+    });
     if(!isi.length) return;
     jumlah += isi.length;
-    html += `<h2>${esc(k)}</h2><div class="grid">`;
-    isi.forEach(s=>{
-      if(s.folder){
-        html += `<a class="card" href="./${encodeURI(s.folder)}/"><span class="tag">${esc(k)}</span><h3>${esc(s.judul)}</h3><p>${esc(s.ket)}</p><span class="go">${esc(s.aksi || 'Buka simulasi →')}</span></a>`;
-      } else {
-        html += `<div class="card" aria-disabled="true"><span class="tag">${esc(k)}</span><h3>${esc(s.judul)}</h3><p>${esc(s.ket)}</p><span class="go">Segera hadir</span></div>`;
-      }
-    });
-    html += `</div>`;
+    html += `<details ${aktif||kata.length?'open':''}><summary>${esc(k)}<span>${isi.length} materi</span></summary><div class="isi">` + isi.map(s=>
+      s.folder ? `<a href="./${encodeURI(s.folder)}/"><b>${esc(s.judul)}</b><p>${esc(s.ket)}</p></a>`
+               : `<div class="nanti"><b>${esc(s.judul)}</b><small>Segera hadir</small></div>`).join('') + `</div></details>`;
   });
   list.innerHTML = html;
   empty.style.display = jumlah ? 'none' : 'block';
+  document.getElementById('mulai').hidden = !(aktif===''||aktif==='PRA'||aktif==='X') || kata.length>0;
 }
 q.addEventListener('input', render);
-render();
+gambarKelas(); render();
 </script>
 <script>
 /* Aplikasi (PWA): daftarkan service worker & tampilkan tombol pasang */

@@ -5,6 +5,18 @@ Simulasi dapat dibuka langsung di browser (laptop maupun HP) tanpa instalasi.
 
 🌐 **Halaman utama:** https://lht-sky.github.io/guruvokasi/
 
+## Siap TOI (Pra-SMK)
+
+Jalur matrikulasi untuk murid baru sebelum materi TOI. Folder `siap-toi/`:
+
+| Halaman | Isi | Tautan |
+|---------|-----|--------|
+| Jalur belajar | 8 unit (PRA-1 s.d. PRA-8): tebak, coba, jelaskan, inti, latihan, kuis | [Buka](https://lht-sky.github.io/guruvokasi/siap-toi/) |
+| Tes awal (PRA-0) | 18 soal, nilai langsung keluar, unit yang perlu dipelajari | [Buka](https://lht-sky.github.io/guruvokasi/siap-toi/tes-awal/) |
+| Tes akhir | 18 soal setara, dibandingkan dengan tes awal | [Buka](https://lht-sky.github.io/guruvokasi/siap-toi/tes-akhir/) |
+
+Nilai tes dan kuis tercatat ke Google Sheets "Log Jobsheet Virtual" (kolom Jobsheet: `PRA-0 Siap TOI`, `PRA-1 Siap TOI`, dst.). Materi dan soal ada di `siap-toi/materi.js`; jawaban benar selalu ditulis pertama dan diacak saat tampil.
+
 ## Daftar Simulasi
 
 | No | Simulasi | Kelompok | Tautan |
@@ -79,8 +91,9 @@ Kritik, saran, dan masukan silakan dikirim ke: **lukman.hakim5830@guru.smk.belaj
 1. Buat folder baru (disarankan huruf kecil dan tanda hubung, mis. `simulasi-3d-power-supply-24vdc`), lalu simpan file simulasinya sebagai `index.html` di dalam folder itu.
 2. Buka `index.html` di folder utama, cari bagian `const SIMULASI = [ ... ]`, lalu tambah/isi satu baris:
    ```js
-   { judul:"Power Supply 24 VDC", folder:"simulasi-3d-power-supply-24vdc", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Catu daya 24 VDC untuk panel kontrol." },
+   { judul:"Power Supply 24 VDC", folder:"simulasi-3d-power-supply-24vdc", kelas:"X", kelompok:"Dasar Kelistrikan & Elektronika", ket:"Catu daya 24 VDC untuk panel kontrol." },
    ```
+   `kelas` menentukan materi itu muncul di tombol kelas mana: `PRA`, `X`, `XI`, `XII`, `TM` (boleh lebih dari satu, dipisah spasi).
 3. Tambahkan juga barisnya di tabel **Daftar Simulasi** pada README ini.
 4. Tidak perlu mengubah `sw.js`: aplikasi di HP murid otomatis membaca daftar `SIMULASI` di menu dan mengunduh simulasi baru (beserta file pendukungnya) untuk mode offline begitu dibuka saat online. File yang diubah juga otomatis diperbarui (dicek maksimal tiap 6 jam).
 5. Commit & push — GitHub Pages akan memperbarui situs dalam 1–2 menit.
