@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tahukah Kamu? Otomasi di Sekitarmu</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+<meta name="description" content="Animasi 3D interaktif berbahasa Indonesia untuk murid SMK Teknik Otomasi Industri. Dua belas kejadian sehari-hari (pintu bus, lampu merah, lift, mesin capit, charger HP) ditebak, dibedah cara kerjanya, lalu dibandingkan dengan mesin pabrik. Ada mode tayang untuk layar kelas, kuis, dan tautan ke simulasi Guruvokasi.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#d6dcdf;--ink:#14202b;--mut:#4d5b66;--line:#c0cad0;--soft:#e6eaec;--card:#f6f7f7;--acc:#0a5c9c;--yel:#f3b52f;--ok:#1f7a45;--bad:#ad3325;--fd:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--fb:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+h1,h2,h3{font-family:var(--fd);line-height:1.1;margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zasgkur533");
+</script>
+</head>
+<body>
+<style>
+header.top{background:#171f28;color:#e6ebf0;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:46px;height:46px;flex:none}
+.ey{font:600 13px/1.2 var(--fd);letter-spacing:.06em;text-transform:uppercase;color:var(--yel)}
+h1{font-size:25px;font-weight:700;margin-top:2px}
+.meta{text-align:right;font-size:13px;color:#c3ccd5;flex:none}.meta b{display:inline-block;font-weight:600;color:var(--yel);border:1px solid #5a4a1d;border-radius:4px;padding:2px 8px;margin-bottom:3px}
+@media(max-width:720px){.meta{display:none}h1{font-size:21px}header.top{padding:8px 12px}}
+main{max-width:1440px;margin:0 auto;padding:14px 16px 8px}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);gap:14px;align-items:start}
+.viewer{position:relative;height:min(76vh,680px);min-height:430px;border-radius:10px;overflow:hidden;background:#8fa5b0}
+#c{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#c:active{cursor:grabbing}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;font:600 13px/1.25 var(--fb);background:rgba(18,28,37,.9);color:#fff;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.lbl.hot{background:#a82d20}.lbl.big{font:700 19px/1.2 var(--fd);background:var(--yel);color:#14202b}
+.vt{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.tool{border:0;background:rgba(18,28,37,.86);color:#fff;padding:0 14px;min-height:44px;border-radius:8px;font-size:14px;font-weight:600}
+.tool.y{background:var(--yel);color:#14202b}
+.pad{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(3,38px);gap:3px}
+.pad button{height:38px;border:0;border-radius:7px;background:rgba(18,28,37,.72);color:#fff;font-weight:700;padding:0}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#8fa5b0;font-weight:600;text-align:center;padding:20px}
+#capt{display:none}
+@media(max-width:940px){main{padding:0 0 8px}.layout{grid-template-columns:minmax(0,1fr);gap:0}.viewer{height:46vh;min-height:300px;border-radius:0}.panel{padding:0 12px}.lbl{font-size:12px;padding:2px 6px}.pad{grid-template-columns:repeat(3,34px)}.pad button{height:34px}}
+</style>
+<header class="top">
+  <div class="brand"><a href="../" aria-label="Kembali ke menu Guru Vokasi"><img src="logo-toi.png" alt="Logo Teknik Otomasi Industri"></a><div><div class="ey">SMK 2 Triple J · Teknik Otomasi Industri</div><h1>Tahukah Kamu? Otomasi di Sekitarmu</h1></div></div>
+  <div class="meta"><b>Wawasan TOI · Fase E–F</b><br>Guru pengampu: Lukman Hakim Tejosaputro, S.T., Gr.</div>
+</header>
+<main>
+<div class="layout">
+  <section class="viewer" id="viewer" aria-label="Animasi 3D">
+    <canvas id="c" aria-label="Animasi 3D kejadian sehari-hari dan kembarannya di pabrik"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div class="vt"><button class="tool y" id="bTayang">Putar semua</button><button class="tool" id="bJeda">Jeda</button><button class="tool" id="bFull">Layar penuh</button><button class="tool" id="bKeluar" hidden>Keluar</button></div>
+    <div class="pad" id="pad"><button data-p="zi" aria-label="Perbesar">+</button><button data-p="u" aria-label="Geser ke atas">▲</button><button data-p="zo" aria-label="Perkecil">−</button><button data-p="l" aria-label="Geser ke kiri">◀</button><button data-p="h" aria-label="Kembali ke tampilan awal">⌂</button><button data-p="r" aria-label="Geser ke kanan">▶</button><span></span><button data-p="d" aria-label="Geser ke bawah">▼</button><span></span></div>
+    <div id="capt"><div class="ct"><p class="ck" id="ck"></p><p class="cx" id="cx"></p></div><div class="cb"><i id="cbar"></i></div><div class="cn"><button class="tool" id="bPrev">Sebelumnya</button><button class="tool" id="bNext">Lewati</button></div></div>
+    <div id="loading">Memuat animasi 3D…</div>
+  </section>
+  <style>
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#bfc9cf;border-radius:10px;padding:4px;margin-bottom:10px}
+  .steps button{border:0;background:transparent;border-radius:7px;min-height:44px;font:700 17px var(--fd);color:#33424e}
+  .steps button[aria-current]{background:var(--ink);color:#fff}.steps button:disabled{opacity:.5;cursor:not-allowed}
+  .card{background:var(--card);border-radius:10px;padding:16px 18px}
+  .zn{font:600 15px var(--fd);color:var(--acc);margin:0 0 2px}.card h2{font-size:29px;font-weight:700}
+  .card p{margin:10px 0 0}.q{font-weight:600;font-size:17px}
+  .opts{display:grid;gap:8px;margin-top:12px}
+  .opt{display:flex;gap:10px;text-align:left;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:9px;padding:10px 12px;min-height:48px;font-size:15.5px;line-height:1.4}
+  .opt b{flex:none;font:700 17px/1.3 var(--fd);color:var(--acc)}
+  .opt.ok{border-color:var(--ok);background:#e2f0e7}.opt.no{border-color:var(--bad);background:#f6e3e0}.opt:disabled{cursor:default}
+  .fb{border-radius:9px;padding:11px 13px;margin-top:12px;background:var(--soft)}.fb b{display:block}.fb.ok{background:#d9ebdf}.fb.no{background:#f3deda}
+  .btn{border:2px solid var(--ink);background:transparent;border-radius:9px;min-height:46px;padding:8px 18px;font-weight:600}.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .awas{border:2px solid #b3402f;border-radius:9px;padding:9px 12px;margin-top:12px;font-size:15px}.awas b{color:var(--bad)}
+  .ctl{margin-top:12px}.ctl>span{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+  .seg{display:flex;gap:4px;background:#ccd5da;border-radius:9px;padding:4px}.seg button{flex:1;border:0;border-radius:6px;background:transparent;min-height:42px;font-weight:600;font-size:15px;padding:4px 8px}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .rg{display:flex;align-items:center;gap:12px}.rg input{flex:1;accent-color:var(--acc);height:44px}.rg output{font:700 21px var(--fd);min-width:82px;text-align:right}
+  .jog{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.jog button{border:0;border-radius:8px;background:#33485a;color:#fff;min-height:48px;font-weight:600;font-size:14px;touch-action:none;user-select:none;-webkit-user-select:none}
+  .baca{margin-top:12px;background:#171f28;color:#ffe3a0;border-radius:9px;padding:10px 13px;font-weight:600;font-size:15.5px;min-height:46px}
+  .pair{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}.pair th{font:700 16px var(--fd);text-align:left;padding:4px 8px 4px 0;color:var(--mut)}.pair td{border-top:1px solid var(--line);padding:7px 8px 7px 0;width:50%;vertical-align:top}.pair td+td{font-weight:600}
+  .card h3{font-size:19px;margin-top:18px}
+  .sim{display:grid;gap:7px;margin-top:8px}.sim a,.sim div{display:flex;justify-content:space-between;gap:10px;align-items:center;border-radius:9px;padding:9px 13px;min-height:46px;font-weight:600;font-size:15px;text-decoration:none}
+  .sim a{background:var(--acc);color:#fff}.sim a span{flex:none}.sim div{border:2px dashed #9aa8b1;color:var(--mut)}.sim small{flex:none;font-size:13px;font-weight:500}
+  .note{margin-top:14px;padding:12px 14px 14px 44px;border-radius:6px;background:repeating-linear-gradient(#fffdf4 0 27px,#c5d6e2 27px 28px);line-height:28px;position:relative}.note::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:2px;background:#d98a80}.note p{margin:0}
+  .kt{font-size:14px;color:var(--mut)}
+  @media(max-width:940px){.steps{margin:10px 0}.card{padding:14px}.card h2{font-size:25px}}
+  </style>
+  <section class="panel" id="panel">
+    <nav class="steps" id="steps" aria-label="Tahap"><button data-b="0">Tebak dulu</button><button data-b="1">Kok bisa?</button><button data-b="2">Di pabrik</button></nav>
+    <div class="card" id="pane"></div>
+  </section>
+</div>
+<style>
+.pilih{margin-top:22px}.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.ph h2{font-size:27px}
+.zona{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+.zona section{border-radius:10px;padding:12px;color:#fff}.zona h3{font-size:21px;margin-bottom:8px}
+.z-rumah{background:#6b4a33}.z-jalan{background:#34444f}.z-umum{background:#2f5c55}
+.zona button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:0;border-radius:7px;background:rgba(255,255,255,.13);color:#fff;min-height:46px;padding:7px 12px;font-weight:600;margin-top:5px;font-size:15.5px}
+.zona button[aria-current]{background:var(--yel);color:#14202b}.zona button span{font-size:13px;font-weight:600;flex:none}
+@media(max-width:760px){.zona{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:940px){.pilih{padding:0 12px}}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:start}@media(max-width:760px){.dua{grid-template-columns:minmax(0,1fr)}}
+.dua .card h2{font-size:24px}
+details summary{cursor:pointer;font:700 24px var(--fd);min-height:44px;display:flex;align-items:center}
+.tp{overflow-x:auto}.tp table{border-collapse:collapse;font-size:14px;width:100%;min-width:430px}.tp th,.tp td{border-top:1px solid var(--line);text-align:left;padding:6px 8px 6px 0;vertical-align:top}
+footer{padding:18px 16px 26px;text-align:center;font-size:13.5px;color:#3f4d58}
+</style>
+<section class="pilih" aria-labelledby="jp">
+  <div class="ph"><h2 id="jp">Pilih kejadian</h2><b id="prog"></b></div>
+  <div class="zona" id="zona"></div>
+  <div class="dua">
+    <div class="card" id="kuis"></div>
+    <details class="card" id="guru"><summary>Panduan guru</summary><div id="gisi"></div></details>
+  </div>
+</section>
+</main>
+<footer>Media pembelajaran interaktif · Program Keahlian Teknik Elektronika · Konsentrasi Teknik Otomasi Industri · SMKS 2 Triple J<br>Media pembelajaran dibuat dengan bantuan AI oleh lukman.hakim5830@guru.smk.belajar.id</footer>
+<style>
+body.tayang{overflow:hidden}body.tayang .viewer{position:fixed;inset:0;height:100%;border-radius:0;z-index:50}
+body.tayang #capt{display:block;position:absolute;left:0;right:0;bottom:0;background:rgba(14,22,30,.92);color:#fff;padding:16px clamp(16px,4vw,60px) 16px}
+body.tayang .pad,body.tayang #bTayang{display:none}
+.ct{max-width:1150px}.ck{margin:0;font:700 clamp(18px,2vw,30px)/1.2 var(--fd);color:var(--yel)}.cx{margin:4px 0 0;font-size:clamp(17px,1.9vw,30px);line-height:1.4;font-weight:500;text-wrap:pretty}
+.cb{height:4px;background:#33424e;margin-top:12px;border-radius:2px}.cb i{display:block;height:100%;width:0;background:var(--yel)}
+.cn{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}@media(min-width:900px){.cn{position:absolute;right:16px;top:-58px;margin:0}}.cn .tool{background:#33485a}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="core.js"></script>
+<script src="adegan-rumah.js"></script>
+<script src="adegan-jalan.js"></script>
+<script src="adegan-umum.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

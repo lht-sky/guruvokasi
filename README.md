@@ -51,6 +51,7 @@ Nilai tes dan kuis tercatat ke Google Sheets "Log Jobsheet Virtual" (kolom Jobsh
 | 28 | Jobsheet Virtual Material Handling (JS-ASAS-MH-XII) — conveyor sortir logam/non-logam PLC CP1E: I/O, sensor, ladder, simulasi sortir, pengamatan | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-mh/) |
 | 29 | Jobsheet Virtual Sistem Robot Industri (JS-ASAS-SRI-XII) — robot lengan 4 servo Arduino: K3, kenali servo, jog & teach point pallet 2×2, pick-and-place, waktu siklus & offset | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-sri/) |
 | 30 | Jobsheet Virtual Digital Printing 3D (JS-ASAS-DP3D-XII) — XII TMI Astra: K3, slicer, alur cetak, QC OK/NG, hitung, upload foto produk | Ujian Praktik — Layar Interaktif (IFP) | [Buka](https://lht-sky.github.io/guruvokasi/jobsheet-ifp-dp3d-xii/) |
+| 31 | Tahukah Kamu? Otomasi di Sekitarmu — 12 kejadian sehari-hari dan kembarannya di pabrik, mode tayang, kuis, panduan guru | Wawasan TOI | [Buka](https://lht-sky.github.io/guruvokasi/tahukah-kamu/) |
 
 Segera hadir: Forward–Reverse Berbasis PLC (JS-PLC-01), Elektropneumatik 1 Silinder.
 
