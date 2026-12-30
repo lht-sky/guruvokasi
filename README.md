@@ -114,6 +114,7 @@ Kritik, saran, dan masukan silakan dikirim ke: **lukman.hakim5830@guru.smk.belaj
    `kelas` menentukan materi itu muncul di tombol kelas mana: `PRA`, `X`, `XI`, `XII`, `TM` (boleh lebih dari satu, dipisah spasi).
 3. Tambahkan juga barisnya di tabel **Daftar Simulasi** pada README ini.
 4. Tidak perlu mengubah `sw.js`: aplikasi di HP murid otomatis membaca daftar `SIMULASI` di menu dan mengunduh simulasi baru (beserta file pendukungnya) untuk mode offline begitu dibuka saat online. File yang diubah juga otomatis diperbarui (dicek maksimal tiap 6 jam).
-5. Commit & push — GitHub Pages akan memperbarui situs dalam 1–2 menit.
+5. Tambahkan alamat simulasi baru ke `sitemap.xml` (satu baris `<url><loc>https://lht-sky.github.io/guruvokasi/nama-folder/</loc></url>`) agar cepat dikenali Google. Halaman ujian atau tes yang mencatat nama murid jangan dimasukkan, dan beri tag `<meta name="robots" content="noindex">` di bagian `<head>`-nya.
+6. Commit & push — GitHub Pages akan memperbarui situs dalam 1–2 menit.
 
 > Nama folder di URL **peka huruf besar/kecil**: `Simulasi_3D_Panel_DOL` ≠ `simulasi_3d_panel_dol`.
