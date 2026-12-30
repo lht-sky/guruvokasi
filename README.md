@@ -106,6 +106,8 @@ Kritik, saran, dan masukan silakan dikirim ke: **lukman.hakim5830@guru.smk.belaj
 
 ### Catatan untuk pengelola repo: menambah simulasi baru
 
+> Setiap halaman simulasi baru wajib memuat tombol kembali ke menu: tambahkan `<script src="../menu.js"></script>` tepat sebelum `</body>` (untuk halaman dua tingkat, mis. `siap-toi/tes-awal/`, pakai `../../menu.js`). Tanpa ini, murid yang memakai aplikasi terpasang tidak bisa kembali ke menu.
+
 1. Buat folder baru (disarankan huruf kecil dan tanda hubung, mis. `simulasi-3d-power-supply-24vdc`), lalu simpan file simulasinya sebagai `index.html` di dalam folder itu.
 2. Buka `index.html` di folder utama, cari bagian `const SIMULASI = [ ... ]`, lalu tambah/isi satu baris:
    ```js

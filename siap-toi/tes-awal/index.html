@@ -190,4 +190,5 @@ addEventListener('hashchange',show);
 const boot=d=>{S=load(KEY)||d?.S||null;if(S&&(typeof S.a!='string'||S.a.length!=N))S=null;const r=load(KEY+'-rekap')||d?.r||'';$('kIn').value=r;if(r)rekap(r);if(d?.f&&!S)['iNama','iKelas','iSmp'].forEach((i,j)=>$(i).value=d.f[j]||'');show()};
 if(window.catatAktif){$('cat').textContent='Nama, kelas, dan nilaimu tercatat otomatis di lembar nilai guru.';$('cat2').textContent='Nilaimu tercatat otomatis di lembar nilai guru. Kirim teks ini hanya jika guru memintanya, misalnya karena HP sedang tanpa internet.'}
 boot();
-}</script></body></html>
+}</script><script src="../../menu.js"></script>
+</body></html>
