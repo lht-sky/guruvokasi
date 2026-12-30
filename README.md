@@ -74,6 +74,22 @@ Situs ini bisa dipasang seperti aplikasi, tanpa Play Store:
 
 Aplikasi otomatis memakai versi terbaru setiap kali dibuka saat HP terhubung ke internet, dan simulasi baru langsung ikut tersimpan untuk dipakai offline.
 
+## Keselamatan (K3)
+
+Simulasi membantu memahami, tetapi tidak menggantikan praktik nyata. Rangkaian listrik 220 V, panel motor, panel surya dan baterai, serta udara bertekanan hanya boleh dikerjakan di bawah pengawasan guru atau instruktur, dengan APD lengkap.
+
+## Privasi & Data
+
+Ringkasnya: tanpa akun dan tanpa iklan. Progres simulasi dan game tersimpan di perangkat pengguna. Hasil Jobsheet Virtual Ujian Praktik dan Siap TOI dikirim ke lembar rekap guru. Statistik kunjungan dicatat dengan Microsoft Clarity. Rinciannya: https://lht-sky.github.io/guruvokasi/privasi/
+
+## Lisensi
+
+Isi repositori ini dilisensikan di bawah **[Creative Commons Atribusi-NonKomersial-BerbagiSerupa 4.0 Internasional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.id)**: boleh dipakai, dibagikan, dan diadaptasi untuk keperluan **non-komersial**, dengan **mencantumkan sumber**, dan hasil gubahannya dibagikan dengan **lisensi yang sama**.
+
+Contoh atribusi: *"Simulasi Panel DOL" oleh Lukman Hakim Tejosaputro, Guru Vokasi (https://lht-sky.github.io/guruvokasi/), CC BY-NC-SA 4.0.*
+
+Komponen pihak ketiga (Three.js — MIT, font Google Fonts — SIL OFL) tetap mengikuti lisensinya masing-masing. Lihat [LICENSE](LICENSE).
+
 ## Tentang Pembuat
 
 Nama saya **Lukman Hakim Tejosaputro**, guru vokasi di SMK 2 Triple J Citeureup, Kabupaten Bogor.

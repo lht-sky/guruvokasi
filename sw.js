@@ -25,7 +25,7 @@ const KUNCI_WAKTU = '__sinkron-terakhir';
 
 const INTI = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
               'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-48.png'];
-const TAMBAHAN = [];   // opsional: halaman di luar menu yang ingin ikut tersimpan, mis. 'folder-lain/'
+const TAMBAHAN = ['privasi/'];   // opsional: halaman di luar menu yang ingin ikut tersimpan, mis. 'folder-lain/'
 const CDN_HOSTS = ['cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'unpkg.com',
                    'fonts.googleapis.com', 'fonts.gstatic.com'];
 const CDN_UTAMA = ['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com']; // cadangan jsdelivr/unpkg tidak diunduh di muka
