@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untuk Guru — Panduan Memakai Guru Vokasi di Kelas</title>
+<meta name="description" content="Panduan bagi guru SMK memakai simulasi 3D Guru Vokasi di kelas: cara pakai, contoh alur pertemuan, pemetaan simulasi ke mata pelajaran, fase, dan tujuan pembelajaran.">
+<link rel="canonical" href="https://lht-sky.github.io/guruvokasi/untuk-guru/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Guru Vokasi">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://lht-sky.github.io/guruvokasi/untuk-guru/">
+<meta property="og:title" content="Untuk Guru — Panduan Memakai Guru Vokasi di Kelas">
+<meta property="og:description" content="Cara memakai simulasi 3D Guru Vokasi di kelas, contoh alur pertemuan, dan pemetaan ke mata pelajaran, fase, serta tujuan pembelajaran.">
+<meta property="og:image" content="https://lht-sky.github.io/guruvokasi/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+<meta name="theme-color" content="#0b5cad">
+<style>
+  :root{--bg:#f5f6f8;--card:#fff;--ink:#1c2430;--muted:#5d6878;--line:#dfe3e9;--brand:#0b5cad;--soft:#e6f0fb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  header{background:var(--brand);color:#fff;padding:28px 20px 24px}
+  .wrap{max-width:1000px;margin:0 auto}
+  header a{color:#fff;opacity:.9;font-size:.9rem}
+  header h1{margin:8px 0 4px;font-size:clamp(1.4rem,3.5vw,1.9rem)}
+  header p{margin:0;opacity:.92;max-width:760px}
+  nav.isi{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+  nav.isi a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;color:var(--brand);text-decoration:none}
+  main{padding:24px 20px 48px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+  h2{font-size:1.12rem;margin:0 0 10px}
+  h3{font-size:1rem;margin:14px 0 4px}
+  ul,ol{margin:6px 0 0;padding-left:22px}li{margin:4px 0}
+  a{color:var(--brand)}
+  .tiga{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:8px}
+  .tiga div{background:var(--soft);border-radius:10px;padding:14px 16px}
+  .tiga b{display:block;margin-bottom:4px}
+  .alur{display:grid;grid-template-columns:110px 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:8px}
+  .alur>div{padding:10px 14px;border-top:1px solid var(--line)}
+  .alur>div:nth-child(-n+2){border-top:0}
+  .alur .t{background:var(--soft);font-weight:700}
+  .tabel{overflow-x:auto;margin-top:8px}
+  table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  td.k{width:150px;font-family:ui-monospace,Consolas,monospace;font-size:.86rem}
+  th:first-child{width:22%}th:last-child{width:30%}
+  .isi-tandai{background:#fff4e5;color:#7a4300;border-radius:4px;padding:0 4px;font-weight:700}
+  .catatan{background:#fff4e5;border-color:#f0b36b}
+  .k3{background:#fff4e5;border:1px solid #f0b36b;border-radius:10px;padding:10px 14px;margin-top:10px;color:#5a3300}
+  footer{border-top:1px solid var(--line);padding:20px;color:var(--muted);font-size:.85rem}
+</style>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zasgkur533");
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="../">← Kembali ke menu Guru Vokasi</a>
+    <h1>Untuk Guru</h1>
+    <p>Panduan memakai simulasi 3D Guru Vokasi di kelas. Media ini dibuat untuk murid Teknik Otomasi Industri dan Teknik Mesin SMK 2 Triple J Citeureup, dan boleh dipakai guru dari sekolah mana pun secara gratis.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="isi" aria-label="Isi halaman">
+    <a href="#cara">Cara pakai</a><a href="#alur">Contoh alur</a><a href="#peta">Pemetaan materi</a><a href="#ujian">Jobsheet ujian</a><a href="#lisensi">Lisensi</a><a href="#kontak">Kontak</a>
+  </nav>
+
+  <section>
+    <h2>Sekilas</h2>
+    <ul>
+      <li>Tanpa akun dan tanpa biaya. Bisa dibuka di HP, laptop, maupun Interaktif Flat Panel (IFP).</li>
+      <li>Bisa dipasang sebagai aplikasi di HP Android dan dipakai <b>tanpa internet</b> setelah dibuka sekali saat online. Cocok untuk lab atau bengkel yang sinyalnya lemah.</li>
+      <li>Menu dapat disaring per kelas (Pra-SMK, X, XI, XII, Teknik Mesin) dan dicari dengan kata kunci.</li>
+      <li>Capaian pembelajaran yang dirujuk mengikuti Keputusan Kepala BSKAP No. 046/H/KR/2025.</li>
+    </ul>
+  </section>
+
+  <section id="cara">
+    <h2>Tiga cara memakai di kelas</h2>
+    <div class="tiga">
+      <div><b>1. Demonstrasi di IFP</b>Untuk membuka pelajaran (10–15 menit). Guru memutar model 3D di depan kelas, lalu meminta murid menebak apa yang terjadi sebelum tombol ditekan. Cara ini memancing rasa ingin tahu sebelum masuk teori.</div>
+      <div><b>2. Latihan mandiri di HP murid</b>Sebagai tahap virtual sebelum memakai trainer. Murid harus berhasil di simulasi dulu, baru boleh menyalakan daya atau udara di trainer. Kesalahan rangkaian ditemukan di layar, bukan di peralatan.</div>
+      <div><b>3. Di luar jam pelajaran</b>Untuk tugas rumah, remedial, atau pengayaan. Murid mengulang materi kapan saja dan di mana saja, juga tanpa kuota internet bila aplikasinya sudah terpasang.</div>
+    </div>
+    <p class="k3"><b>Tetap utamakan K3.</b> Simulasi membantu memahami, tetapi tidak menggantikan praktik nyata. Pekerjaan dengan listrik 220 V, panel motor, panel surya dan baterai, serta udara bertekanan hanya dilakukan di bawah pengawasan guru, dengan APD lengkap dan prosedur penguncian sumber energi (LOTO).</p>
+  </section>
+
+  <section id="alur">
+    <h2>Contoh alur satu pertemuan (2 JP × 45 menit)</h2>
+    <p>Contoh untuk materi <b>Panel DOL</b> (Sistem Kontrol Elektromekanik, Fase F), disusun mengikuti prinsip Pembelajaran Mendalam: berkesadaran, bermakna, menggembirakan.</p>
+    <div class="alur">
+      <div class="t">Awal<br>15 menit</div>
+      <div>Pertanyaan pemantik: <i>"Mengapa motor 3 fasa di pabrik tidak dinyalakan dengan saklar biasa?"</i> Guru menayangkan simulasi Panel DOL di IFP: buka pintu panel, telusuri kabel daya (kuning) dan kontrol (biru), lalu tekan START. Murid menebak urutan kerja kontaktor sebelum diperlihatkan.</div>
+      <div class="t">Inti<br>60 menit</div>
+      <div><b>20 menit eksplorasi berpasangan di HP:</b> MCB utama → MCB kontrol → START → STOP → uji bimetal (TOR) saat beban lebih. Murid mencatat hal yang terjadi di tiap langkah.<br><b>40 menit praktik di trainer:</b> wiring sesuai gambar kerja, pengecekan K3 dan LOTO sebelum daya dinyalakan, lalu uji fungsi dengan checklist. Guru memeriksa sebelum daya diberikan.</div>
+      <div class="t">Penutup<br>15 menit</div>
+      <div>Refleksi dengan kartu catatan: tiga poin "Yang saya pelajari", satu gambar rangkaian, dan satu kalimat <i>"Kalau ini salah, akibatnya …"</i>. Kaitkan dengan kasus industri, misalnya motor conveyor yang trip karena bimetal bekerja.</div>
+    </div>
+  </section>
+
+  <section id="peta">
+    <h2>Pemetaan materi ke mata pelajaran dan tujuan pembelajaran</h2>
+    <p>Kode TP mengikuti administrasi pembelajaran TOI dan Teknik Mesin SMK 2 Triple J TP 2026/2027. Sekolah lain dapat menyesuaikannya dengan ATP masing-masing. Tanda <span class="isi-tandai">[ISI]</span> berarti kodenya belum ditetapkan.</p>
+    <div class="tabel">
+    <table>
+      <thead><tr><th>Materi di Guru Vokasi</th><th>Mapel / elemen</th><th>Fase / kelas</th><th>Kode TP</th><th>Pertanyaan pemantik</th></tr></thead>
+      <tbody>
+        <tr><td><a href="../siap-toi/">Siap TOI — Jalur Belajar</a> (+ tes awal &amp; akhir)</td><td>Matrikulasi pra-SMK</td><td>Murid baru / awal X</td><td class="k">PRA-0 – PRA-8</td><td>Mengapa listrik selalu butuh "jalan pulang"?</td></tr>
+        <tr><td><a href="../simulasi-3d-listrik-dasar/">Listrik Dasar: AC–DC &amp; Baterai</a></td><td>DK2 — Konsep Dasar Kelistrikan</td><td>E / X</td><td class="k"><span class="isi-tandai">[ISI]</span></td><td>Mengapa charger HP harus mengubah listrik AC menjadi DC?</td></tr>
+        <tr><td><a href="../simulasi-3d-listrik-rumahku/">Listrik di Rumahku</a></td><td>DK2 — Konsep Dasar Kelistrikan</td><td>E / X</td><td class="k"><span class="isi-tandai">[ISI]</span></td><td>Mengapa MCB rumah turun saat setrika dan rice cooker dinyalakan bersamaan?</td></tr>
+        <tr><td><a href="../simulasi-3D-kode-warna-resistor/">Kode Warna Resistor</a></td><td>DK2 — Komponen Elektronika</td><td>E / X</td><td class="k"><span class="isi-tandai">[ISI]</span></td><td>Bagaimana teknisi tahu nilai resistor sekecil butiran beras tanpa alat ukur?</td></tr>
+        <tr><td><a href="../simulasi-3D-multimeter-digital/">Multimeter Digital</a></td><td>DK2 — Alat Ukur</td><td>E / X</td><td class="k"><span class="isi-tandai">[ISI]</span></td><td>Apa yang terjadi bila mengukur tegangan stop kontak dengan selektor pada posisi arus?</td></tr>
+        <tr><td><a href="../simulasi-3d-hukum-ohm/">Hukum Ohm &amp; Rangkaian Seri–Paralel</a></td><td>DK2 — Konsep Dasar Kelistrikan</td><td>E / X</td><td class="k"><span class="isi-tandai">[ISI]</span></td><td>Mengapa lampu hias yang dirangkai seri padam semua bila satu putus?</td></tr>
+        <tr><td><a href="../simulasi-3d-power-supply-24vdc/">Power Supply 24 VDC</a></td><td>DK2 — Komponen Elektronika</td><td>E / X</td><td class="k"><span class="isi-tandai">[ISI]</span></td><td>Mengapa panel kontrol pabrik memakai 24 VDC, bukan 220 VAC?</td></tr>
+        <tr><td><a href="../simulasi-3d-gerbang-logika/">Gerbang Logika: dari Saklar ke PLC</a></td><td>DK2 — Dasar Teknik Digital</td><td>E / X</td><td class="k"><span class="isi-tandai">[ISI]</span></td><td>Mengapa mesin press hanya mau bekerja bila dua tombol ditekan bersamaan?</td></tr>
+        <tr><td><a href="../simulasi-3d-elektromagnet/">Elektromagnet: dari Klakson ke Kontaktor</a></td><td>DK2 — Mesin Listrik; SKEM</td><td>E–F / X–XI</td><td class="k"><span class="isi-tandai">[ISI]</span></td><td>Bagaimana arus kecil dari tombol bisa menggerakkan kontak besar di kontaktor?</td></tr>
+        <tr><td><a href="../Simulasi_3D_Panel_DOL/">Panel DOL</a>, <a href="../Simulasi_3D_Panel_Forward-Reverse/">Forward–Reverse</a>, <a href="../Simulasi_3D_Panel_Star-Delta/">Star–Delta</a></td><td>SKEM — kendali elektromekanik</td><td>F / XI–XII</td><td class="k">TP e-Rapor SKEM: XI no. 1–2, XII no. 1</td><td>Mengapa motor besar diasut bintang dulu baru segitiga?</td></tr>
+        <tr><td><a href="../simulasi-3d-sensor/">Sensor: dari Keseharian ke Pabrik</a></td><td>PSAI — piranti sensor</td><td>F / XI</td><td class="k">TP e-Rapor PSAI: XI no. 4</td><td>Bagaimana pintu otomatis minimarket tahu ada orang datang?</td></tr>
+        <tr><td><a href="../simulasi-3d-power-supply-smps/">Power Supply Industri (SMPS) 24 VDC</a></td><td>PSAI / SKE</td><td>E–F / X–XI</td><td class="k"><span class="isi-tandai">[ISI]</span></td><td>Mengapa SMPS jauh lebih ringan daripada adaptor bertrafo besi?</td></tr>
+        <tr><td><a href="../simulasi-3d-plts-offgrid/">PLTS Off-Grid</a></td><td>Energi Terbarukan (mapel pilihan)</td><td>F / XII</td><td class="k"><span class="isi-tandai">[ISI]</span></td><td>Berapa panel surya yang dibutuhkan agar lampu warung menyala sepanjang malam?</td></tr>
+        <tr><td><a href="../pabrik-tycoon/">Pabrik Elektronik Tycoon</a></td><td>DK1 — Wawasan Dunia Kerja; K3LH</td><td>E / X</td><td class="k">DK1 TP 1–11</td><td>Siapa saja yang bekerja sebelum sebuah HP sampai di tanganmu?</td></tr>
+        <tr><td><a href="../bengkel-aman-toi/">Bengkel Aman TOI — K3LH &amp; 5R</a></td><td>DK1 — K3LH &amp; Budaya Kerja</td><td>E / X</td><td class="k">DK1 TP 7–11</td><td>Bahaya apa yang tidak terlihat di bengkel yang tampak rapi?</td></tr>
+        <tr><td><a href="../servis-tycoon/">Servis Tycoon — Servis Elektronik Rumah</a></td><td>Penguatan Fase E</td><td>E / X</td><td class="k"><span class="isi-tandai">[ISI]</span></td><td>Apa yang dicek pertama kali saat kipas angin tidak berputar?</td></tr>
+        <tr><td><a href="../pneumatik-tycoon/">Pneumatik Tycoon</a> (13 level = 13 TP)</td><td>SKEH — pneumatik</td><td>F / XI–XII</td><td class="k">F.4.1.1 – F.4.4.1</td><td>Mengapa udara bertekanan 5 bar bisa melukai bila salah ditangani?</td></tr>
+        <tr><td><a href="../simulasi-3d-alat-ukur-presisi/">Alat Ukur Presisi: Jangka Sorong &amp; Mikrometer</a></td><td>DDTM — Teknik Dasar Proses Produksi</td><td>E / X Teknik Mesin</td><td class="k">DDTM TP 3</td><td>Mengapa selisih 0,05 mm bisa membuat baut tidak masuk?</td></tr>
+        <tr><td><a href="../pkl-bengkel-maju-jaya/">PKL Bengkel Las Maju Jaya</a></td><td>DDTM — K3 &amp; proses produksi</td><td>E / X Teknik Mesin</td><td class="k">DDTM TP 2–3</td><td>Apa yang dilakukan pertama kali saat menerima order dari pelanggan?</td></tr>
+        <tr><td><a href="../studio-gamtek-tm/">Studio Gamtek 3D</a></td><td>DDTM — Gambar Teknik; Gambar Teknik Mesin (CAD)</td><td>E–F / X–XI Teknik Mesin</td><td class="k">DDTM TP 5</td><td>Bagaimana bengkel bisa membuat benda yang tepat hanya dari selembar gambar?</td></tr>
+        <tr><td><a href="../buku-saku-toi/">Buku Saku Anak TOI</a>, <a href="../tahukah-kamu/">Tahukah Kamu?</a></td><td>Pendukung literasi semua mapel</td><td>Semua kelas</td><td class="k">—</td><td>Di mana saja otomasi bekerja di sekitar rumahmu hari ini?</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Singkatan: DK1/DK2 = Dasar Kejuruan Teknik Elektronika; SKEM = Sistem Kontrol Elektromekanik; SKE = Sistem Kontrol Elektronik; PSAI = Piranti Sensor dan Aktuator Industri; SKEH = Sistem Kontrol Elektro Pneumatik dan Hidrolik; DDTM = Dasar-dasar Teknik Mesin.</p>
+  </section>
+
+  <section id="ujian" class="catatan">
+    <h2>Jobsheet virtual ujian praktik</h2>
+    <p>Menu <b>Ujian Praktik</b> berisi jobsheet virtual untuk SKEH, PLTS Off-Grid, Gambar Teknik CAD, Digital Printing 3D, PKWU, Material Handling, dan Sistem Robot Industri. Murid mengerjakan tahap virtual sendiri di HP (dengan <b>kode hasil</b> yang diperiksa guru) atau berkelompok di IFP. Guru memakai <b>Mode guru</b> untuk mencocokkan kode dan mengunduh rekap nilai (CSV).</p>
+    <h3>Catatan penting untuk sekolah lain</h3>
+    <p>Hasil jobsheet ujian dan tes Siap TOI dikirim ke lembar rekap milik SMK 2 Triple J Citeureup. Bila sekolah Anda ingin memakainya untuk penilaian, silakan hubungi kami untuk salinan yang terhubung ke lembar rekap sekolah Anda sendiri, agar data murid Anda tidak tercampur. Untuk sekadar latihan, gunakan simulasi biasa di menu, yang menyimpan data hanya di perangkat murid. Rincian data ada di halaman <a href="../privasi/">Privasi &amp; Data</a>.</p>
+  </section>
+
+  <section id="lisensi">
+    <h2>Lisensi dan cara mencantumkan sumber</h2>
+    <p>Isi Guru Vokasi berlisensi <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.id" rel="license">CC BY-NC-SA 4.0</a>. Anda boleh memakai, membagikan, dan mengadaptasinya untuk pembelajaran non-komersial, dengan mencantumkan sumber dan membagikan hasil gubahan dengan lisensi yang sama. Contoh penulisan sumber di modul ajar atau slide:</p>
+    <p><i>"Simulasi Panel DOL" oleh Lukman Hakim Tejosaputro, Guru Vokasi (https://lht-sky.github.io/guruvokasi/), CC BY-NC-SA 4.0.</i></p>
+  </section>
+
+  <section id="kontak">
+    <h2>Kontak dan kerja sama</h2>
+    <p>Usulan materi baru, laporan kesalahan, atau kerja sama antarsekolah dan dengan industri sangat kami harapkan.</p>
+    <p>Lukman Hakim Tejosaputro, S.T., Gr. — Kepala Program Teknik Elektronika, Konsentrasi Keahlian Teknik Otomasi Industri, SMK 2 Triple J Citeureup, Kab. Bogor.<br>
+    Email: <a href="mailto:lukman.hakim5830@guru.smk.belajar.id">lukman.hakim5830@guru.smk.belajar.id</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><a href="../">Menu Guru Vokasi</a> · <a href="../privasi/">Privasi &amp; data</a> · Isi berlisensi <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.id" rel="license">CC BY-NC-SA 4.0</a></div>
+</footer>
+</body>
+</html>
